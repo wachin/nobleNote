@@ -13,6 +13,9 @@ is still kept in [NEWS](NEWS).
 - Custom frameless title bar with the note title, the formatting toolbar and
   the minimize, maximize and close buttons in a single row. The window can be
   moved and resized from its edges.
+- A yellow frame around every note window. The window is frameless, so without
+  a compositor nothing separated a note from the desktop behind it; the window
+  now draws its own 4 px border.
 - Monochrome icons for dark color schemes in `src/noblenote/icons/dark/`; they
   are recolored when the system palette changes.
 - Spell checking with Hunspell in the note editor: red wavy underline for

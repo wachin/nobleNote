@@ -4,9 +4,10 @@
 
 from pathlib import Path
 
-from PyQt6.QtCore import QByteArray, QCoreApplication, QSettings, QSize, Qt
-from PyQt6.QtGui import QAction, QFont, QKeySequence
-from PyQt6.QtWidgets import QApplication, QDialog, QMainWindow
+from PyQt6.QtCore import (QByteArray, QCoreApplication, QEvent, QObject, QRect,
+                          QSettings, QSize, Qt)
+from PyQt6.QtGui import QAction, QColor, QFont, QKeySequence, QPainter
+from PyQt6.QtWidgets import QApplication, QDialog, QMainWindow, QWidget
 
 from .historywindow import HistoryWindow
 from .notedescriptor import NoteDescriptor
@@ -21,6 +22,64 @@ from .ui.ui_note import Ui_Note
 from .undobanner import UndoBanner
 from .undohistory import (ENTRY_REDO, ENTRY_RESTORE, ENTRY_UNDO, UndoHistory,
                           one_line)
+
+
+# The window is frameless (the title bar is drawn by the window itself), so
+# without a compositor there is no decoration at all to tell the note apart
+# from the desktop behind it: the note draws its own yellow frame.
+FRAME_WIDTH = 4
+FRAME_COLOR = "#ffd633"
+
+
+class _FrameStrip(QWidget):
+    """One solid yellow edge of the note window frame."""
+
+    def __init__(self, window: QWidget):
+        super().__init__(window)
+        # clicks belong to the resize grips under the frame
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), QColor(FRAME_COLOR))
+        painter.end()
+
+
+class NoteFrame(QObject):
+    """Keeps four yellow strips on the edges of a frameless note window.
+
+    The strips are kept above the title bar, the editor and the toolbars so
+    that the frame stays visible whatever the window contains.
+    """
+
+    def __init__(self, window: QWidget):
+        super().__init__(window)
+        self.window_ = window
+        self.strips_ = [_FrameStrip(window) for _ in range(4)]
+        window.installEventFilter(self)
+        self.reposition()
+
+    def eventFilter(self, obj, event):
+        if obj is self.window_ and event.type() in (QEvent.Type.Resize,
+                                                    QEvent.Type.Show):
+            self.reposition()
+        return False
+
+    def reposition(self):
+        width = self.window_.width()
+        height = self.window_.height()
+        if width <= 0 or height <= 0:
+            return
+        size = FRAME_WIDTH
+        rects = (
+            QRect(0, 0, width, size),
+            QRect(0, 0, size, height),
+            QRect(width - size, 0, size, height),
+            QRect(0, height - size, width, size),
+        )
+        for strip, rect in zip(self.strips_, rects):
+            strip.setGeometry(rect)
+            strip.raise_()
 
 class Note(QMainWindow, Ui_Note):
     def __init__(self, file_path: str, parent=None):
@@ -108,7 +167,7 @@ class Note(QMainWindow, Ui_Note):
         self.search_bar = TextSearchToolbar(self.text_browser, self)
         self.search_bar.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.verticalLayout.insertWidget(1, self.search_bar)
-
+        self.frame = NoteFrame(self)
         self.note_descriptor_.aboutToLoad.connect(self._suspend_history)
         self.note_descriptor_.close.connect(self.close)
         self.text_browser.signalFocusInEvent.connect(
