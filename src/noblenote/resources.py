@@ -55,6 +55,8 @@ _ALIASES = {
     "bulletpoints": "bulletpoints.svg",
     "trash": "trash.svg",
     "preferences": "preferences.svg",
+    "undo": "undo.svg",
+    "redo": "redo.svg",
     "bold": "format-text-bold.svg",
     "italic": "format-text-italic.svg",
     "strikedout": "format-text-strikethrough.svg",

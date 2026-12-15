@@ -84,7 +84,9 @@ class Note(QMainWindow, Ui_Note):
         self._pref_connected_ = False
 
         self.title_bar = NoteTitleBar(self, self.toolbar, self)
-        self.setMenuWidget(self.title_bar)
+        # Not setMenuWidget: styles such as Breeze call menuBar() when the
+        # window shows, which would replace and delete our title bar.
+        self.verticalLayout.insertWidget(0, self.title_bar)
         self.windowTitleChanged.connect(self.title_bar.set_title)
         self.title_bar.set_title(self.windowTitle())
         self.resize_grips = WindowResizeGrips(self)
@@ -105,7 +107,7 @@ class Note(QMainWindow, Ui_Note):
 
         self.search_bar = TextSearchToolbar(self.text_browser, self)
         self.search_bar.setFocusPolicy(Qt.FocusPolicy.TabFocus)
-        self.addToolBar(self.search_bar)
+        self.verticalLayout.insertWidget(1, self.search_bar)
 
         self.note_descriptor_.aboutToLoad.connect(self._suspend_history)
         self.note_descriptor_.close.connect(self.close)
