@@ -525,6 +525,11 @@
       <translation type="unfinished" />
     </message>
     <message>
+      <location filename="../note.py" line="129" />
+      <source>Always on top</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <location filename="../note.py" line="256" />
       <location filename="../note.py" line="247" />
       <location filename="../note.py" line="193" />

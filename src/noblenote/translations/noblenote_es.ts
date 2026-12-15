@@ -531,6 +531,11 @@
       <translation>&amp;Historial de cambios…</translation>
     </message>
     <message>
+      <location filename="../note.py" line="129" />
+      <source>Always on top</source>
+      <translation>Siempre encima</translation>
+    </message>
+    <message>
       <location filename="../note.py" line="256" />
       <location filename="../note.py" line="247" />
       <location filename="../note.py" line="193" />

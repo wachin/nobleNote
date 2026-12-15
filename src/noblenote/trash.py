@@ -89,6 +89,7 @@ class Trash(QDialog, Ui_Trash):
             QSettings().remove("Notes/" + uuid_str + "_size")
             QSettings().remove("Notes/" + uuid_str + "_cursor_position")
             QSettings().remove("Notes/" + uuid_str + "_window_position")
+            QSettings().remove("Notes/" + uuid_str + "_always_on_top")
 
         for item in item_list:
             self._remove_item(item)

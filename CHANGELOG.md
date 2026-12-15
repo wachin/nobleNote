@@ -23,6 +23,9 @@ is still kept in [NEWS](NEWS).
   that reverses the action (`Ctrl+Shift+Z` or `Ctrl+Y` to redo). Undo and redo
   are also buttons in the formatting toolbar and entries in the context menu,
   with light and dark icons.
+- "Always on top" in the context menu of a note keeps that note window
+  above the other windows, also without a compositor. The choice is saved
+  per note and restored when the note opens again.
 - Persistent per-note undo history: every change is stored with its date and
   the removed and added text in a SQLite database next to the settings file,
   so deleted words survive note reloads and restarts. The history window

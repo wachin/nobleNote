@@ -66,6 +66,10 @@ class Note(QMainWindow, Ui_Note):
         self.history_action = QAction(self.tr("Change &history…"), self)
         self.history_action.setShortcut(QKeySequence("Ctrl+Shift+H"))
         self.history_action.triggered.connect(self.show_history_window)
+        # keep this note above the other windows, also without a compositor
+        self.always_on_top_action = QAction(self.tr("Always on top"), self)
+        self.always_on_top_action.setCheckable(True)
+        self.always_on_top_action.toggled.connect(self.set_always_on_top)
         for action in (self.undo_action, self.redo_action,
                        self.history_action):
             self.addAction(action)
@@ -288,6 +292,25 @@ class Note(QMainWindow, Ui_Note):
         uuid_ = self.note_descriptor_.uuid()
         return "{" + str(uuid_) + "}" if uuid_ else "{}"
 
+    def _always_on_top_key(self) -> str:
+        return "Notes/" + self._uuid_key() + "_always_on_top"
+
+    def _apply_always_on_top(self, enabled: bool):
+        """Put the window above the others, whatever the window manager."""
+        hint = Qt.WindowType.WindowStaysOnTopHint
+        if bool(self.windowFlags() & hint) == enabled:
+            return
+        was_visible = self.isVisible()
+        self.setWindowFlag(hint, enabled)
+        # changing the flags of a visible window hides it
+        if was_visible:
+            self.show()
+            self.raise_()
+
+    def set_always_on_top(self, enabled: bool):
+        self._apply_always_on_top(enabled)
+        QSettings().setValue(self._always_on_top_key(), bool(enabled))
+
     def load_size_and_show(self):
         size_key = "Notes/" + self._uuid_key() + "_size"
         size = QSettings().value(size_key, Note.editor_size())
@@ -295,6 +318,12 @@ class Note(QMainWindow, Ui_Note):
             self.resize(QSize(int(size.width()), int(size.height())))
         except Exception:
             pass
+        always_on_top = bool(QSettings().value(
+            self._always_on_top_key(), False))
+        self.always_on_top_action.blockSignals(True)
+        self.always_on_top_action.setChecked(always_on_top)
+        self.always_on_top_action.blockSignals(False)
+        self._apply_always_on_top(always_on_top)
         if self.show_after_loading_:
             self.show()
         self.restore_window_state()
@@ -428,6 +457,7 @@ class Note(QMainWindow, Ui_Note):
         menu.addSeparator()
         menu.addAction(self.show_hide_toolbars)
         menu.addAction(self.history_action)
+        menu.addAction(self.always_on_top_action)
         return menu
 
     def show_or_hide_toolbars(self):
