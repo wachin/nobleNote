@@ -2,14 +2,20 @@
 # Licensed under the MIT license.
 """The Note widget displays the content of a note file."""
 
+import uuid as _uuid
 from pathlib import Path
 
-from PyQt6.QtCore import (QByteArray, QCoreApplication, QEvent, QObject, QRect,
-                          QSettings, QSize, Qt)
-from PyQt6.QtGui import QAction, QColor, QFont, QKeySequence, QPainter
-from PyQt6.QtWidgets import QApplication, QDialog, QMainWindow, QWidget
+from PyQt6.QtCore import (QByteArray, QCoreApplication, QDateTime, QEvent,
+                          QObject, QRect, QSettings, QSize, Qt)
+from PyQt6.QtGui import (QAction, QColor, QFont, QKeySequence, QPainter,
+                         QTextDocument)
+from PyQt6.QtWidgets import (QApplication, QDialog, QInputDialog, QLineEdit,
+                             QMainWindow, QWidget)
 
+from .datetimeutil import create_quid
 from .historywindow import HistoryWindow
+from .htmlnotereader import HtmlNoteReader
+from .htmlnotewriter import HtmlNoteWriter
 from .notedescriptor import NoteDescriptor
 from .resources import icon, palette_watcher
 from .spellchecker import SpellCheck
@@ -129,20 +135,31 @@ class Note(QMainWindow, Ui_Note):
         self.always_on_top_action = QAction(self.tr("Always on top"), self)
         self.always_on_top_action.setCheckable(True)
         self.always_on_top_action.toggled.connect(self.set_always_on_top)
+        self.new_linked_note_action = QAction(
+            icon("newNote"), self.tr("&New note in this window…"), self)
+        self.new_linked_note_action.triggered.connect(self.create_linked_note)
         for action in (self.undo_action, self.redo_action,
                        self.history_action):
             self.addAction(action)
 
         self._history = None
         self._history_window = None
+        # notes linked to the note shown in this window (see _refresh_group)
+        self._group_uuids = []
+        self._group_paths = []
+        self._group_index = -1
+        self._switching_note = False
 
         self.toolbar = TextFormattingToolbar(self.text_browser, self)
         self.toolbar.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.toolbar.add_history_actions(self.undo_action, self.redo_action)
         self.toolbar.preferencesRequested.connect(self.show_preferences)
+        self.toolbar.newNoteRequested.connect(self.create_linked_note)
         self._pref_connected_ = False
 
         self.title_bar = NoteTitleBar(self, self.toolbar, self)
+        self.title_bar.previousRequested.connect(self.show_previous_note)
+        self.title_bar.nextRequested.connect(self.show_next_note)
         # Not setMenuWidget: styles such as Breeze call menuBar() when the
         # window shows, which would replace and delete our title bar.
         self.verticalLayout.insertWidget(0, self.title_bar)
@@ -204,6 +221,7 @@ class Note(QMainWindow, Ui_Note):
         """Re-create the undo/redo icons after the palette changed."""
         self.undo_action.setIcon(icon("undo"))
         self.redo_action.setIcon(icon("redo"))
+        self.new_linked_note_action.setIcon(icon("newNote"))
 
     # ------------------------------------------------------------------
     def _suspend_history(self):
@@ -385,22 +403,27 @@ class Note(QMainWindow, Ui_Note):
         QSettings().setValue(self._always_on_top_key(), bool(enabled))
 
     def load_size_and_show(self):
-        size_key = "Notes/" + self._uuid_key() + "_size"
-        size = QSettings().value(size_key, Note.editor_size())
-        try:
-            self.resize(QSize(int(size.width()), int(size.height())))
-        except Exception:
-            pass
-        always_on_top = bool(QSettings().value(
-            self._always_on_top_key(), False))
-        self.always_on_top_action.blockSignals(True)
-        self.always_on_top_action.setChecked(always_on_top)
-        self.always_on_top_action.blockSignals(False)
-        self._apply_always_on_top(always_on_top)
-        if self.show_after_loading_:
-            self.show()
-        self.restore_window_state()
+        switching = self._switching_note
+        self._switching_note = False
+        if not switching:
+            size_key = "Notes/" + self._uuid_key() + "_size"
+            size = QSettings().value(size_key, Note.editor_size())
+            try:
+                self.resize(QSize(int(size.width()), int(size.height())))
+            except Exception:
+                pass
+            always_on_top = bool(QSettings().value(
+                self._always_on_top_key(), False))
+            self.always_on_top_action.blockSignals(True)
+            self.always_on_top_action.setChecked(always_on_top)
+            self.always_on_top_action.blockSignals(False)
+            self._apply_always_on_top(always_on_top)
+            if self.show_after_loading_:
+                self.show()
+            self.restore_window_state()
         self._init_history()
+        self._refresh_group()
+        self._refresh_linked_navigation()
         if self.search_bar.text():
             self.search_bar.search_line().setFocus()
             self.search_bar.select_next_expression()
@@ -530,6 +553,7 @@ class Note(QMainWindow, Ui_Note):
         menu.addSeparator()
         menu.addAction(self.show_hide_toolbars)
         menu.addAction(self.history_action)
+        menu.addAction(self.new_linked_note_action)
         menu.addAction(self.always_on_top_action)
         return menu
 
@@ -545,6 +569,223 @@ class Note(QMainWindow, Ui_Note):
 
     def show_after_loaded(self):
         self.show_after_loading_ = True
+
+    # ------------------------------------------------------------------
+    # linked notes shown in the same window
+    # ------------------------------------------------------------------
+    def _group_key_for(self, uuid_str: str) -> str:
+        value = QSettings().value("linked_note_group/" + uuid_str, "")
+        return str(value or "")
+
+    def _stored_group(self, uuid_str: str):
+        """Return (group key, list of note uuids) for the given note uuid."""
+        group_key = self._group_key_for(uuid_str)
+        settings = QSettings()
+        if group_key:
+            raw = settings.value("linked_note_groups/" + group_key, [])
+        else:
+            group_key = uuid_str
+            raw = [uuid_str]
+        if isinstance(raw, str):
+            raw = [raw]
+        group = [str(item) for item in (raw or []) if str(item)]
+        if uuid_str not in group:
+            group.insert(0, uuid_str)
+        return group_key, group
+
+    def _refresh_group(self):
+        """Resolve the file paths of the notes linked to the current note."""
+        descriptor = self.note_descriptor_
+        current = descriptor.uuid()
+        if current is None:
+            self._group_uuids = []
+            self._group_paths = []
+            self._group_index = -1
+            return
+        current_uuid = str(current)
+        _group_key, uuids = self._stored_group(current_uuid)
+        settings = QSettings()
+        root = str(settings.value("root_path", "") or "")
+        if not root:
+            root = str(Path(descriptor.file_path()).parent)
+        current_path = descriptor.file_path()
+        ids = []
+        paths = []
+        for uid in uuids:
+            if uid == current_uuid:
+                ids.append(uid)
+                paths.append(current_path)
+                continue
+            try:
+                uuid_obj = _uuid.UUID(uid)
+            except ValueError:
+                continue
+            found = HtmlNoteReader.find_uuid(uuid_obj, root)
+            if found:
+                ids.append(uid)
+                paths.append(found)
+        if current_uuid not in ids:
+            ids.append(current_uuid)
+            paths.append(current_path)
+        self._group_uuids = ids
+        self._group_paths = paths
+        self._group_index = ids.index(current_uuid)
+
+    def _refresh_linked_navigation(self):
+        count = len(self._group_paths)
+        self.title_bar.set_navigation(
+            count > 1,
+            self._group_index > 0,
+            self._group_index < count - 1)
+
+    def _save_current_cursor(self):
+        QSettings().setValue(
+            "Notes/" + self._uuid_key() + "_cursor_position",
+            self.text_browser.textCursor().position())
+
+    @staticmethod
+    def _replace_open_note_path(old_path: str, new_path: str):
+        saved = QSettings().value("open_notes", [])
+        if isinstance(saved, str):
+            saved = [saved]
+        else:
+            saved = list(saved or [])
+        replaced = False
+        for index, path in enumerate(saved):
+            if path == old_path:
+                saved[index] = new_path
+                replaced = True
+        if not replaced:
+            saved.append(new_path)
+        QSettings().setValue("open_notes", saved)
+
+    def _disconnect_descriptor(self, descriptor: NoteDescriptor):
+        descriptor.blockSignals(True)
+        try:
+            self.text_document.delayedModificationChanged.disconnect(
+                descriptor.state_change)
+        except (TypeError, RuntimeError):
+            pass
+        for signal_, slot in (
+                (descriptor.aboutToLoad, self._suspend_history),
+                (descriptor.close, self.close),
+                (descriptor.loadFinished, self.load_size_and_show),
+                (self.text_browser.signalFocusInEvent,
+                 descriptor.state_change)):
+            try:
+                signal_.disconnect(slot)
+            except (TypeError, RuntimeError):
+                pass
+        descriptor.deleteLater()
+
+    def _load_note_path(self, file_path: str):
+        """Show another note file in this same note window."""
+        if not Path(file_path).exists():
+            return
+        old = self.note_descriptor_
+        old.state_change()
+        if not old.read_only() and self.text_document.isModified():
+            # the descriptor can still be locked right after loading; do not
+            # lose what was typed before changing to the other note
+            old.save(old.file_path(), old.uuid(), True)
+            self.text_document.setModified(False)
+        self._save_current_cursor()
+        if self._history is not None:
+            self._history.detach()
+            self._history.deleteLater()
+            self._history = None
+        if self._history_window is not None:
+            self._history_window.close()
+            self._history_window = None
+        old_path = old.file_path()
+        self._disconnect_descriptor(old)
+        self._replace_open_note_path(old_path, file_path)
+
+        self._switching_note = True
+        self.note_descriptor_ = NoteDescriptor(
+            file_path, self.text_browser, self.text_document, self)
+        self.text_browser.setReadOnly(self.note_descriptor_.read_only())
+        self.note_descriptor_.aboutToLoad.connect(self._suspend_history)
+        self.note_descriptor_.close.connect(self.close)
+        self.text_browser.signalFocusInEvent.connect(
+            self.note_descriptor_.state_change)
+        self.note_descriptor_.loadFinished.connect(
+            self.load_size_and_show, Qt.ConnectionType.QueuedConnection)
+
+    def show_previous_note(self):
+        if self._group_index > 0:
+            self._load_note_path(self._group_paths[self._group_index - 1])
+
+    def show_next_note(self):
+        if 0 <= self._group_index < len(self._group_paths) - 1:
+            self._load_note_path(self._group_paths[self._group_index + 1])
+
+    def switch_to_uuid(self, uuid_) -> bool:
+        """Switch this window to a linked note; False if it is not linked."""
+        if uuid_ is None:
+            return False
+        target = str(uuid_)
+        if target not in self._group_uuids:
+            return False
+        index = self._group_uuids.index(target)
+        if index != self._group_index:
+            self._load_note_path(self._group_paths[index])
+        return True
+
+    def _write_new_note_file(self, path: Path, uuid_) -> bool:
+        document = QTextDocument()
+        now = QDateTime.currentDateTime()
+        writer = HtmlNoteWriter(str(path))
+        writer.set_document(document)
+        writer.set_title(path.name)
+        writer.set_uuid(uuid_)
+        writer.set_last_change(now)
+        writer.set_create_date(now)
+        writer.write()
+        return path.exists()
+
+    def create_linked_note(self):
+        """Create another note and show it in this same window."""
+        if self.note_descriptor_.read_only():
+            self._show_history_banner(self.tr("The note is read-only"))
+            return
+        current = self.note_descriptor_.uuid()
+        if current is None:
+            self._show_history_banner(self.tr("The history is not ready"))
+            return
+        default_name = self.tr("new note")
+        name, accepted = QInputDialog.getText(
+            self, self.tr("New note"),
+            self.tr("Name of the new note:"),
+            QLineEdit.EchoMode.Normal, default_name)
+        if not accepted:
+            return
+        name = name.strip() or default_name
+        name = name.replace("/", "-").replace("\\", "-").strip()
+        if name in ("", ".", ".."):
+            name = default_name
+        folder = Path(self.note_descriptor_.file_path()).parent
+        path = folder / name
+        counter = 1
+        while path.exists():
+            path = folder / ("%s (%d)" % (name, counter))
+            counter += 1
+        new_uuid = create_quid()
+        try:
+            created = self._write_new_note_file(path, new_uuid)
+        except OSError:
+            created = False
+        if not created:
+            self._show_history_banner(self.tr("The note could not be created"))
+            return
+        current_uuid = str(current)
+        group_key, group = self._stored_group(current_uuid)
+        group.append(str(new_uuid))
+        settings = QSettings()
+        settings.setValue("linked_note_groups/" + group_key, group)
+        for uid in group:
+            settings.setValue("linked_note_group/" + uid, group_key)
+        self._load_note_path(str(path))
 
     def closeEvent(self, event):
         if self._history is not None:

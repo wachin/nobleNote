@@ -3,17 +3,18 @@
 """A toolbar with buttons to format the text of a QTextEdit."""
 
 from PyQt6.QtCore import QSize, Qt, pyqtSignal
-from PyQt6.QtGui import (QAction, QBrush, QColor, QFont,
+from PyQt6.QtGui import (QAction, QBrush, QColor, QCursor, QFont,
                          QIcon, QKeySequence, QPixmap, QTextCharFormat,
                          QTextCursor, QTextListFormat)
-from PyQt6.QtWidgets import (QColorDialog,
-                             QInputDialog, QLineEdit, QToolBar, QTextEdit)
+from PyQt6.QtWidgets import (QColorDialog, QInputDialog, QLineEdit, QMenu,
+                             QToolBar, QTextEdit)
 
 from .resources import icon, palette_watcher
 
 
 class TextFormattingToolbar(QToolBar):
     preferencesRequested = pyqtSignal()
+    newNoteRequested = pyqtSignal()
 
     def __init__(self, text_edit: QTextEdit, parent=None):
         super().__init__(parent)
@@ -105,7 +106,7 @@ class TextFormattingToolbar(QToolBar):
         # chosen (the font selectors do not fit in the title bar)
         self.action_preferences = QAction(icon("preferences"),
                                           self.tr("&Preferences"), self)
-        self.action_preferences.triggered.connect(self.preferencesRequested)
+        self.action_preferences.triggered.connect(self.show_gear_menu)
         self.addAction(self.action_preferences)
 
         self.text_edit_.currentCharFormatChanged.connect(self.update_format_actions)
@@ -116,6 +117,18 @@ class TextFormattingToolbar(QToolBar):
             watcher.paletteChanged.connect(self.refresh_icons)
 
     # ------------------------------------------------------------------
+    def show_gear_menu(self):
+        """The gear button: preferences and a new linked note."""
+        menu = QMenu(self)
+        preferences = menu.addAction(icon("preferences"),
+                                     self.tr("&Preferences"))
+        preferences.triggered.connect(self.preferencesRequested.emit)
+        menu.addSeparator()
+        new_note = menu.addAction(icon("newNote"),
+                                  self.tr("&New note in this window…"))
+        new_note.triggered.connect(self.newNoteRequested.emit)
+        menu.exec(QCursor.pos())
+
     def add_history_actions(self, undo_action: QAction,
                             redo_action: QAction):
         """Put the undo and redo buttons before the formatting actions."""

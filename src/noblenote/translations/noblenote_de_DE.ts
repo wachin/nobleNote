@@ -56,123 +56,123 @@
       <location filename="../historywindow.py" line="181" />
       <location filename="../historywindow.py" line="94" />
       <source>Change history</source>
-      <translation type="unfinished" />
+      <translation>Änderungsverlauf</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="102" />
       <source>Every change of this note is kept here, also after closing nobleNote. Select a change to read, copy or insert the deleted text, or to restore the note to how it was right after that change.</source>
-      <translation type="unfinished" />
+      <translation>Jede Änderung dieser Notiz wird hier gespeichert, auch nach dem Schließen von nobleNote. Wählen Sie eine Änderung aus, um den gelöschten Text zu lesen, zu kopieren oder einzufügen, oder um die Notiz auf den Stand direkt nach dieser Änderung zurückzusetzen.</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="112" />
       <source>Search in the deleted or written text</source>
-      <translation type="unfinished" />
+      <translation>Im gelöschten oder geschriebenen Text suchen</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="137" />
       <source>Copy deleted text</source>
-      <translation type="unfinished" />
+      <translation>Gelöschten Text kopieren</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="139" />
       <source>Insert in the note</source>
-      <translation type="unfinished" />
+      <translation>In die Notiz einfügen</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="141" />
       <source>Restore the note to this moment</source>
-      <translation type="unfinished" />
+      <translation>Notiz auf diesen Zeitpunkt zurücksetzen</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="142" />
       <source>Refresh</source>
-      <translation type="unfinished" />
+      <translation>Aktualisieren</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="169" />
       <source>Note opened</source>
-      <translation type="unfinished" />
+      <translation>Notiz geöffnet</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="170" />
       <source>Note reloaded</source>
-      <translation type="unfinished" />
+      <translation>Notiz neu geladen</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="171" />
       <source>Text typed</source>
-      <translation type="unfinished" />
+      <translation>Text eingegeben</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="172" />
       <source>Text deleted</source>
-      <translation type="unfinished" />
+      <translation>Text gelöscht</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="173" />
       <source>Text replaced</source>
-      <translation type="unfinished" />
+      <translation>Text ersetzt</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="174" />
       <source>Undo</source>
-      <translation type="unfinished" />
+      <translation>Rückgängig</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="175" />
       <source>Redo</source>
-      <translation type="unfinished" />
+      <translation>Wiederholen</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="176" />
       <source>Note restored</source>
-      <translation type="unfinished" />
+      <translation>Notiz wiederhergestellt</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="220" />
       <source>Action: </source>
-      <translation type="unfinished" />
+      <translation>Aktion: </translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="221" />
       <source>Date and time: </source>
-      <translation type="unfinished" />
+      <translation>Datum und Uhrzeit: </translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="225" />
       <source>Removed text:</source>
-      <translation type="unfinished" />
+      <translation>Gelöschter Text:</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="227" />
       <source>Added text:</source>
-      <translation type="unfinished" />
+      <translation>Hinzugefügter Text:</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="229" />
       <source>This entry has no text of its own.</source>
-      <translation type="unfinished" />
+      <translation>Dieser Eintrag hat keinen eigenen Text.</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="258" />
       <source>The note will go back to exactly how it was right after this change (%1), undoing the later changes one by one. They are not deleted from the history: you can read them here again. Do you want to continue?</source>
-      <translation type="unfinished" />
+      <translation>Die Notiz wird auf den Stand direkt nach dieser Änderung (%1) zurückgesetzt, indem die späteren Änderungen einzeln rückgängig gemacht werden. Sie werden nicht aus dem Verlauf gelöscht: Sie können sie hier wieder lesen. Möchten Sie fortfahren?</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="278" />
       <location filename="../historywindow.py" line="268" />
       <source>Restore the note</source>
-      <translation type="unfinished" />
+      <translation>Notiz wiederherstellen</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="269" />
       <source>There is no saved restoration point before this change. Open the note and make a change first.</source>
-      <translation type="unfinished" />
+      <translation>Vor dieser Änderung gibt es keinen gespeicherten Wiederherstellungspunkt. Öffnen Sie die Notiz und nehmen Sie zuerst eine Änderung vor.</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="273" />
       <source>The note will go back to its state at %1. Later changes are not deleted from the history: you can read them here again. Do you want to continue?</source>
-      <translation type="unfinished" />
+      <translation>Die Notiz kehrt zu ihrem Stand am %1 zurück. Spätere Änderungen werden nicht aus dem Verlauf gelöscht: Sie können sie hier wieder lesen. Möchten Sie fortfahren?</translation>
     </message>
   </context>
   <context>
@@ -191,7 +191,7 @@
   <context>
     <name>MainWindow</name>
     <message>
-      <location filename="../mainwindow.py" line="956" />
+      <location filename="../mainwindow.py" line="958" />
       <location filename="../mainwindow.py" line="51" />
       <source>&amp;Restore</source>
       <translation>&amp;Wiederherstellen</translation>
@@ -213,78 +213,78 @@
       <translation>Vorgabe</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="482" />
+      <location filename="../mainwindow.py" line="484" />
       <source>Note does not exist</source>
       <translation>Notiz existiert nicht</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="483" />
+      <location filename="../mainwindow.py" line="485" />
       <source>The selected note cannot be opened because it has been moved or renamed!</source>
       <translation>Die ausgewählte Notiz kann nicht geöffnet werden, weil sie verschoben oder umbenannt wurde!</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="514" />
+      <location filename="../mainwindow.py" line="516" />
       <source>new notebook</source>
       <translation>Neues Notizbuch</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="519" />
+      <location filename="../mainwindow.py" line="521" />
       <source>new notebook (%1)</source>
       <translation>Neues Notizbuch (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="531" />
+      <location filename="../mainwindow.py" line="533" />
       <source>new note</source>
       <translation>Neue Notiz</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="536" />
+      <location filename="../mainwindow.py" line="538" />
       <source>new note (%1)</source>
       <translation>Neue Notiz (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="604" />
-      <location filename="../mainwindow.py" line="572" />
+      <location filename="../mainwindow.py" line="606" />
+      <location filename="../mainwindow.py" line="574" />
       <source>Notebook could not be deleted</source>
       <translation>Notizbuch konnte nicht gelöscht werden</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="573" />
+      <location filename="../mainwindow.py" line="575" />
       <source>The notebook could not be deleted because one notebook must remain</source>
       <translation>Das Notizbuch konnte nicht gelöscht werden da mindestens ein Notizbuch vorhanden sein muss</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="582" />
+      <location filename="../mainwindow.py" line="584" />
       <source>Delete Notebook</source>
       <translation>Lösche Notizbuch</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="583" />
+      <location filename="../mainwindow.py" line="585" />
       <source>Are you sure you want to delete the notebook "%1" and move all containing notes to the trash?</source>
       <translation>Sind Sie sicher, dass Sie das Notizbuch "%1" löschen und alle enthaltenen Notizen in den Papierkorb schieben wollen?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="605" />
+      <location filename="../mainwindow.py" line="607" />
       <source>The notebook could not be deleted because one or more notes inside the notebook could not be deleted.</source>
       <translation>Das Notizbuch konnte nicht gelöscht werden, da eine oder mehrere Notizen in dem Notizbuch nicht gelöscht werden konnten.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="652" />
+      <location filename="../mainwindow.py" line="654" />
       <source>&amp;Open notes</source>
       <translation>Notiz &amp;öffnen</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="660" />
+      <location filename="../mainwindow.py" line="662" />
       <source>Show &amp;Source</source>
       <translation>&amp;Quelltext anzeigen</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="705" />
+      <location filename="../mainwindow.py" line="707" />
       <source>Copy error</source>
       <translation>Fehler beim Kopieren</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="706" />
+      <location filename="../mainwindow.py" line="708" />
       <source>Notes of the same names already exist in this notebook:
 
 %1</source>
@@ -293,32 +293,32 @@
 %1</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="741" />
+      <location filename="../mainwindow.py" line="743" />
       <source>&lt;h1&gt;{0} version {1}&lt;/h1&gt;&lt;p&gt;&lt;b&gt;{0}&lt;/b&gt; is a note taking application&lt;/p&gt;&lt;p&gt;Copyright © 2020 Christian Metscher&lt;/p&gt;&lt;p&gt;This is the PyQt6 port of nobleNote.&lt;/p&gt;&lt;p&gt;THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.&lt;/p&gt;&lt;p&gt;PyQt6&lt;/p&gt;</source>
-      <translation type="unfinished" />
+      <translation>&lt;h1&gt;{0} Version {1}&lt;/h1&gt;&lt;p&gt;&lt;b&gt;{0}&lt;/b&gt; ist eine Anwendung zum Notieren&lt;/p&gt;&lt;p&gt;Copyright © 2020 Christian Metscher&lt;/p&gt;&lt;p&gt;Dies ist die PyQt6-Portierung von nobleNote.&lt;/p&gt;&lt;p&gt;DIE SOFTWARE WIRD "WIE BESEHEN" BEREITGESTELLT, OHNE JEDE AUSDRÜCKLICHE ODER IMPLIZITE GEWÄHRLEISTUNG, EINSCHLIESSLICH, ABER NICHT BESCHRÄNKT AUF DIE GEWÄHRLEISTUNG DER MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND DER NICHTVERLETZUNG VON RECHTEN DRITTER.&lt;/p&gt;&lt;p&gt;PyQt6&lt;/p&gt;</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="751" />
+      <location filename="../mainwindow.py" line="753" />
       <source>About </source>
       <translation>Über </translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="768" />
+      <location filename="../mainwindow.py" line="770" />
       <source>Deleting notes</source>
-      <translation type="unfinished">Löschen von Notizen</translation>
+      <translation>Notizen werden gelöscht</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="769" />
+      <location filename="../mainwindow.py" line="771" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
       <translation />
     </message>
     <message>
-      <location filename="../mainwindow.py" line="772" />
+      <location filename="../mainwindow.py" line="774" />
       <source>Delete Multiple Notes</source>
       <translation>Löschen mehrerer Notizen bestätigen</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="773" />
+      <location filename="../mainwindow.py" line="775" />
       <source>Are you sure you want to move these %1 notes to the trash?
 
 %2</source>
@@ -327,17 +327,17 @@
 %2</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="777" />
+      <location filename="../mainwindow.py" line="779" />
       <source>Delete Note</source>
       <translation>Lösche Notiz</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="778" />
+      <location filename="../mainwindow.py" line="780" />
       <source>Are you sure you want to move the note %1 to the trash?</source>
       <translation>Sind Sie sicher, dass Sie die Notiz %1 in den Papierkob schieben wollen?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="923" />
+      <location filename="../mainwindow.py" line="925" />
       <source>&amp;Minimize</source>
       <translation>&amp;Minimieren</translation>
     </message>
@@ -511,129 +511,156 @@
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="115" />
+      <location filename="../note.py" line="121" />
       <source>&amp;Undo</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../note.py" line="117" />
-      <source>Undo (Ctrl+Z)</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../note.py" line="119" />
-      <source>&amp;Redo</source>
-      <translation type="unfinished" />
+      <translation>&amp;Rückgängig</translation>
     </message>
     <message>
       <location filename="../note.py" line="123" />
-      <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
-      <translation type="unfinished" />
+      <source>Undo (Ctrl+Z)</source>
+      <translation>Rückgängig (Strg+Z)</translation>
     </message>
     <message>
       <location filename="../note.py" line="125" />
-      <source>Change &amp;history…</source>
-      <translation type="unfinished" />
+      <source>&amp;Redo</source>
+      <translation>&amp;Wiederholen</translation>
     </message>
     <message>
       <location filename="../note.py" line="129" />
+      <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
+      <translation>Wiederholen (Strg+Umschalt+Z oder Strg+Y)</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="131" />
+      <source>Change &amp;history…</source>
+      <translation>Änderungs&amp;verlauf…</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="135" />
       <source>Always on top</source>
-      <translation type="unfinished" />
+      <translation>Immer im Vordergrund</translation>
     </message>
     <message>
-      <location filename="../note.py" line="312" />
-      <location filename="../note.py" line="302" />
-      <location filename="../note.py" line="248" />
-      <location filename="../note.py" line="231" />
-      <source>The note is read-only</source>
-      <translation type="unfinished" />
+      <location filename="../note.py" line="139" />
+      <source>&amp;New note in this window…</source>
+      <translation>&amp;Neue Notiz in diesem Fenster…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="235" />
-      <source>Nothing to undo</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../note.py" line="266" />
-      <location filename="../note.py" line="236" />
-      <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../note.py" line="252" />
-      <source>Nothing to redo</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../note.py" line="269" />
-      <location filename="../note.py" line="252" />
-      <source>Undo with Ctrl+Z</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../note.py" line="265" />
-      <source>Undone</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
+      <location filename="../note.py" line="750" />
+      <location filename="../note.py" line="332" />
+      <location filename="../note.py" line="322" />
       <location filename="../note.py" line="268" />
-      <source>Redone</source>
-      <translation type="unfinished" />
+      <location filename="../note.py" line="251" />
+      <source>The note is read-only</source>
+      <translation>Die Notiz ist schreibgeschützt</translation>
     </message>
     <message>
-      <location filename="../note.py" line="275" />
-      <source>Restored: «%1»</source>
-      <translation type="unfinished" />
+      <location filename="../note.py" line="255" />
+      <source>Nothing to undo</source>
+      <translation>Nichts rückgängig zu machen</translation>
     </message>
     <message>
-      <location filename="../note.py" line="277" />
-      <source>Written: «%1»</source>
-      <translation type="unfinished" />
+      <location filename="../note.py" line="286" />
+      <location filename="../note.py" line="256" />
+      <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
+      <translation>Mit Strg+Umschalt+Z (oder Strg+Y) wiederholen</translation>
     </message>
     <message>
-      <location filename="../note.py" line="279" />
-      <source>Removed: «%1»</source>
-      <translation type="unfinished" />
+      <location filename="../note.py" line="272" />
+      <source>Nothing to redo</source>
+      <translation>Nichts wiederherzustellen</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="289" />
+      <location filename="../note.py" line="272" />
+      <source>Undo with Ctrl+Z</source>
+      <translation>Mit Strg+Z rückgängig machen</translation>
     </message>
     <message>
       <location filename="../note.py" line="285" />
+      <source>Undone</source>
+      <translation>Rückgängig gemacht</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="288" />
+      <source>Redone</source>
+      <translation>Wiederhergestellt</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="295" />
+      <source>Restored: «%1»</source>
+      <translation>Wiederhergestellt: „%1“</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="297" />
+      <source>Written: «%1»</source>
+      <translation>Geschrieben: „%1“</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="299" />
+      <source>Removed: «%1»</source>
+      <translation>Gelöscht: „%1“</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="754" />
+      <location filename="../note.py" line="305" />
       <source>The history is not ready</source>
-      <translation type="unfinished" />
+      <translation>Der Verlauf ist nicht bereit</translation>
     </message>
     <message>
-      <location filename="../note.py" line="320" />
+      <location filename="../note.py" line="340" />
       <source>The note could not be restored</source>
-      <translation type="unfinished" />
+      <translation>Die Notiz konnte nicht wiederhergestellt werden</translation>
     </message>
     <message>
-      <location filename="../note.py" line="321" />
+      <location filename="../note.py" line="341" />
       <source>Its text no longer matches the recorded changes.</source>
-      <translation type="unfinished" />
+      <translation>Ihr Text stimmt nicht mehr mit den aufgezeichneten Änderungen überein.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="330" />
+      <location filename="../note.py" line="350" />
       <source>Note restored</source>
-      <translation type="unfinished" />
+      <translation>Notiz wiederhergestellt</translation>
     </message>
     <message>
-      <location filename="../note.py" line="331" />
+      <location filename="../note.py" line="351" />
       <source>The later changes are still in the history.</source>
-      <translation type="unfinished" />
+      <translation>Die späteren Änderungen sind weiterhin im Verlauf.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="332" />
+      <location filename="../note.py" line="352" />
       <source>History: Ctrl+Shift+H</source>
-      <translation type="unfinished" />
+      <translation>Verlauf: Strg+Umschalt+H</translation>
     </message>
     <message>
-      <location filename="../note.py" line="498" />
+      <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
       <translation />
     </message>
     <message>
-      <location filename="../note.py" line="500" />
+      <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
       <translation />
+    </message>
+    <message>
+      <location filename="../note.py" line="756" />
+      <source>new note</source>
+      <translation>neue Notiz</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="758" />
+      <source>New note</source>
+      <translation>Neue Notiz</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="759" />
+      <source>Name of the new note:</source>
+      <translation>Name der neuen Notiz:</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="779" />
+      <source>The note could not be created</source>
+      <translation>Die Notiz konnte nicht erstellt werden</translation>
     </message>
     <message>
       <location filename="../ui/ui_note.py" line="15" />
@@ -685,19 +712,29 @@
   <context>
     <name>NoteTitleBar</name>
     <message>
-      <location filename="../titlebar.py" line="125" />
+      <location filename="../titlebar.py" line="117" />
+      <source>Previous note</source>
+      <translation>Vorherige Notiz</translation>
+    </message>
+    <message>
+      <location filename="../titlebar.py" line="120" />
+      <source>Next note</source>
+      <translation>Nächste Notiz</translation>
+    </message>
+    <message>
+      <location filename="../titlebar.py" line="139" />
       <source>Minimize</source>
-      <translation type="unfinished" />
+      <translation>Minimieren</translation>
     </message>
     <message>
-      <location filename="../titlebar.py" line="128" />
+      <location filename="../titlebar.py" line="142" />
       <source>Maximize</source>
-      <translation type="unfinished" />
+      <translation>Maximieren</translation>
     </message>
     <message>
-      <location filename="../titlebar.py" line="131" />
+      <location filename="../titlebar.py" line="145" />
       <source>Close</source>
-      <translation type="unfinished" />
+      <translation>Schließen</translation>
     </message>
   </context>
   <context>
@@ -705,7 +742,7 @@
     <message>
       <location filename="../preferences.py" line="41" />
       <source>Hunspell is not available</source>
-      <translation type="unfinished" />
+      <translation>Hunspell ist nicht verfügbar</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="101" />
@@ -815,17 +852,17 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="136" />
       <source>Check spelling while typing</source>
-      <translation type="unfinished" />
+      <translation>Rechtschreibung beim Tippen prüfen</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="138" />
       <source>Underline misspelled words with Hunspell</source>
-      <translation type="unfinished" />
+      <translation>Falsch geschriebene Wörter mit Hunspell unterstreichen</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="144" />
       <source>Dictionary:</source>
-      <translation type="unfinished" />
+      <translation>Wörterbuch:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="166" />
@@ -859,73 +896,79 @@
     <message>
       <location filename="../spellchecker.py" line="297" />
       <source>Add to dictionary</source>
-      <translation type="unfinished" />
+      <translation>Zum Wörterbuch hinzufügen</translation>
     </message>
   </context>
   <context>
     <name>TextFormattingToolbar</name>
     <message>
-      <location filename="../textformattingtoolbar.py" line="21" />
+      <location filename="../textformattingtoolbar.py" line="22" />
       <source>Format actions</source>
       <translation>Formatierungs-Aktionen</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="32" />
+      <location filename="../textformattingtoolbar.py" line="33" />
       <source>&amp;Bold</source>
       <translation>&amp;Fett</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="42" />
+      <location filename="../textformattingtoolbar.py" line="43" />
       <source>&amp;Italic</source>
       <translation>&amp;Kursiv</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="52" />
+      <location filename="../textformattingtoolbar.py" line="53" />
       <source>&amp;Underline</source>
       <translation>&amp;Unterstrichen</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="62" />
+      <location filename="../textformattingtoolbar.py" line="63" />
       <source>&amp;Strike Out</source>
       <translation>&amp;Durchgestrichen</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="72" />
+      <location filename="../textformattingtoolbar.py" line="73" />
       <source>&amp;Hyperlink</source>
       <translation>&amp;Hyperlink</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="78" />
+      <location filename="../textformattingtoolbar.py" line="79" />
       <source>&amp;Clear formatting</source>
       <translation>Formatierung &amp;löschen</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="84" />
+      <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
       <translation />
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="93" />
+      <location filename="../textformattingtoolbar.py" line="94" />
       <source>&amp;Text color...</source>
       <translation>&amp;Textfarbe...</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="100" />
+      <location filename="../textformattingtoolbar.py" line="101" />
       <source>&amp;Background color...</source>
       <translation>&amp;Hintergrundfarbe...</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="107" />
+      <location filename="../textformattingtoolbar.py" line="124" />
+      <location filename="../textformattingtoolbar.py" line="108" />
       <source>&amp;Preferences</source>
-      <translation type="unfinished" />
+      <translation>&amp;Einstellungen</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="245" />
+      <location filename="../textformattingtoolbar.py" line="128" />
+      <source>&amp;New note in this window…</source>
+      <translation>&amp;Neue Notiz in diesem Fenster…</translation>
+    </message>
+    <message>
+      <location filename="../textformattingtoolbar.py" line="258" />
       <source>Insert hyperlink</source>
       <translation>Hyperlink einfügen</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="246" />
+      <location filename="../textformattingtoolbar.py" line="259" />
       <source>Addr&amp;ess:</source>
       <translation>&amp;Adresse:</translation>
     </message>
@@ -1004,16 +1047,6 @@
   <context>
     <name>Welcome</name>
     <message>
-      <location filename="../ui/ui_welcome.py" line="15" />
-      <source>Welcome to nobleNote</source>
-      <translation>Willkommen bei nobleNote</translation>
-    </message>
-    <message>
-      <location filename="../ui/ui_welcome.py" line="35" />
-      <source>&amp;Browse</source>
-      <translation>&amp;Duchsuchen</translation>
-    </message>
-    <message>
       <location filename="../welcome.py" line="41" />
       <source>Choose a directory</source>
       <translation>Ordner auswählen</translation>
@@ -1057,33 +1090,43 @@ The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>
       <translation />
     </message>
+    <message>
+      <location filename="../ui/ui_welcome.py" line="15" />
+      <source>Welcome to nobleNote</source>
+      <translation>Willkommen bei nobleNote</translation>
+    </message>
+    <message>
+      <location filename="../ui/ui_welcome.py" line="35" />
+      <source>&amp;Browse</source>
+      <translation>&amp;Durchsuchen</translation>
+    </message>
   </context>
   <context>
     <name>_HistoryModel</name>
     <message>
       <location filename="../historywindow.py" line="56" />
       <source>Date and time</source>
-      <translation type="unfinished" />
+      <translation>Datum und Uhrzeit</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="57" />
       <source>Action</source>
-      <translation type="unfinished" />
+      <translation>Aktion</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="58" />
       <source>Text</source>
-      <translation type="unfinished" />
+      <translation>Text</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="77" />
       <source>Removed text:</source>
-      <translation type="unfinished" />
+      <translation>Gelöschter Text:</translation>
     </message>
     <message>
       <location filename="../historywindow.py" line="79" />
       <source>Added text:</source>
-      <translation type="unfinished" />
+      <translation>Hinzugefügter Text:</translation>
     </message>
   </context>
 </TS>

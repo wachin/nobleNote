@@ -191,7 +191,7 @@
   <context>
     <name>MainWindow</name>
     <message>
-      <location filename="../mainwindow.py" line="956" />
+      <location filename="../mainwindow.py" line="958" />
       <location filename="../mainwindow.py" line="51" />
       <source>&amp;Restore</source>
       <translation>&amp;Restaurar</translation>
@@ -213,78 +213,78 @@
       <translation>predeterminado</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="482" />
+      <location filename="../mainwindow.py" line="484" />
       <source>Note does not exist</source>
       <translation>La nota no existe</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="483" />
+      <location filename="../mainwindow.py" line="485" />
       <source>The selected note cannot be opened because it has been moved or renamed!</source>
       <translation>No se puede abrir la nota seleccionada porque se ha movido o renombrado.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="514" />
+      <location filename="../mainwindow.py" line="516" />
       <source>new notebook</source>
       <translation>Nueva libreta de notas</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="519" />
+      <location filename="../mainwindow.py" line="521" />
       <source>new notebook (%1)</source>
       <translation>Nueva libreta de notas (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="531" />
+      <location filename="../mainwindow.py" line="533" />
       <source>new note</source>
       <translation>nota nueva</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="536" />
+      <location filename="../mainwindow.py" line="538" />
       <source>new note (%1)</source>
       <translation>nota nueva (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="604" />
-      <location filename="../mainwindow.py" line="572" />
+      <location filename="../mainwindow.py" line="606" />
+      <location filename="../mainwindow.py" line="574" />
       <source>Notebook could not be deleted</source>
       <translation>No se pudo eliminar la libreta de notas</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="573" />
+      <location filename="../mainwindow.py" line="575" />
       <source>The notebook could not be deleted because one notebook must remain</source>
       <translation>No se pudo eliminar la libreta de notas porque debe quedar al menos una</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="582" />
+      <location filename="../mainwindow.py" line="584" />
       <source>Delete Notebook</source>
       <translation>Eliminar libreta de notas</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="583" />
+      <location filename="../mainwindow.py" line="585" />
       <source>Are you sure you want to delete the notebook "%1" and move all containing notes to the trash?</source>
       <translation>¿Está seguro de que desea eliminar la libreta de notas «%1» y mover todas las notas que contiene a la  papelera?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="605" />
+      <location filename="../mainwindow.py" line="607" />
       <source>The notebook could not be deleted because one or more notes inside the notebook could not be deleted.</source>
       <translation>No se pudo eliminar la libreta de notas porque no se pudieron eliminar una o más notas de su interior.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="652" />
+      <location filename="../mainwindow.py" line="654" />
       <source>&amp;Open notes</source>
       <translation>&amp;Abrir notas</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="660" />
+      <location filename="../mainwindow.py" line="662" />
       <source>Show &amp;Source</source>
       <translation>Mostrar código &amp;fuente</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="705" />
+      <location filename="../mainwindow.py" line="707" />
       <source>Copy error</source>
       <translation>Copiar error</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="706" />
+      <location filename="../mainwindow.py" line="708" />
       <source>Notes of the same names already exist in this notebook:
 
 %1</source>
@@ -293,32 +293,32 @@
 %1</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="741" />
+      <location filename="../mainwindow.py" line="743" />
       <source>&lt;h1&gt;{0} version {1}&lt;/h1&gt;&lt;p&gt;&lt;b&gt;{0}&lt;/b&gt; is a note taking application&lt;/p&gt;&lt;p&gt;Copyright © 2020 Christian Metscher&lt;/p&gt;&lt;p&gt;This is the PyQt6 port of nobleNote.&lt;/p&gt;&lt;p&gt;THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.&lt;/p&gt;&lt;p&gt;PyQt6&lt;/p&gt;</source>
       <translation>&lt;h1&gt;{0} versión {1}&lt;/h1&gt;&lt;p&gt;&lt;b&gt;{0}&lt;/b&gt; es una aplicación para tomar notas&lt;/p&gt;&lt;p&gt;Copyright © 2020 Christian Metscher&lt;/p&gt;&lt;p&gt;Este es el port a PyQt6 de nobleNote.&lt;/p&gt;&lt;p&gt;EL SOFTWARE SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUIDAS, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO Y NO INFRACCIÓN.&lt;/p&gt;&lt;p&gt;PyQt6&lt;/p&gt;</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="751" />
+      <location filename="../mainwindow.py" line="753" />
       <source>About </source>
       <translation>Acerca de </translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="768" />
+      <location filename="../mainwindow.py" line="770" />
       <source>Deleting notes</source>
       <translation>Eliminando notas</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="769" />
+      <location filename="../mainwindow.py" line="771" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
       <translation>¿Está seguro de que quiere eliminar permanentemente las notas seleccionadas?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="772" />
+      <location filename="../mainwindow.py" line="774" />
       <source>Delete Multiple Notes</source>
       <translation>Eliminar múltiples notas</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="773" />
+      <location filename="../mainwindow.py" line="775" />
       <source>Are you sure you want to move these %1 notes to the trash?
 
 %2</source>
@@ -327,17 +327,17 @@
 %2</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="777" />
+      <location filename="../mainwindow.py" line="779" />
       <source>Delete Note</source>
       <translation>Eliminar nota</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="778" />
+      <location filename="../mainwindow.py" line="780" />
       <source>Are you sure you want to move the note %1 to the trash?</source>
       <translation>¿Está seguro de que quiere mover la nota %1 a la papelera?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="923" />
+      <location filename="../mainwindow.py" line="925" />
       <source>&amp;Minimize</source>
       <translation>&amp;Minimizar</translation>
     </message>
@@ -511,129 +511,156 @@
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="115" />
+      <location filename="../note.py" line="121" />
       <source>&amp;Undo</source>
       <translation>&amp;Deshacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="117" />
+      <location filename="../note.py" line="123" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Deshacer (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="119" />
+      <location filename="../note.py" line="125" />
       <source>&amp;Redo</source>
       <translation>&amp;Rehacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="123" />
+      <location filename="../note.py" line="129" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Rehacer (Ctrl+Shift+Z o Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="125" />
+      <location filename="../note.py" line="131" />
       <source>Change &amp;history…</source>
       <translation>&amp;Historial de cambios…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="129" />
+      <location filename="../note.py" line="135" />
       <source>Always on top</source>
       <translation>Siempre encima</translation>
     </message>
     <message>
-      <location filename="../note.py" line="312" />
-      <location filename="../note.py" line="302" />
-      <location filename="../note.py" line="248" />
-      <location filename="../note.py" line="231" />
+      <location filename="../note.py" line="139" />
+      <source>&amp;New note in this window…</source>
+      <translation>&amp;Nueva nota en esta ventana…</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="750" />
+      <location filename="../note.py" line="332" />
+      <location filename="../note.py" line="322" />
+      <location filename="../note.py" line="268" />
+      <location filename="../note.py" line="251" />
       <source>The note is read-only</source>
       <translation>La nota es de solo lectura</translation>
     </message>
     <message>
-      <location filename="../note.py" line="235" />
+      <location filename="../note.py" line="255" />
       <source>Nothing to undo</source>
       <translation>No hay nada que deshacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="266" />
-      <location filename="../note.py" line="236" />
+      <location filename="../note.py" line="286" />
+      <location filename="../note.py" line="256" />
       <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
       <translation>Rehacer con Ctrl+Shift+Z (o Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="252" />
+      <location filename="../note.py" line="272" />
       <source>Nothing to redo</source>
       <translation>No hay nada que rehacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="269" />
-      <location filename="../note.py" line="252" />
+      <location filename="../note.py" line="289" />
+      <location filename="../note.py" line="272" />
       <source>Undo with Ctrl+Z</source>
       <translation>Deshacer con Ctrl+Z</translation>
     </message>
     <message>
-      <location filename="../note.py" line="265" />
+      <location filename="../note.py" line="285" />
       <source>Undone</source>
       <translation>Deshecho</translation>
     </message>
     <message>
-      <location filename="../note.py" line="268" />
+      <location filename="../note.py" line="288" />
       <source>Redone</source>
       <translation>Rehecho</translation>
     </message>
     <message>
-      <location filename="../note.py" line="275" />
+      <location filename="../note.py" line="295" />
       <source>Restored: «%1»</source>
       <translation>Restaurado: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="277" />
+      <location filename="../note.py" line="297" />
       <source>Written: «%1»</source>
       <translation>Escrito: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="279" />
+      <location filename="../note.py" line="299" />
       <source>Removed: «%1»</source>
       <translation>Quitado: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="285" />
+      <location filename="../note.py" line="754" />
+      <location filename="../note.py" line="305" />
       <source>The history is not ready</source>
       <translation>El historial no está listo</translation>
     </message>
     <message>
-      <location filename="../note.py" line="320" />
+      <location filename="../note.py" line="340" />
       <source>The note could not be restored</source>
       <translation>No se pudo restaurar la nota</translation>
     </message>
     <message>
-      <location filename="../note.py" line="321" />
+      <location filename="../note.py" line="341" />
       <source>Its text no longer matches the recorded changes.</source>
       <translation>Su texto ya no coincide con los cambios registrados.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="330" />
+      <location filename="../note.py" line="350" />
       <source>Note restored</source>
       <translation>Nota restaurada</translation>
     </message>
     <message>
-      <location filename="../note.py" line="331" />
+      <location filename="../note.py" line="351" />
       <source>The later changes are still in the history.</source>
       <translation>Los cambios posteriores siguen en el historial.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="332" />
+      <location filename="../note.py" line="352" />
       <source>History: Ctrl+Shift+H</source>
       <translation>Historial: Ctrl+Shift+H</translation>
     </message>
     <message>
-      <location filename="../note.py" line="498" />
+      <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
       <translation>Ocultar barras de herramientas</translation>
     </message>
     <message>
-      <location filename="../note.py" line="500" />
+      <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
       <translation>Mostrar barras de herramientas</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="756" />
+      <source>new note</source>
+      <translation>nueva nota</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="758" />
+      <source>New note</source>
+      <translation>Nueva nota</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="759" />
+      <source>Name of the new note:</source>
+      <translation>Nombre de la nueva nota:</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="779" />
+      <source>The note could not be created</source>
+      <translation>No se pudo crear la nota</translation>
     </message>
     <message>
       <location filename="../ui/ui_note.py" line="15" />
@@ -685,17 +712,27 @@
   <context>
     <name>NoteTitleBar</name>
     <message>
-      <location filename="../titlebar.py" line="125" />
+      <location filename="../titlebar.py" line="117" />
+      <source>Previous note</source>
+      <translation>Nota anterior</translation>
+    </message>
+    <message>
+      <location filename="../titlebar.py" line="120" />
+      <source>Next note</source>
+      <translation>Nota siguiente</translation>
+    </message>
+    <message>
+      <location filename="../titlebar.py" line="139" />
       <source>Minimize</source>
       <translation>Minimizar</translation>
     </message>
     <message>
-      <location filename="../titlebar.py" line="128" />
+      <location filename="../titlebar.py" line="142" />
       <source>Maximize</source>
       <translation>Maximizar</translation>
     </message>
     <message>
-      <location filename="../titlebar.py" line="131" />
+      <location filename="../titlebar.py" line="145" />
       <source>Close</source>
       <translation>Cerrar</translation>
     </message>
@@ -866,67 +903,73 @@
   <context>
     <name>TextFormattingToolbar</name>
     <message>
-      <location filename="../textformattingtoolbar.py" line="21" />
+      <location filename="../textformattingtoolbar.py" line="22" />
       <source>Format actions</source>
       <translation>Acciones de formato</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="32" />
+      <location filename="../textformattingtoolbar.py" line="33" />
       <source>&amp;Bold</source>
       <translation>&amp;Negrita</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="42" />
+      <location filename="../textformattingtoolbar.py" line="43" />
       <source>&amp;Italic</source>
       <translation>&amp;Cursiva</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="52" />
+      <location filename="../textformattingtoolbar.py" line="53" />
       <source>&amp;Underline</source>
       <translation>&amp;Subrayado</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="62" />
+      <location filename="../textformattingtoolbar.py" line="63" />
       <source>&amp;Strike Out</source>
       <translation>&amp;Tachado</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="72" />
+      <location filename="../textformattingtoolbar.py" line="73" />
       <source>&amp;Hyperlink</source>
       <translation>&amp;Hiperenlace</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="78" />
+      <location filename="../textformattingtoolbar.py" line="79" />
       <source>&amp;Clear formatting</source>
       <translation>&amp;Limpiar formato</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="84" />
+      <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
       <translation>Punto de lista</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="93" />
+      <location filename="../textformattingtoolbar.py" line="94" />
       <source>&amp;Text color...</source>
       <translation>Color del &amp;texto…</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="100" />
+      <location filename="../textformattingtoolbar.py" line="101" />
       <source>&amp;Background color...</source>
       <translation>Color del &amp;fondo…</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="107" />
+      <location filename="../textformattingtoolbar.py" line="124" />
+      <location filename="../textformattingtoolbar.py" line="108" />
       <source>&amp;Preferences</source>
       <translation>&amp;Preferencias</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="245" />
+      <location filename="../textformattingtoolbar.py" line="128" />
+      <source>&amp;New note in this window…</source>
+      <translation>&amp;Nueva nota en esta ventana…</translation>
+    </message>
+    <message>
+      <location filename="../textformattingtoolbar.py" line="258" />
       <source>Insert hyperlink</source>
       <translation>Insertar hiperenlace</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="246" />
+      <location filename="../textformattingtoolbar.py" line="259" />
       <source>Addr&amp;ess:</source>
       <translation>&amp;Dirección:</translation>
     </message>
@@ -1005,16 +1048,6 @@
   <context>
     <name>Welcome</name>
     <message>
-      <location filename="../ui/ui_welcome.py" line="15" />
-      <source>Welcome to nobleNote</source>
-      <translation>Bienvenido/a nobleNote</translation>
-    </message>
-    <message>
-      <location filename="../ui/ui_welcome.py" line="35" />
-      <source>&amp;Browse</source>
-      <translation>&amp;Examinar</translation>
-    </message>
-    <message>
       <location filename="../welcome.py" line="41" />
       <source>Choose a directory</source>
       <translation>Elija un directorio</translation>
@@ -1067,6 +1100,16 @@ You can choose a new directory where the notes will be saved in. Otherwise chang
       <translation>¡Bienvenido/a a nobleNote!
 La ruta donde están las notas no es escribible.
 Puede elegir un nuevo directorio donde se guarden las notas. De lo contrario, es posible que los cambios no se guarden.</translation>
+    </message>
+    <message>
+      <location filename="../ui/ui_welcome.py" line="15" />
+      <source>Welcome to nobleNote</source>
+      <translation>Bienvenido a nobleNote</translation>
+    </message>
+    <message>
+      <location filename="../ui/ui_welcome.py" line="35" />
+      <source>&amp;Browse</source>
+      <translation>&amp;Examinar</translation>
     </message>
   </context>
   <context>

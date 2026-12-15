@@ -7,9 +7,9 @@ is still kept in [NEWS](NEWS).
 
 ### Added
 
-- Complete port from C++/Qt6 to Python/PyQt6: all 26 `.cpp` files have an
-  equivalent module in `src/noblenote/`, and the 5 `.ui` forms are ported to
-  `src/noblenote/ui/`.
+- Complete port from C++/Qt6 to Python/PyQt6: every `.cpp` file was ported to a
+  module in `src/noblenote/`, and the 5 `.ui` forms are ported to
+  `src/noblenote/ui/`. The unused XOR helper was removed later.
 - Custom frameless title bar with the note title, the formatting toolbar and
   the minimize, maximize and close buttons in a single row. The window can be
   moved and resized from its edges.
@@ -35,6 +35,11 @@ is still kept in [NEWS](NEWS).
   (`Ctrl+Shift+H`) lists every change, can copy or insert deleted text, and
   can put the note back to exactly how it was right after any change by
   undoing the later changes one by one; nothing is removed from the history.
+- Linked notes in the same window: the gear button and the context menu offer
+  "New note in this window…", which asks for a name, creates the note in the
+  same notebook and shows it in the current window. Arrows in the title bar
+  switch between the linked notes, and the relation is saved per note UUID so
+  it survives restarts and renames. Separate note windows still work as before.
 
 ### Changed
 
@@ -43,14 +48,15 @@ is still kept in [NEWS](NEWS).
 - Translations regenerated with `pylupdate6 --no-obsolete`. Form strings are
   now extracted from the Python UI code (`translate(...)` calls) instead of the
   original `.ui` files, so they no longer depend on them. The new strings are
-  translated into Spanish and available for the other languages, which show
-  the English text until they are translated.
+  translated into all 11 languages, so no language shows English text for
+  the new strings.
 
 ### Removed
 
 - The original C++ sources (`src/*.cpp`, `src/*.h`, `nobleNote.pro`,
   `nobleNote.qrc`, `icon.rc`) and the five `.ui` forms, now that the PyQt6 port
   no longer needs them. They remain available at the tag `v1.5.0-cpp`.
+- `xorcipher.py`, the unused XOR helper that the C++ version also never used.
 
 ### Notes
 

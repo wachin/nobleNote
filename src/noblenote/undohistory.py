@@ -311,6 +311,15 @@ class UndoHistory(QObject):
         self.reset_baseline(ENTRY_OPEN)
 
     # ------------------------------------------------------------------
+    def detach(self):
+        """Stop recording the shared document (the note window changed note)."""
+        self.flush()
+        self._timer.stop()
+        try:
+            self.document_.contentsChanged.disconnect(self._on_contents_change)
+        except (TypeError, RuntimeError):
+            pass
+
     def entries(self, limit: Optional[int] = None) -> list[HistoryEntry]:
         return self.database_.entries(self.note_id_, limit)
 

@@ -464,6 +464,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                     and note.note_descriptor().uuid() == uuid_
                     and uuid_ is not None):
                 return note
+            if uuid_ is not None and note.switch_to_uuid(uuid_):
+                return note
             if uuid_ is None:
                 if QFileInfo(note.note_descriptor().file_path()) == QFileInfo(file_path):
                     return note

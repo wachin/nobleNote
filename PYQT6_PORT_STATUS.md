@@ -4,7 +4,8 @@ Estado del port de C++/Qt6 a Python/PyQt6.
 
 ## Estado actual: COMPLETO (a nivel de codigo)
 
-- **26/26** archivos `.cpp` tienen equivalente en `src/noblenote/` (37 modulos, todos importan).
+- **25/26** archivos `.cpp` tienen equivalente en `src/noblenote/` (36 modulos, todos importan);
+  `xorcipher` no se usaba y se borro.
 - **164 metodos** del C++: 149 con el mismo nombre en snake_case, 15 renombrados o codigo muerto (ver abajo).
 - **5/5** formularios `.ui` portados a `src/noblenote/ui/ui_*.py`.
 - **Traducciones funcionando**: 11 idiomas, `.qm` versionados y traductor cargado al arrancar.
@@ -36,7 +37,7 @@ Layout `src`, asi que `PYTHONPATH=src` (o la instalacion) es obligatorio: el paq
 ## Estructura del port
 
 ```
-src/noblenote/                 # 34 modulos
+src/noblenote/                 # 33 modulos
 ├── __init__.py                # marca de paquete
 ├── __main__.py                # python3 -m noblenote
 ├── main.py                    # QApplication, QSettings portables, traductores
@@ -65,7 +66,6 @@ src/noblenote/                 # 34 modulos
 ├── noteimporter.py            # importador de notas tomboy/gnote
 ├── systemtraycreator.py       # menu "abrir notas desde la bandeja"
 ├── datetimeutil.py            # fechas y UUID
-├── xorcipher.py               # cifrado XOR (sin uso, igual que en el C++)
 ├── abstractnotereader.py      # clase base
 ├── resources.py               # iconos SVG + alias del resource original
 ├── titlebar.py                # barra de titulo propia (modulo nuevo)
@@ -120,12 +120,7 @@ lrelease src/noblenote/translations/noblenote_es.ts -qm src/noblenote/translatio
 
 | idioma | traducidas |
 |--------|-----------|
-| es | 148/148 |
-| cs, de, de_DE, pl, ru | 137/148 |
-| ms, uk | 136/148 |
-| gl | 134/148 |
-| fr | 133/148 |
-| ast | 128/148 |
+| es, ast, cs, de, de_DE, fr, gl, ms, pl, ru, uk | 207/207 |
 
 Los huecos restantes son textos que nunca estuvieron traducidos en el `.ts` original (no fallos
 del cableado). Los formularios usan `translate = QCoreApplication.translate` y llamadas
@@ -136,7 +131,7 @@ nombre (por ejemplo `_translate`), asi que las cadenas nuevas deben escribirse c
 ## Verificado
 
 - `python3 -m compileall src/noblenote` sin errores.
-- Los 34 modulos importan; `MainWindow`, `Preferences`, `Trash` y `Welcome` se instancian
+- Los 33 modulos importan; `MainWindow`, `Preferences`, `Trash` y `Welcome` se instancian
   sin el C++ ni los `.ui` en el arbol de trabajo.
 - Smoke test de 7 pasos (abajo) completo.
 - Escritura/lectura de nota HTML con UUID y `find_uuid`.
@@ -155,11 +150,11 @@ nombre (por ejemplo `_translate`), asi que las cadenas nuevas deben escribirse c
 - [ ] Validar lo anterior en una sesion grafica real (incluidos el aviso grande al deshacer y la ventana de historial).
 - [x] Borrar el C++ (`src/*.cpp|h`, `nobleNote.pro`, `nobleNote.qrc`, `icon.rc`) y los 5 `.ui`
       de `src/noblenote/ui/`. Recuperable con `git checkout v1.5.0-cpp -- src/`.
-- [ ] Valorar borrar `xorcipher.py` (sin uso, igual que en el C++).
-- [ ] Ajustar `noblenote.desktop` (`Exec=noblenote`, `Icon=noblenote` -> instalar `noblenote.svg`
-      en `/usr/share/pixmaps/` o en el tema hicolor).
-- [ ] Rellenar los huecos de ast/gl/cs/de/ms/pl/ru/uk si se quieren completar.
-- [ ] El texto de "Acerca de" es propio del port (menciona PyQt6), asi que es una cadena nueva.
+- [x] Borrar `xorcipher.py` (sin uso, igual que en el C++).
+- [x] Ajustar `noblenote.desktop` (`TryExec`, `StartupWMClass` y nombre generico en espanol;
+      la instalacion del icono en el tema hicolor esta documentada en el README).
+- [x] Rellenar los huecos de ast/gl/cs/de/ms/pl/ru/uk: los 11 idiomas estan al 207/207.
+- [x] Traducir el texto de "Acerca de" del port (menciona PyQt6) en los 11 idiomas.
 
 ## Smoke test
 
@@ -269,7 +264,7 @@ En offscreen aparecen avisos inofensivos (`QFileSystemWatcher::addPaths: list is
 | `src/noteimporter.{cpp,h}` | `src/noblenote/noteimporter.py` |
 | `src/systemtraycreator.{cpp,h}` | `src/noblenote/systemtraycreator.py` |
 | `src/datetime.{cpp,h}` | `src/noblenote/datetimeutil.py` |
-| `src/xorcipher.{cpp,h}` | `src/noblenote/xorcipher.py` (sin uso) |
+| `src/xorcipher.{cpp,h}` | eliminado (no se usaba en el C++ ni en el port) |
 | `src/abstractnotereader.{cpp,h}` | `src/noblenote/abstractnotereader.py` |
 | `src/ui/*.ui` | `src/noblenote/ui/ui_*.py` |
 | `nobleNote.qrc` | `src/noblenote/resources.py` + `icons/light/` + `icons/dark/` |

@@ -6,7 +6,7 @@ The native title bar is dropped so that the text formatting actions can live
 in the same row as the note title, keeping everything as compact as possible.
 """
 
-from PyQt6.QtCore import QEvent, QObject, QSize, Qt
+from PyQt6.QtCore import QEvent, QObject, QSize, Qt, pyqtSignal
 from PyQt6.QtGui import QFontMetrics
 from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QSizePolicy, QStyle,
                              QToolButton, QWidget)
@@ -91,6 +91,9 @@ class WindowResizeGrips(QObject):
 class NoteTitleBar(QWidget):
     """Custom title bar: app icon, note title, formatting toolbar, buttons."""
 
+    previousRequested = pyqtSignal()
+    nextRequested = pyqtSignal()
+
     def __init__(self, window: QWidget, toolbar: QWidget, parent=None):
         super().__init__(parent)
         self.window_ = window
@@ -107,6 +110,17 @@ class NoteTitleBar(QWidget):
         self.icon_label = QLabel(self)
         self.icon_label.setFixedSize(QSize(16, 16))
         layout.addWidget(self.icon_label)
+
+        # arrows to switch between the notes linked to this note window
+        self.previous_button = self._nav_button(
+            QStyle.StandardPixmap.SP_ArrowLeft,
+            self.previousRequested.emit, self.tr("Previous note"))
+        self.next_button = self._nav_button(
+            QStyle.StandardPixmap.SP_ArrowRight,
+            self.nextRequested.emit, self.tr("Next note"))
+        layout.addWidget(self.previous_button)
+        layout.addWidget(self.next_button)
+        self.set_navigation(False, False, False)
 
         self.title_label = QLabel(self)
         self.title_label.setSizePolicy(QSizePolicy.Policy.Ignored,
@@ -141,6 +155,25 @@ class NoteTitleBar(QWidget):
             watcher.paletteChanged.connect(self.refresh)
 
     # ------------------------------------------------------------------
+    def _nav_button(self, standard_pixmap, slot, tooltip) -> QToolButton:
+        button = QToolButton(self)
+        button.setAutoRaise(True)
+        button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        button.setToolTip(tooltip)
+        button.setIconSize(QSize(14, 14))
+        button.setFixedSize(QSize(20, TITLE_BAR_HEIGHT - 4))
+        button.setProperty("standardPixmap", int(standard_pixmap))
+        button.clicked.connect(slot)
+        return button
+
+    def set_navigation(self, visible: bool, can_previous: bool,
+                       can_next: bool):
+        """Show the arrows when the note belongs to a group of notes."""
+        self.previous_button.setVisible(visible)
+        self.next_button.setVisible(visible)
+        self.previous_button.setEnabled(can_previous)
+        self.next_button.setEnabled(can_next)
+
     def _window_button(self, standard_pixmap, slot, tooltip) -> QToolButton:
         button = QToolButton(self)
         button.setAutoRaise(True)
@@ -162,6 +195,9 @@ class NoteTitleBar(QWidget):
     def refresh(self):
         """Re-create the icons after the application palette changed."""
         self.icon_label.setPixmap(icon("nobleNote").pixmap(16, 16))
+        for button in (self.previous_button, self.next_button):
+            button.setIcon(self.style().standardIcon(
+                QStyle.StandardPixmap(button.property("standardPixmap"))))
         for button in (self.minimize_button, self.maximize_button,
                        self.close_button):
             button.setIcon(self._standard_icon(button))
