@@ -14,7 +14,7 @@ StartupNotify=true
 Keywords=Note;Notes;Notice;Sticker;Memo;
 Keywords[es]=Nota;Notas;Aviso;Recordatorio;
 # Icon=noblenote es el nombre del icono en el tema: se resuelve instalando
-# src/noblenote/icons/noblenote.svg como noblenote.svg dentro de
+# src/noblenote/icons/light/noblenote.svg como noblenote.svg dentro de
 # hicolor/scalable/apps (o en /usr/share/pixmaps). Si prefieres no tocar el
 # tema de iconos, usa una ruta absoluta:  Icon=/ruta/a/noblenote.svg
 # Exec=noblenote necesita el comando en el PATH de la sesión gráfica; si lo

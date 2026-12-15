@@ -73,7 +73,7 @@ src/noblenote/                 # 34 modulos
 ├── version.py                 # version.txt
 ├── version.txt                # 1.5.0
 ├── requirements.txt           # dependencias (tambien en pyproject.toml)
-├── icons/                     # 20 SVG + dark/ (11 SVG) + noblenote.ico
+├── icons/                     # light/ (22 SVG + noblenote.ico) + dark/ (14 SVG)
 ├── translations/              # 11 .ts + 11 .qm
 └── ui/                        # ui_*.py
 ```
@@ -272,7 +272,7 @@ En offscreen aparecen avisos inofensivos (`QFileSystemWatcher::addPaths: list is
 | `src/xorcipher.{cpp,h}` | `src/noblenote/xorcipher.py` (sin uso) |
 | `src/abstractnotereader.{cpp,h}` | `src/noblenote/abstractnotereader.py` |
 | `src/ui/*.ui` | `src/noblenote/ui/ui_*.py` |
-| `nobleNote.qrc` | `src/noblenote/resources.py` + `icons/` |
+| `nobleNote.qrc` | `src/noblenote/resources.py` + `icons/light/` + `icons/dark/` |
 | `nobleNote.pro` (`TRANSLATIONS`) | `pylupdate6` + `lrelease` (ver arriba) |
 | `version.txt` | `src/noblenote/version.txt` (leido por `version.py`) |
 

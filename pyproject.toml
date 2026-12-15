@@ -50,8 +50,8 @@ version = { file = "src/noblenote/version.txt" }
 [tool.setuptools.package-data]
 noblenote = [
     "version.txt",
-    "icons/*.svg",
-    "icons/*.ico",
+    "icons/light/*.svg",
+    "icons/light/*.ico",
     "icons/dark/*.svg",
     "translations/*.ts",
     "translations/*.qm",

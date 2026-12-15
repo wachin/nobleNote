@@ -121,13 +121,13 @@ be changed later in *Preferences*. The configuration file is `~/.config/nobleNot
 ### Desktop entry and icon
 
 The repository ships the two files a launcher needs: `noblenote.desktop` and the SVG
-icon at `src/noblenote/icons/noblenote.svg`.
+icon at `src/noblenote/icons/light/noblenote.svg`.
 
 Per user (no root needed):
 
 ```bash
 install -Dm644 noblenote.desktop ~/.local/share/applications/noblenote.desktop
-install -Dm644 src/noblenote/icons/noblenote.svg \
+install -Dm644 src/noblenote/icons/light/noblenote.svg \
         ~/.local/share/icons/hicolor/scalable/apps/noblenote.svg
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor 2>/dev/null || true
@@ -137,7 +137,7 @@ System-wide:
 
 ```bash
 sudo install -Dm644 noblenote.desktop /usr/share/applications/noblenote.desktop
-sudo install -Dm644 src/noblenote/icons/noblenote.svg \
+sudo install -Dm644 src/noblenote/icons/light/noblenote.svg \
      /usr/share/icons/hicolor/scalable/apps/noblenote.svg
 sudo update-desktop-database /usr/share/applications
 sudo gtk-update-icon-cache -f -t /usr/share/icons/hicolor

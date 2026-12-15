@@ -4,8 +4,9 @@
 
 In the C++ version the icons were compiled into the binary through a Qt
 resource file.
-In this Python port we ship the very same svg files as package data
-(see the icons/ directory next to this module).
+In this Python port we ship the very same svg files as package data:
+the light color scheme icons live in icons/light/ and the redrawn dark ones
+in icons/dark/, next to this module.
 
 Most of the icons are drawn with dark grey strokes (#535353, #000000), which
 makes them invisible on a dark color scheme.  Those monochrome icons are
@@ -13,7 +14,7 @@ re-rendered with the palette's text color, keeping the original grey levels as
 opacity.  Colored icons (the logo, the eraser, the folder glyphs, ...) are
 returned untouched, and nothing changes on light color schemes.
 
-A few icons have a redrawn version for dark color schemes (flat light glyphs).
+A few icons have a redrawn version (flat glyphs).
 They live in the dark/ subdirectory under the same file name; on a dark scheme
 they take precedence and their flat color is replaced with the palette text
 color, so they keep following the color scheme (and qt6ct) as well.
@@ -35,8 +36,20 @@ except ImportError:  # pragma: no cover - fall back to the plain svg icon
 
 ICON_DIR = Path(__file__).resolve().parent / "icons"
 
+# Light color scheme icons.
+LIGHT_ICON_DIR = ICON_DIR / "light"
+
 # Icons redrawn for dark color schemes, picked by file name when one exists.
 DARK_ICON_DIR = ICON_DIR / "dark"
+
+# These redrawn glyphs are flat and easier to read than the old shaded
+# drawings, so they are used on light color schemes too, in the dark gray of
+# the undo and redo icons.
+LIGHT_GLYPH_COLOR = "#535353"
+_FLAT_ON_LIGHT = {
+    "file.svg", "filenew.svg", "fileremove.svg", "filerename.svg",
+    "preferences.svg", "trash.svg",
+}
 
 # aliases used by the original Qt resource file
 _ALIASES = {
@@ -110,14 +123,25 @@ def _variant_path(name: str) -> Path:
     """The svg of this alias for the current color scheme.
 
     On a dark scheme a redrawn icon in dark/ wins over the default one; icons
-    that only exist in one version are shared by both schemes.
+    that only exist in one version are shared by both schemes.  A few flat
+    redrawn glyphs are also used on light schemes.
     """
     filename = _ALIASES.get(name, name)
+    redrawn = DARK_ICON_DIR / filename
+    if redrawn.exists() and (_is_dark_scheme() or filename in _FLAT_ON_LIGHT):
+        return redrawn
+    return LIGHT_ICON_DIR / filename
+
+
+def _glyph_color() -> QColor:
+    """Color of the redrawn glyphs.
+
+    On a dark scheme they follow the palette text color; on a light scheme
+    they use the dark gray of the undo and redo icons.
+    """
     if _is_dark_scheme():
-        redrawn = DARK_ICON_DIR / filename
-        if redrawn.exists():
-            return redrawn
-    return ICON_DIR / filename
+        return _text_color()
+    return QColor(LIGHT_GLYPH_COLOR)
 
 
 def _render(renderer, size: int) -> QImage:
@@ -269,7 +293,7 @@ def icon(name: str) -> QIcon:
         # fall back to the theme icon when the svg is not present
         return QIcon.fromTheme(name)
     if path.parent == DARK_ICON_DIR:
-        color = _text_color()
+        color = _glyph_color()
         key = (str(path), color.name())
         if key not in _icon_cache:
             _icon_cache[key] = (_retint_redrawn(path, color)
