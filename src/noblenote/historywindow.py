@@ -3,7 +3,7 @@
 """The window that lists the persistent history of a note.
 
 Every recorded change can be read, copied and inserted back into the note, and
-the note can be restored to the closest saved point in the past.
+the note can be put back to exactly how it was right after any of them.
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ class HistoryWindow(QDialog):
     """Lists the history of one note and recovers text from it."""
 
     insertRequested = pyqtSignal(str)
-    restoreRequested = pyqtSignal(str)
+    restoreRequested = pyqtSignal(int)
 
     def __init__(self, history: UndoHistory, note_title: str, parent=None):
         super().__init__(parent)
@@ -102,7 +102,8 @@ class HistoryWindow(QDialog):
         explanation = QLabel(self.tr(
             "Every change of this note is kept here, also after closing "
             "nobleNote. Select a change to read, copy or insert the deleted "
-            "text, or to restore the note to a saved point."), self)
+            "text, or to restore the note to how it was right after that "
+            "change."), self)
         explanation.setWordWrap(True)
         layout.addWidget(explanation)
 
@@ -252,23 +253,32 @@ class HistoryWindow(QDialog):
         entry = self._selected_entry()
         if entry is None:
             return
-        checkpoint = self.history_.checkpoint(entry.id)
-        if checkpoint is None:
-            QMessageBox.information(
-                self, self.tr("Restore the note"),
-                self.tr("There is no saved restoration point before this "
-                        "change. Open the note and make a change first."))
-            return
-        html, timestamp = checkpoint
+        if self.history_.exact_point_available(entry.id):
+            moment = entry.timestamp.strftime("%Y-%m-%d %H:%M:%S")
+            question = self.tr(
+                "The note will go back to exactly how it was right after this "
+                "change (%1), undoing the later changes one by one. They are "
+                "not deleted from the history: you can read them here again. "
+                "Do you want to continue?").replace("%1", moment)
+        else:
+            # changes recorded by an older version have no position
+            checkpoint = self.history_.checkpoint(entry.id)
+            if checkpoint is None:
+                QMessageBox.information(
+                    self, self.tr("Restore the note"),
+                    self.tr("There is no saved restoration point before this "
+                            "change. Open the note and make a change first."))
+                return
+            moment = checkpoint[1].strftime("%Y-%m-%d %H:%M:%S")
+            question = self.tr(
+                "The note will go back to its state at %1. Later changes are "
+                "not deleted from the history: you can read them here "
+                "again. Do you want to continue?").replace("%1", moment)
         answer = QMessageBox.question(
-            self, self.tr("Restore the note"),
-            self.tr("The note will go back to its state at %1. Later changes "
-                    "are not deleted from the history: you can read them "
-                    "here again. Do you want to continue?")
-            .replace("%1", timestamp.strftime("%Y-%m-%d %H:%M:%S")),
+            self, self.tr("Restore the note"), question,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No)
         if answer != QMessageBox.StandardButton.Yes:
             return
-        self.restoreRequested.emit(html)
+        self.restoreRequested.emit(entry.id)
         self.refresh()

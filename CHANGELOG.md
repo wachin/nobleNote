@@ -33,7 +33,8 @@ is still kept in [NEWS](NEWS).
   the removed and added text in a SQLite database next to the settings file,
   so deleted words survive note reloads and restarts. The history window
   (`Ctrl+Shift+H`) lists every change, can copy or insert deleted text, and
-  can restore the note to a saved point in the past.
+  can put the note back to exactly how it was right after any change by
+  undoing the later changes one by one; nothing is removed from the history.
 
 ### Changed
 

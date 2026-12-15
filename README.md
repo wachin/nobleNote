@@ -166,8 +166,9 @@ closed.
 
 `Ctrl+Shift+H`, or "Change history…" in the context menu, opens the history
 window: it lists every change with its date and text, can copy or insert the
-deleted text back into the note, and can restore the note to a saved point in
-the past.
+deleted text back into the note, and can put the note back to exactly how it was
+right after any change, by undoing the later changes one by one. Those changes
+stay in the history, so nothing is lost.
 
 ### Translations
 

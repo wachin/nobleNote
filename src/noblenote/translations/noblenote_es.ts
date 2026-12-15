@@ -53,114 +53,119 @@
   <context>
     <name>HistoryWindow</name>
     <message>
-      <location filename="../historywindow.py" line="188" />
-      <location filename="../historywindow.py" line="102" />
+      <location filename="../historywindow.py" line="181" />
+      <location filename="../historywindow.py" line="94" />
       <source>Change history</source>
       <translation>Historial de cambios</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="110" />
-      <source>Every change of this note is kept here, also after closing nobleNote. Select a change to read, copy or insert the deleted text, or to restore the note to a saved point.</source>
-      <translation>Cada cambio de esta nota se guarda aquí, incluso después de cerrar nobleNote. Selecciona un cambio para leer, copiar o insertar el texto borrado, o para restaurar la nota a un punto guardado.</translation>
+      <location filename="../historywindow.py" line="102" />
+      <source>Every change of this note is kept here, also after closing nobleNote. Select a change to read, copy or insert the deleted text, or to restore the note to how it was right after that change.</source>
+      <translation>Todos los cambios de esta nota se guardan aquí, también después de cerrar nobleNote. Selecciona un cambio para leer, copiar o insertar el texto borrado, o para devolver la nota a como estaba justo después de ese cambio.</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="119" />
+      <location filename="../historywindow.py" line="112" />
       <source>Search in the deleted or written text</source>
       <translation>Buscar en el texto borrado o escrito</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="144" />
+      <location filename="../historywindow.py" line="137" />
       <source>Copy deleted text</source>
       <translation>Copiar texto borrado</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="146" />
+      <location filename="../historywindow.py" line="139" />
       <source>Insert in the note</source>
       <translation>Insertar en la nota</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="148" />
+      <location filename="../historywindow.py" line="141" />
       <source>Restore the note to this moment</source>
       <translation>Restaurar la nota a este momento</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="149" />
+      <location filename="../historywindow.py" line="142" />
       <source>Refresh</source>
       <translation>Actualizar</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="176" />
+      <location filename="../historywindow.py" line="169" />
       <source>Note opened</source>
       <translation>Nota abierta</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="177" />
+      <location filename="../historywindow.py" line="170" />
       <source>Note reloaded</source>
       <translation>Nota recargada</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="178" />
+      <location filename="../historywindow.py" line="171" />
       <source>Text typed</source>
       <translation>Texto escrito</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="179" />
+      <location filename="../historywindow.py" line="172" />
       <source>Text deleted</source>
       <translation>Texto borrado</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="180" />
+      <location filename="../historywindow.py" line="173" />
       <source>Text replaced</source>
       <translation>Texto reemplazado</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="181" />
+      <location filename="../historywindow.py" line="174" />
       <source>Undo</source>
       <translation>Deshacer</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="182" />
+      <location filename="../historywindow.py" line="175" />
       <source>Redo</source>
       <translation>Rehacer</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="183" />
+      <location filename="../historywindow.py" line="176" />
       <source>Note restored</source>
       <translation>Nota restaurada</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="227" />
+      <location filename="../historywindow.py" line="220" />
       <source>Action: </source>
       <translation>Acción: </translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="228" />
+      <location filename="../historywindow.py" line="221" />
       <source>Date and time: </source>
       <translation>Fecha y hora: </translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="232" />
+      <location filename="../historywindow.py" line="225" />
       <source>Removed text:</source>
       <translation>Texto borrado:</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="234" />
+      <location filename="../historywindow.py" line="227" />
       <source>Added text:</source>
       <translation>Texto añadido:</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="236" />
+      <location filename="../historywindow.py" line="229" />
       <source>This entry has no text of its own.</source>
       <translation>Esta entrada no tiene texto propio.</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="272" />
-      <location filename="../historywindow.py" line="266" />
+      <location filename="../historywindow.py" line="258" />
+      <source>The note will go back to exactly how it was right after this change (%1), undoing the later changes one by one. They are not deleted from the history: you can read them here again. Do you want to continue?</source>
+      <translation>La nota volverá a estar exactamente como justo después de este cambio (%1), deshaciendo los cambios posteriores uno a uno. No se borran del historial: puedes volver a leerlos aquí. ¿Quieres continuar?</translation>
+    </message>
+    <message>
+      <location filename="../historywindow.py" line="278" />
+      <location filename="../historywindow.py" line="268" />
       <source>Restore the note</source>
       <translation>Restaurar la nota</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="267" />
+      <location filename="../historywindow.py" line="269" />
       <source>There is no saved restoration point before this change. Open the note and make a change first.</source>
       <translation>No hay ningún punto de restauración guardado antes de este cambio. Abre la nota y haz un cambio primero.</translation>
     </message>
@@ -506,27 +511,27 @@
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="64" />
+      <location filename="../note.py" line="115" />
       <source>&amp;Undo</source>
       <translation>&amp;Deshacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="66" />
+      <location filename="../note.py" line="117" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Deshacer (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="68" />
+      <location filename="../note.py" line="119" />
       <source>&amp;Redo</source>
       <translation>&amp;Rehacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="72" />
+      <location filename="../note.py" line="123" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Rehacer (Ctrl+Shift+Z o Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="74" />
+      <location filename="../note.py" line="125" />
       <source>Change &amp;history…</source>
       <translation>&amp;Historial de cambios…</translation>
     </message>
@@ -536,87 +541,97 @@
       <translation>Siempre encima</translation>
     </message>
     <message>
-      <location filename="../note.py" line="256" />
-      <location filename="../note.py" line="247" />
-      <location filename="../note.py" line="193" />
-      <location filename="../note.py" line="176" />
+      <location filename="../note.py" line="312" />
+      <location filename="../note.py" line="302" />
+      <location filename="../note.py" line="248" />
+      <location filename="../note.py" line="231" />
       <source>The note is read-only</source>
       <translation>La nota es de solo lectura</translation>
     </message>
     <message>
-      <location filename="../note.py" line="180" />
+      <location filename="../note.py" line="235" />
       <source>Nothing to undo</source>
       <translation>No hay nada que deshacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="211" />
-      <location filename="../note.py" line="181" />
+      <location filename="../note.py" line="266" />
+      <location filename="../note.py" line="236" />
       <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
       <translation>Rehacer con Ctrl+Shift+Z (o Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="197" />
+      <location filename="../note.py" line="252" />
       <source>Nothing to redo</source>
       <translation>No hay nada que rehacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="214" />
-      <location filename="../note.py" line="197" />
+      <location filename="../note.py" line="269" />
+      <location filename="../note.py" line="252" />
       <source>Undo with Ctrl+Z</source>
       <translation>Deshacer con Ctrl+Z</translation>
     </message>
     <message>
-      <location filename="../note.py" line="210" />
+      <location filename="../note.py" line="265" />
       <source>Undone</source>
       <translation>Deshecho</translation>
     </message>
     <message>
-      <location filename="../note.py" line="213" />
+      <location filename="../note.py" line="268" />
       <source>Redone</source>
       <translation>Rehecho</translation>
     </message>
     <message>
-      <location filename="../note.py" line="220" />
+      <location filename="../note.py" line="275" />
       <source>Restored: «%1»</source>
       <translation>Restaurado: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="222" />
+      <location filename="../note.py" line="277" />
       <source>Written: «%1»</source>
       <translation>Escrito: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="224" />
+      <location filename="../note.py" line="279" />
       <source>Removed: «%1»</source>
       <translation>Quitado: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="230" />
+      <location filename="../note.py" line="285" />
       <source>The history is not ready</source>
       <translation>El historial no está listo</translation>
     </message>
     <message>
-      <location filename="../note.py" line="263" />
+      <location filename="../note.py" line="320" />
+      <source>The note could not be restored</source>
+      <translation>No se pudo restaurar la nota</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="321" />
+      <source>Its text no longer matches the recorded changes.</source>
+      <translation>Su texto ya no coincide con los cambios registrados.</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="330" />
       <source>Note restored</source>
       <translation>Nota restaurada</translation>
     </message>
     <message>
-      <location filename="../note.py" line="264" />
+      <location filename="../note.py" line="331" />
       <source>The later changes are still in the history.</source>
       <translation>Los cambios posteriores siguen en el historial.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="265" />
+      <location filename="../note.py" line="332" />
       <source>History: Ctrl+Shift+H</source>
       <translation>Historial: Ctrl+Shift+H</translation>
     </message>
     <message>
-      <location filename="../note.py" line="406" />
+      <location filename="../note.py" line="498" />
       <source>Hide Toolbars</source>
       <translation>Ocultar barras de herramientas</translation>
     </message>
     <message>
-      <location filename="../note.py" line="408" />
+      <location filename="../note.py" line="500" />
       <source>Show Toolbars</source>
       <translation>Mostrar barras de herramientas</translation>
     </message>
@@ -1057,27 +1072,27 @@ Puede elegir un nuevo directorio donde se guarden las notas. De lo contrario, es
   <context>
     <name>_HistoryModel</name>
     <message>
-      <location filename="../historywindow.py" line="64" />
+      <location filename="../historywindow.py" line="56" />
       <source>Date and time</source>
       <translation>Fecha y hora</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="65" />
+      <location filename="../historywindow.py" line="57" />
       <source>Action</source>
       <translation>Acción</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="66" />
+      <location filename="../historywindow.py" line="58" />
       <source>Text</source>
       <translation>Texto</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="85" />
+      <location filename="../historywindow.py" line="77" />
       <source>Removed text:</source>
       <translation>Texto borrado:</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="87" />
+      <location filename="../historywindow.py" line="79" />
       <source>Added text:</source>
       <translation>Texto añadido:</translation>
     </message>

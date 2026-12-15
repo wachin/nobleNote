@@ -7,10 +7,11 @@ reloaded or when nobleNote is closed.  This module records every text change in
 a small SQLite database inside the configuration directory, so deleted words
 can still be found and recovered much later from the history window.
 
-Changes are stored as the removed and the added text of every edit, grouped a
-little while typing, and the full document is snapshotted from time to time
-(and always after an undo or a redo) so the note can be restored to a point in
-the past.
+Changes are stored with their position and the removed and the added text of
+every edit, grouped a little while typing, so the note can be put back to
+exactly how it was right after any change by undoing the later ones one by one.
+Snapshots of the whole document are also kept from time to time for the entries
+recorded by older versions, which have no position.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from pathlib import Path
 from typing import Optional
 
 from PyQt6.QtCore import QObject, QSettings, QTimer
-from PyQt6.QtGui import QTextDocument
+from PyQt6.QtGui import QTextCursor, QTextDocument
 
 # entries of the same kind closer than this are written as one entry
 BUFFER_SECONDS = 1.5
@@ -55,6 +56,7 @@ CREATE TABLE IF NOT EXISTS entries (
     kind TEXT NOT NULL,
     removed TEXT NOT NULL DEFAULT '',
     added TEXT NOT NULL DEFAULT '',
+    position INTEGER,
     snapshot BLOB
 );
 CREATE INDEX IF NOT EXISTS entries_note_id ON entries(note_id, id);
@@ -70,6 +72,20 @@ class HistoryEntry:
     kind: str
     removed: str
     added: str
+    position: Optional[int] = None
+
+
+def _entry_from_row(row) -> HistoryEntry:
+    """Build an entry from a database row."""
+    try:
+        timestamp = datetime.fromisoformat(row[1])
+    except ValueError:
+        timestamp = datetime.now()
+    position = row[5]
+    return HistoryEntry(
+        id=int(row[0]), timestamp=timestamp, kind=str(row[2]),
+        removed=str(row[3] or ""), added=str(row[4] or ""),
+        position=int(position) if position is not None else None)
 
 
 def one_line(text: str, limit: int = 120) -> str:
@@ -101,11 +117,22 @@ class HistoryDatabase:
             self.connection.execute("PRAGMA journal_mode=WAL")
             self.connection.execute("PRAGMA synchronous=NORMAL")
             self.connection.executescript(_SCHEMA)
+            self._add_position_column()
             self.connection.commit()
         except (OSError, sqlite3.Error):
             if self.connection is not None:
                 self.connection.close()
             self.connection = None
+
+    def _add_position_column(self):
+        """Upgrade a database written before positions were recorded."""
+        if self.connection is None:
+            return
+        columns = [row[1] for row in
+                   self.connection.execute("PRAGMA table_info(entries)")]
+        if "position" not in columns:
+            self.connection.execute(
+                "ALTER TABLE entries ADD COLUMN position INTEGER")
 
     # ------------------------------------------------------------------
     def note_id(self, key: str, path: str = "") -> Optional[int]:
@@ -129,18 +156,18 @@ class HistoryDatabase:
             return None
 
     def add_entry(self, note_id: Optional[int], kind: str, removed: str,
-                  added: str,
-                  timestamp: Optional[datetime] = None) -> Optional[int]:
+                  added: str, timestamp: Optional[datetime] = None,
+                  position: Optional[int] = None) -> Optional[int]:
         if self.connection is None or note_id is None:
             return None
         timestamp = timestamp or datetime.now()
         try:
             with self.connection:
                 cursor = self.connection.execute(
-                    "INSERT INTO entries (note_id, ts, kind, removed, added)"
-                    " VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO entries (note_id, ts, kind, removed, added,"
+                    " position) VALUES (?, ?, ?, ?, ?, ?)",
                     (note_id, timestamp.isoformat(timespec="seconds"), kind,
-                     removed, added))
+                     removed, added, position))
                 return int(cursor.lastrowid)
         except sqlite3.Error:
             return None
@@ -160,7 +187,7 @@ class HistoryDatabase:
                 limit: Optional[int] = None) -> list[HistoryEntry]:
         if self.connection is None or note_id is None:
             return []
-        query = ("SELECT id, ts, kind, removed, added FROM entries"
+        query = ("SELECT id, ts, kind, removed, added, position FROM entries"
                  " WHERE note_id = ? ORDER BY id DESC")
         parameters: tuple = (note_id,)
         if limit is not None:
@@ -170,16 +197,21 @@ class HistoryDatabase:
             rows = self.connection.execute(query, parameters).fetchall()
         except sqlite3.Error:
             return []
-        entries = []
-        for row in rows:
-            try:
-                timestamp = datetime.fromisoformat(row[1])
-            except ValueError:
-                timestamp = datetime.now()
-            entries.append(HistoryEntry(
-                id=int(row[0]), timestamp=timestamp, kind=str(row[2]),
-                removed=str(row[3] or ""), added=str(row[4] or "")))
-        return entries
+        return [_entry_from_row(row) for row in rows]
+
+    def entries_after(self, note_id: Optional[int],
+                      entry_id: int) -> list[HistoryEntry]:
+        """The changes recorded after entry_id, newest first."""
+        if self.connection is None or note_id is None:
+            return []
+        try:
+            rows = self.connection.execute(
+                "SELECT id, ts, kind, removed, added, position FROM entries"
+                " WHERE note_id = ? AND id > ? ORDER BY id DESC",
+                (note_id, entry_id)).fetchall()
+        except sqlite3.Error:
+            return []
+        return [_entry_from_row(row) for row in rows]
 
     def checkpoint(self, note_id: Optional[int],
                    entry_id: int) -> Optional[tuple[str, datetime]]:
@@ -285,6 +317,64 @@ class UndoHistory(QObject):
     def checkpoint(self, entry_id: int) -> Optional[tuple[str, datetime]]:
         return self.database_.checkpoint(self.note_id_, entry_id)
 
+    def entries_after(self, entry_id: int) -> Optional[list[HistoryEntry]]:
+        """The changes recorded after entry_id, newest first.
+
+        None when one of them was recorded by an older version, without its
+        position: those cannot be undone on the text anymore.
+        """
+        entries = self.database_.entries_after(self.note_id_, entry_id)
+        if any(entry.position is None for entry in entries):
+            return None
+        return entries
+
+    def exact_point_available(self, entry_id: int) -> bool:
+        """Whether the note can be rebuilt exactly after that change."""
+        return self.entries_after(entry_id) is not None
+
+    def revert_to(self, entry_id: int) -> bool:
+        """Undo every recorded change after entry_id, newest first.
+
+        Nothing is deleted from the history: the undone entries stay there and
+        the restoration is recorded as one more entry.  Returns False when the
+        text of the note no longer matches the recorded changes.
+        """
+        self.flush()
+        entries = self.entries_after(entry_id)
+        if entries is None:
+            return False
+        if not entries:
+            return True
+
+        previous_text = self.document_.toPlainText()
+        text = previous_text
+        for entry in entries:
+            start = entry.position or 0
+            if text[start:start + len(entry.added)] != entry.added:
+                return False
+            text = text[:start] + entry.removed + text[start + len(entry.added):]
+
+        # plain text positions are cursor positions, so the same edits keep the
+        # formatting of everything around them
+        self._suppressed = True
+        try:
+            cursor = QTextCursor(self.document_)
+            cursor.beginEditBlock()
+            for entry in entries:
+                start = entry.position or 0
+                cursor.setPosition(start)
+                cursor.setPosition(start + len(entry.added),
+                                   QTextCursor.MoveMode.KeepAnchor)
+                cursor.insertText(entry.removed)
+            cursor.endEditBlock()
+        finally:
+            self._suppressed = False
+
+        self._shadow = self.document_.toPlainText()
+        position, removed, added = change_parts(previous_text, self._shadow)
+        self._write(ENTRY_RESTORE, position, removed, added)
+        return True
+
     # ------------------------------------------------------------------
     def _on_contents_change(self):
         new_text = self.document_.toPlainText()
@@ -359,7 +449,8 @@ class UndoHistory(QObject):
     def _write(self, kind: str, position: int, removed: str, added: str):
         timestamp = datetime.now()
         entry_id = self.database_.add_entry(
-            self.note_id_, kind, removed, added, timestamp)
+            self.note_id_, kind, removed, added, timestamp,
+            position=position)
         self._changes_since_snapshot += 1
         snapshot_now = (
             kind in (ENTRY_UNDO, ENTRY_REDO, ENTRY_RESTORE)

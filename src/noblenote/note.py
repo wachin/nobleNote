@@ -23,7 +23,6 @@ from .undobanner import UndoBanner
 from .undohistory import (ENTRY_REDO, ENTRY_RESTORE, ENTRY_UNDO, UndoHistory,
                           one_line)
 
-
 # The window is frameless (the title bar is drawn by the window itself), so
 # without a compositor there is no decoration at all to tell the note apart
 # from the desktop behind it: the note draws its own yellow frame.
@@ -80,6 +79,7 @@ class NoteFrame(QObject):
         for strip, rect in zip(self.strips_, rects):
             strip.setGeometry(rect)
             strip.raise_()
+
 
 class Note(QMainWindow, Ui_Note):
     def __init__(self, file_path: str, parent=None):
@@ -292,7 +292,7 @@ class Note(QMainWindow, Ui_Note):
             self._history_window.insertRequested.connect(
                 self.insert_history_text)
             self._history_window.restoreRequested.connect(
-                self.restore_history_snapshot)
+                self.restore_history_point)
         self._history_window.note_title_ = self.windowTitle()
         self._history_window.refresh()
         self._history_window.show()
@@ -308,13 +308,25 @@ class Note(QMainWindow, Ui_Note):
         self.text_browser.setTextCursor(cursor)
         self.text_browser.setFocus()
 
-    def restore_history_snapshot(self, html: str):
+    def restore_history_point(self, entry_id: int):
+        """Put the note back to exactly how it was after a recorded change."""
         if self.note_descriptor_.read_only():
             self._show_history_banner(self.tr("The note is read-only"))
             return
-        previous = self._history.begin_external_change()
-        self.text_browser.setHtml(html)
-        self._history.end_external_change(previous, ENTRY_RESTORE)
+        if not self._history.revert_to(entry_id):
+            # changes recorded by an older version have no position: use the
+            # snapshot saved with them
+            checkpoint = self._history.checkpoint(entry_id)
+            if checkpoint is None:
+                self._show_history_banner(
+                    self.tr("The note could not be restored"),
+                    self.tr("Its text no longer matches the recorded "
+                            "changes."))
+                return
+            html, _timestamp = checkpoint
+            previous = self._history.begin_external_change()
+            self.text_browser.setHtml(html)
+            self._history.end_external_change(previous, ENTRY_RESTORE)
         self.text_document.setModified(True)
         self._show_history_banner(
             self.tr("Note restored"),
