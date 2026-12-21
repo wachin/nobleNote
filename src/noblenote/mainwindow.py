@@ -161,9 +161,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         if bool(QSettings().value("kinetic_scrolling", False)):
             QScroller.grabGesture(self.folder_view.viewport(),
-                                  QScroller.GestureType.LeftMouseButtonGesture)
+                                  QScroller.ScrollerGestureType.LeftMouseButtonGesture)
             QScroller.grabGesture(self.note_view.viewport(),
-                                  QScroller.GestureType.LeftMouseButtonGesture)
+                                  QScroller.ScrollerGestureType.LeftMouseButtonGesture)
 
         self.folder_view.setModel(self.folder_model)
         self.note_view.setModel(self.note_model)
@@ -516,7 +516,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         Note.add_to_open_note_list(path)
         if bool(QSettings().value("kinetic_scrolling", False)):
             QScroller.grabGesture(note.text_edit().viewport(),
-                                  QScroller.GestureType.LeftMouseButtonGesture)
+                                  QScroller.ScrollerGestureType.LeftMouseButtonGesture)
         # only show the searchBar if the note contains the search text
         if self.note_model.sourceModel() is self.find_note_model:
             note.set_search_bar_text(self.search_text.text())
@@ -639,7 +639,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if enabled:
                 QScroller.grabGesture(
                     widget.viewport(),
-                    QScroller.GestureType.LeftMouseButtonGesture)
+                    QScroller.ScrollerGestureType.LeftMouseButtonGesture)
             else:
                 QScroller.ungrabGesture(widget.viewport())
 
@@ -865,7 +865,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         if bool(QSettings().value("kinetic_scrolling", False)):
             QScroller.grabGesture(text_edit.viewport(),
-                                  QScroller.GestureType.LeftMouseButtonGesture)
+                                  QScroller.ScrollerGestureType.LeftMouseButtonGesture)
 
         search_bar = TextSearchToolbar(text_edit, source_window)
         source_window.addToolBar(search_bar)
