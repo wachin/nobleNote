@@ -8,14 +8,18 @@ import sys
 import weakref
 from pathlib import Path
 
+import hashlib
+import uuid as _uuid
+
 from PyQt6.QtCore import (QDir, QFileInfo, QFileSystemWatcher, QModelIndex,
-                          QPoint, QSettings, QStandardPaths, Qt,
+                          QPoint, QSettings, QStandardPaths, Qt, QTimer,
                           QItemSelectionModel)
-from PyQt6.QtGui import QAction, QKeySequence
+from PyQt6.QtGui import (QAction, QColor, QKeySequence)
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QFileDialog,
                              QInputDialog, QListView,
                              QMainWindow, QMenu, QMessageBox, QScroller,
-                             QSplitter, QStyle, QSystemTrayIcon, QTextEdit,
+                             QSplitter, QStyle, QStyledItemDelegate,
+                             QSystemTrayIcon, QTextEdit, QToolTip,
                              QToolButton)
 
 from .backup import Backup
@@ -37,6 +41,57 @@ from .version import APP_VERSION
 # For the C++ version this was compiled in conditionally:
 # #define NO_SYSTEM_TRAY_ICON
 USE_SYSTEM_TRAY = True
+
+
+class NoteGroupDelegate(QStyledItemDelegate):
+    """Paints a connector for notes that belong to a linked-note group."""
+
+    def __init__(self, main_window, parent=None):
+        super().__init__(parent)
+        self.main_window = main_window
+
+    def paint(self, painter, option, index):
+        info = None
+        try:
+            path = self.main_window.note_model.filePath(index)
+            info = self.main_window.group_info(path)
+        except Exception:
+            info = None
+        super().paint(painter, option, index)
+        if not info:
+            return
+        group_key, pos, size, members = info
+        color = self.main_window.group_color(group_key)
+        painter.save()
+        bar_rect = option.rect.adjusted(2, 4, 0, -4)
+        bar_rect.setWidth(4)
+        painter.fillRect(bar_rect, color)
+        painter.setPen(color.darker(150))
+        font = painter.font()
+        font.setPointSize(max(8, font.pointSize() - 1))
+        painter.setFont(font)
+        text = "\u26D3 %d/%d" % (pos + 1, size)
+        painter.drawText(option.rect.adjusted(0, 0, -6, 0),
+                         int(Qt.AlignmentFlag.AlignRight
+                             | Qt.AlignmentFlag.AlignVCenter),
+                         text)
+        painter.restore()
+
+    def helpEvent(self, event, view, option, index):
+        info = None
+        try:
+            path = self.main_window.note_model.filePath(index)
+            info = self.main_window.group_info(path)
+        except Exception:
+            info = None
+        if info:
+            group_key, pos, size, members = info
+            names = [os.path.basename(mp) for mp in members]
+            QToolTip.showText(event.globalPosition().toPoint(),
+                              self.main_window.tr("Linked notes:") + "\n"
+                              + "\n".join(names), view)
+            return True
+        return super().helpEvent(event, view, option, index)
 
 
 class MainWindow(QMainWindow, Ui_MainWindow):
@@ -137,6 +192,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.note_model = FindFileSystemModel(self)
         self.note_model.setSortCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.note_model.setSourceModel(self.note_fs_model)
+        self.note_model.main_window = self
+        self.note_model.group_sort = True
 
         self.folder_view = QListView(self.splitter)
         self.note_view = QListView(self.splitter)
@@ -167,6 +224,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.folder_view.setModel(self.folder_model)
         self.note_view.setModel(self.note_model)
+        self.note_view.setItemDelegate(NoteGroupDelegate(self))
         self.folder_view.setEditTriggers(
             QAbstractItemView.EditTrigger.EditKeyPressed)
         self.note_view.setEditTriggers(
@@ -176,6 +234,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.note_importer = NoteImporter(self)
 
+        self._group_cache = {}
+        self._rebuilding_group_cache = False
+
         self.make_standard_paths()
 
         self.actionRename_note.setIconVisibleInMenu(False)
@@ -184,6 +245,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.open_notes = []
         self.shortcut_note_list = []
         self.to_be_renamed_notebook = ""
+
+        # cache of linked-note groups shown in the note list
+        self._group_cache = {}
+        self._rebuilding_group_cache = False
+        self._group_cache_timer = QTimer(self)
+        self._group_cache_timer.setInterval(15000)
+        self._group_cache_timer.timeout.connect(self._rebuild_group_cache)
+        self._group_cache_timer.start()
 
         self._connect_signals()
 
@@ -274,6 +343,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def _add_open_note(self, note):
         self.open_notes.append(weakref.ref(note))
         note.destroyed.connect(lambda: self._prune_open_notes())
+        try:
+            note.linkedGroupChanged.connect(self._rebuild_group_cache)
+        except (AttributeError, TypeError):
+            pass
 
     @staticmethod
     def _is_alive(widget) -> bool:
@@ -297,6 +370,86 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 alive.append(ref)
                 yield widget
         self.open_notes = alive
+
+    def _rebuild_group_cache(self, force=False):
+        if self._rebuilding_group_cache:
+            return
+        if not force and not self.isVisible():
+            return
+        self._rebuilding_group_cache = True
+        try:
+            cache = {}
+            root = str(QSettings().value("root_path", ""))
+            if not root or not os.path.isdir(root):
+                self._group_cache = cache
+                try:
+                    self.note_view.viewport().update()
+                except Exception:
+                    pass
+                return
+            uuid_to_path = {}
+            for dirpath, _, files in os.walk(root):
+                for fname in files:
+                    p = os.path.join(dirpath, fname)
+                    try:
+                        uid = HtmlNoteReader.uuid(p)
+                    except Exception:
+                        uid = None
+                    if uid is not None:
+                        uuid_to_path[str(uid)] = p
+            settings = QSettings()
+            seen_keys = set()
+            for uid, path in uuid_to_path.items():
+                gk = str(settings.value("linked_note_group/" + uid, "") or "")
+                if not gk:
+                    gk = uid
+                if gk in seen_keys:
+                    continue
+                raw = settings.value("linked_note_groups/" + gk, [])
+                if isinstance(raw, str):
+                    raw = [raw]
+                group_uuids = [str(x) for x in (raw or []) if str(x)]
+                if uid not in group_uuids:
+                    group_uuids = [uid] + group_uuids
+                seen_keys.add(gk)
+                if len(group_uuids) <= 1:
+                    continue
+                member_paths = []
+                for u in group_uuids:
+                    mp = uuid_to_path.get(u)
+                    if mp is None:
+                        try:
+                            found = HtmlNoteReader.find_uuid(
+                                _uuid.UUID(u), root)
+                        except (ValueError, Exception):
+                            found = ""
+                        mp = found if found else None
+                    if mp:
+                        member_paths.append(mp)
+                if len(member_paths) <= 1:
+                    continue
+                for i, mp in enumerate(member_paths):
+                    cache[mp] = (gk, i, len(member_paths), member_paths)
+            self._group_cache = cache
+            try:
+                self.note_model.sort(0, Qt.SortOrder.AscendingOrder)
+            except Exception:
+                pass
+            try:
+                self.note_view.viewport().update()
+            except Exception:
+                pass
+        finally:
+            self._rebuilding_group_cache = False
+
+    def group_info(self, path):
+        return self._group_cache.get(str(path))
+
+    @staticmethod
+    def group_color(group_key):
+        h = hashlib.sha256(str(group_key).encode("utf-8")).hexdigest()
+        hue = int(h[:4], 16) % 360
+        return QColor.fromHsv(hue, 170, 210)
 
     def select_folder(self):
         if not self.folder_view.selectionModel().selectedIndexes():
@@ -359,6 +512,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.folder_view.selectionModel().select(
                 self.folder_model.index(root_path + "/" + dir_list[0]),
                 QItemSelectionModel.SelectionFlag.Select)
+        self._rebuild_group_cache()
 
     def enable_note_menu(self, selected, deselected):
         self.actionRename_note.setDisabled(not selected.indexes())
@@ -913,6 +1067,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.note_model.setRootPath(self.folder_model.filePath(selected)))
 
         self.note_view.viewport().setAcceptDrops(True)
+        self._rebuild_group_cache()
+        try:
+            self.note_model.sort(0, Qt.SortOrder.AscendingOrder)
+        except Exception:
+            pass
 
     def folder_activated_selection(self, selected, deselected):
         if not selected.indexes():
@@ -965,6 +1124,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.splitter.restoreState(data)
 
         self.show_open_notes()
+        self._rebuild_group_cache()
         super().showEvent(event)
 
     def show_open_notes(self):

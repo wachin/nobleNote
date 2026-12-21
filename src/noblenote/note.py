@@ -6,7 +6,7 @@ import uuid as _uuid
 from pathlib import Path
 
 from PyQt6.QtCore import (QByteArray, QCoreApplication, QDateTime, QEvent,
-                          QObject, QRect, QSettings, QSize, Qt)
+                          QObject, QRect, QSettings, QSize, Qt, pyqtSignal)
 from PyQt6.QtGui import (QAction, QColor, QFont, QKeySequence, QPainter,
                          QTextDocument)
 from PyQt6.QtWidgets import (QApplication, QDialog, QInputDialog, QLineEdit,
@@ -88,6 +88,9 @@ class NoteFrame(QObject):
 
 
 class Note(QMainWindow, Ui_Note):
+    # emitted when the linked-note group of this note changes
+    linkedGroupChanged = pyqtSignal()
+
     def __init__(self, file_path: str, parent=None):
         super().__init__(parent)
         self.setupUi(self)
@@ -787,6 +790,7 @@ class Note(QMainWindow, Ui_Note):
         settings.setValue("linked_note_groups/" + group_key, group)
         for uid in group:
             settings.setValue("linked_note_group/" + uid, group_key)
+        self.linkedGroupChanged.emit()
         self._load_note_path(str(path))
 
     def closeEvent(self, event):

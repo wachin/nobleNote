@@ -5,6 +5,8 @@ to methods that exist in both classes.  Call setSourceModel with an instance
 of one of these models.  Important: always use mapToSource and mapFromSource
 for QModelIndexes."""
 
+import os
+
 from PyQt6.QtCore import (QDir, QFileInfo, QModelIndex,
                           QSortFilterProxyModel, QSettings)
 from PyQt6.QtGui import QFileSystemModel
@@ -16,6 +18,44 @@ from .htmlnotereader import HtmlNoteReader
 class FindFileSystemModel(QSortFilterProxyModel):
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.main_window = None
+        self.group_sort = False
+
+    def lessThan(self, left, right):
+        if not self.group_sort or self.main_window is None:
+            return super().lessThan(left, right)
+        try:
+            src = self.sourceModel()
+            left_path = src.filePath(left) if hasattr(src, "filePath") else ""
+            right_path = src.filePath(right) if hasattr(src, "filePath") else ""
+        except Exception:
+            return super().lessThan(left, right)
+        try:
+            info_l = self.main_window.group_info(left_path)
+            info_r = self.main_window.group_info(right_path)
+        except Exception:
+            info_l = info_r = None
+
+        def key(path, info):
+            name = os.path.basename(path).lower()
+            if info:
+                group_key, pos, size, members = info
+                try:
+                    base = min(os.path.basename(mp).lower()
+                               for mp in (members or []))
+                except ValueError:
+                    base = name
+                return (base, 0, int(pos))
+            return (name, 1, 0)
+
+        try:
+            kl = key(left_path, info_l)
+            kr = key(right_path, info_r)
+        except Exception:
+            return super().lessThan(left, right)
+        if kl != kr:
+            return kl < kr
+        return super().lessThan(left, right)
 
     def _fsm(self):
         src = self.sourceModel()
@@ -146,6 +186,10 @@ class FindFileSystemModel(QSortFilterProxyModel):
             return QModelIndex()
         else:
             # Otherwise, treat it as the standard index (row, column, parent)
+            if c is None:
+                c = QModelIndex()
+            if b is None:
+                b = 0
             return super().index(a, b, c)
 
     def copyNotesToBackupDir(self, indexes):
