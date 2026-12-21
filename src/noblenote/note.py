@@ -212,6 +212,7 @@ class Note(QMainWindow, Ui_Note):
         font.setFamily(str(QSettings().value("note_editor_font", "DejaVu Sans")))
         font.setPointSize(int(QSettings().value("note_editor_font_size", 10)))
         self.text_document.setDefaultFont(font)
+        self.text_document.use_default_font()
 
     def apply_spell_check_settings(self):
         """Use the spell checking settings chosen in the preferences."""
@@ -344,6 +345,7 @@ class Note(QMainWindow, Ui_Note):
             html, _timestamp = checkpoint
             previous = self._history.begin_external_change()
             self.text_browser.setHtml(html)
+            self.text_document.use_default_font()
             self._history.end_external_change(previous, ENTRY_RESTORE)
         self.text_document.setModified(True)
         self._show_history_banner(

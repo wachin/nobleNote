@@ -208,6 +208,8 @@ class NoteDescriptor(QObject):
         self.on_load_finished(reader)
 
     def on_load_finished(self, reader, is_xml_note=False):
+        # all notes use the font family and size chosen in the preferences
+        self.document_.use_default_font()
         if self.note_widget_:
             self.note_widget_.setWindowTitle(self.title_)
 

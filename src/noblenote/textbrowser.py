@@ -4,8 +4,10 @@
 
 from PyQt6.QtCore import Qt, QUrl, pyqtSignal
 from PyQt6.QtGui import (QDesktopServices, QKeySequence, QTextCharFormat,
-                         QTextDocumentFragment)
+                         QTextCursor, QTextDocumentFragment)
 from PyQt6.QtWidgets import QTextBrowser
+
+from .textdocument import clear_font_overrides
 
 
 class TextBrowser(QTextBrowser):
@@ -52,9 +54,21 @@ class TextBrowser(QTextBrowser):
         if source.hasHtml():
             fragment = QTextDocumentFragment.fromHtml(source.html(),
                                                       self.document())
-            self.textCursor().insertFragment(fragment)
+            cursor = self.textCursor()
+            start = cursor.selectionStart()
+            cursor.beginEditBlock()
+            cursor.insertFragment(fragment)
+            end = cursor.position()
+            # the pasted text keeps its bold, italic, links... but not its
+            # own font family or size: it uses the configured editor font
+            cursor.setPosition(start)
+            cursor.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+            clear_font_overrides(cursor)
+            cursor.setPosition(end)
+            cursor.insertText(" ", cursor_format)
+            cursor.endEditBlock()
+            self.setTextCursor(cursor)
             self.ensureCursorVisible()
-            self.textCursor().insertText(" ", cursor_format)
         else:
             super().insertFromMimeData(source)
 

@@ -149,11 +149,14 @@ class Preferences(QDialog, Ui_Preferences):
         if language:
             self.settings.setValue("spell_check_language", language)
 
-        # the open notes underline with the new settings right away
+        # the open notes use the new settings right away
         for widget in QApplication.topLevelWidgets():
             apply_settings = getattr(widget, "apply_spell_check_settings", None)
             if callable(apply_settings):
                 apply_settings()
+            apply_font = getattr(widget, "apply_default_font", None)
+            if callable(apply_font):
+                apply_font()
 
         self.recentCountChanged.emit()
         self.accept()
