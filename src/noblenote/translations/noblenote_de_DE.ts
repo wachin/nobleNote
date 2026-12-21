@@ -507,6 +507,14 @@
       <source>a</source>
       <translation>a</translation>
     </message>
+    <message>
+      <source>Show &amp;note manager</source>
+      <translation>Notizen&amp;verwaltung anzeigen</translation>
+    </message>
+    <message>
+      <source>Hide the note manager (it stays in the system tray)</source>
+      <translation>Notizenverwaltung ausblenden (bleibt im System-Tray)</translation>
+    </message>
   </context>
   <context>
     <name>Note</name>

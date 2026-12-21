@@ -507,6 +507,14 @@
       <source>a</source>
       <translation>a</translation>
     </message>
+    <message>
+      <source>Show &amp;note manager</source>
+      <translation>Tunjuk &amp;pengurus nota</translation>
+    </message>
+    <message>
+      <source>Hide the note manager (it stays in the system tray)</source>
+      <translation>Sembunyikan pengurus nota (kekal dalam dulang sistem)</translation>
+    </message>
   </context>
   <context>
     <name>Note</name>

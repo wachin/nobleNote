@@ -507,6 +507,14 @@
       <source>a</source>
       <translation>a</translation>
     </message>
+    <message>
+      <source>Show &amp;note manager</source>
+      <translation>Zobrazit &amp;správce poznámek</translation>
+    </message>
+    <message>
+      <source>Hide the note manager (it stays in the system tray)</source>
+      <translation>Skrýt správce poznámek (zůstane v systémové tray)</translation>
+    </message>
   </context>
   <context>
     <name>Note</name>

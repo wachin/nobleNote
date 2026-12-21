@@ -503,6 +503,14 @@
       <source>a</source>
       <translation>a</translation>
     </message>
+    <message>
+      <source>Show &amp;note manager</source>
+      <translation>Afficher le &amp;gestionnaire de notes</translation>
+    </message>
+    <message>
+      <source>Hide the note manager (it stays in the system tray)</source>
+      <translation>Masquer le gestionnaire de notes (il reste dans la zone de notification)</translation>
+    </message>
   </context>
   <context>
     <name>Note</name>

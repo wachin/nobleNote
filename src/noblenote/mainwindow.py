@@ -15,7 +15,8 @@ from PyQt6.QtGui import QAction, QKeySequence
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QFileDialog,
                              QInputDialog, QListView,
                              QMainWindow, QMenu, QMessageBox, QScroller,
-                             QSplitter, QSystemTrayIcon, QTextEdit)
+                             QSplitter, QStyle, QSystemTrayIcon, QTextEdit,
+                             QToolButton)
 
 from .backup import Backup
 from .fileiconprovider import FileIconProvider
@@ -49,7 +50,22 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         # tray icon
         self.minimize_restore_action = QAction(self.tr("&Restore"), self)
+        self.action_show_manager = QAction(self.tr("Show &note manager"), self)
+        self.action_show_manager.triggered.connect(self.show_manager)
         self.action_quit_systray_menu = QAction(self.tr("&Quit"), self)
+
+        # button in the menu bar corner, under the native window buttons,
+        # that hides the note manager (it stays in the system tray)
+        self.manager_button = QToolButton(self)
+        self.manager_button.setAutoRaise(True)
+        self.manager_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.manager_button.setIcon(self.style().standardIcon(
+            QStyle.StandardPixmap.SP_TitleBarShadeButton))
+        self.manager_button.setToolTip(self.tr(
+            "Hide the note manager (it stays in the system tray)"))
+        self.manager_button.setFixedSize(24, 20)
+        self.manager_button.clicked.connect(self.hide_manager)
+        self.menubar.setCornerWidget(self.manager_button, Qt.Corner.TopRightCorner)
 
         self.t_icon = None
         self.i_menu = None
@@ -63,6 +79,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             # the context menu needs at least one action else right click
             # will not work
             self.i_menu.addAction(self.minimize_restore_action)
+            self.i_menu.addAction(self.action_show_manager)
             self.i_menu.addAction(self.action_quit_systray_menu)
             self.t_icon.setContextMenu(self.i_menu)
 
@@ -378,6 +395,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             except TypeError:
                 pass
             self.i_menu.addAction(self.minimize_restore_action)
+            self.i_menu.addAction(self.action_show_manager)
             self.i_menu.addAction(self.action_quit_systray_menu)
 
     def folder_rename_finished(self, editor, hint):
@@ -921,6 +939,16 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             self.hide()
 
+    def hide_manager(self):
+        """Hide the note manager; it stays in the system tray."""
+        self.hide()
+
+    def show_manager(self):
+        """Show the note manager again from the tray menu."""
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
     def showEvent(self, event):
         self.minimize_restore_action.setText(self.tr("&Minimize"))
         if QSettings().contains("mainwindow_size"):
@@ -978,4 +1006,5 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.icon_creator.populate_menu(self.i_menu)
         self.i_menu.addSeparator()
         self.i_menu.addAction(self.minimize_restore_action)
+        self.i_menu.addAction(self.action_show_manager)
         self.i_menu.addAction(self.action_quit_systray_menu)

@@ -507,6 +507,14 @@
       <source>a</source>
       <translation>a</translation>
     </message>
+    <message>
+      <source>Show &amp;note manager</source>
+      <translation>Показать &amp;менеджер заметок</translation>
+    </message>
+    <message>
+      <source>Hide the note manager (it stays in the system tray)</source>
+      <translation>Скрыть менеджер заметок (останется в системном трее)</translation>
+    </message>
   </context>
   <context>
     <name>Note</name>
