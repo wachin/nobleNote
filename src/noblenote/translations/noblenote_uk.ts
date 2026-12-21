@@ -16,7 +16,7 @@
     <message>
       <location filename="../backup.py" line="100" />
       <source>deleted note</source>
-      <translation />
+      <translation>вилучена нотатка</translation>
     </message>
   </context>
   <context>
@@ -310,7 +310,7 @@
     <message>
       <location filename="../mainwindow.py" line="771" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Ви впевнені, що хочете остаточно вилучити вибрані нотатки?</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="774" />
@@ -354,7 +354,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="36" />
       <source>Open recent</source>
-      <translation />
+      <translation>Відкрити останні</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="38" />
@@ -505,7 +505,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="138" />
       <source>a</source>
-      <translation />
+      <translation>a</translation>
     </message>
   </context>
   <context>
@@ -635,12 +635,12 @@
     <message>
       <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
-      <translation />
+      <translation>Приховати панелі інструментів</translation>
     </message>
     <message>
       <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
-      <translation />
+      <translation>Показати панелі інструментів</translation>
     </message>
     <message>
       <location filename="../note.py" line="756" />
@@ -792,7 +792,7 @@
     <message>
       <location filename="../preferences.py" line="180" />
       <source>(Will be updated after pressing OK.)</source>
-      <translation />
+      <translation>(Буде оновлено після натискання OK.)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="17" />
@@ -802,7 +802,7 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="27" />
       <source>Root directory:</source>
-      <translation />
+      <translation>Кореневий каталог:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="36" />
@@ -812,12 +812,12 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="49" />
       <source>Backup directory:</source>
-      <translation />
+      <translation>Каталог резервних копій:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="64" />
       <source>Number of recently opened notes</source>
-      <translation />
+      <translation>Кількість нещодавно відкритих нотаток</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="73" />
@@ -867,23 +867,23 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="166" />
       <source>&amp;Open notes from tray</source>
-      <translation />
+      <translation>&amp;Відкрити нотатки з лотка</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="167" />
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notes can be opened from the tray icon when the application is minimized to the system tray&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation />
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Нотатки можна відкрити зі значка лотка, коли застосунок згорнуто в системний лоток&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="176" />
       <source>&amp;Hide main window at startup</source>
-      <translation />
+      <translation>&amp;Приховувати головне вікно під час запуску</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="177" />
       <source>Do not show the main interface and notes on startup.
 (Minimized to tray icon)</source>
-      <translation />
+      <translation>Не показувати головний інтерфейс і нотатки під час запуску.\n(Згорнуто в лоток)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="185" />
@@ -939,7 +939,7 @@
     <message>
       <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
-      <translation />
+      <translation>Маркер списку</translation>
     </message>
     <message>
       <location filename="../textformattingtoolbar.py" line="94" />
@@ -1011,7 +1011,7 @@
     <message>
       <location filename="../trash.py" line="78" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Ви впевнені, що хочете остаточно вилучити вибрані нотатки?</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="16" />
@@ -1057,7 +1057,7 @@
 This is the first time that nobleNote has been started.
 This is the portable edition of nobleNote.
 You are encouraged to use the default path, but you can also choose any other directory.</source>
-      <translation />
+      <translation>Вітаємо в nobleNote!\nЦе перший запуск nobleNote.\nЦе переносна версія nobleNote.\nРекомендується використовувати типовий шлях, але ви також можете вибрати будь-який інший каталог.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="64" />
@@ -1065,14 +1065,14 @@ You are encouraged to use the default path, but you can also choose any other di
 The set path for the notes does not exist.
 Maybe it has been moved or renamed.
 You can choose a new directory where the notes are or where they will be saved in.</source>
-      <translation />
+      <translation>Вітаємо в nobleNote!\nУказаний шлях для нотаток не існує.\nМожливо, його було переміщено або перейменовано.\nВи можете вибрати новий каталог, де розташовані нотатки або куди вони будуть зберігатися.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="70" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 Maybe your drive is running in read only mode.</source>
-      <translation />
+      <translation>Вітаємо в nobleNote!\nШлях, де розташовані нотатки, недоступний для запису.\nМожливо, ваш диск працює в режимі лише для читання.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="76" />
@@ -1088,7 +1088,7 @@ You can choose a directory where the notes will be saved in.</source>
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>
-      <translation />
+      <translation>Вітаємо в nobleNote!\nШлях, де розташовані нотатки, недоступний для запису.\nВи можете вибрати новий каталог, куди будуть зберігатися нотатки. Інакше зміни можуть не зберегтися.</translation>
     </message>
     <message>
       <location filename="../ui/ui_welcome.py" line="15" />

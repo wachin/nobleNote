@@ -16,7 +16,7 @@
     <message>
       <location filename="../backup.py" line="100" />
       <source>deleted note</source>
-      <translation />
+      <translation>usunięta notatka</translation>
     </message>
   </context>
   <context>
@@ -310,7 +310,7 @@
     <message>
       <location filename="../mainwindow.py" line="771" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Czy na pewno chcesz trwale usunąć wybrane notatki?</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="774" />
@@ -354,7 +354,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="36" />
       <source>Open recent</source>
-      <translation />
+      <translation>Otwórz ostatnie</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="38" />
@@ -505,7 +505,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="138" />
       <source>a</source>
-      <translation />
+      <translation>a</translation>
     </message>
   </context>
   <context>
@@ -635,12 +635,12 @@
     <message>
       <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
-      <translation />
+      <translation>Ukryj paski narzędzi</translation>
     </message>
     <message>
       <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
-      <translation />
+      <translation>Pokaż paski narzędzi</translation>
     </message>
     <message>
       <location filename="../note.py" line="756" />
@@ -792,7 +792,7 @@
     <message>
       <location filename="../preferences.py" line="180" />
       <source>(Will be updated after pressing OK.)</source>
-      <translation />
+      <translation>(Zostanie zaktualizowane po naciśnięciu OK.)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="17" />
@@ -802,7 +802,7 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="27" />
       <source>Root directory:</source>
-      <translation />
+      <translation>Katalog główny:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="36" />
@@ -812,12 +812,12 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="49" />
       <source>Backup directory:</source>
-      <translation />
+      <translation>Katalog kopii zapasowych:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="64" />
       <source>Number of recently opened notes</source>
-      <translation />
+      <translation>Liczba ostatnio otwartych notatek</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="73" />
@@ -867,23 +867,23 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="166" />
       <source>&amp;Open notes from tray</source>
-      <translation />
+      <translation>&amp;Otwórz notatki z obszaru powiadomień</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="167" />
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notes can be opened from the tray icon when the application is minimized to the system tray&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation />
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notatki można otwierać z ikony obszaru powiadomień, gdy aplikacja jest zminimalizowana do zasobnika systemowego&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="176" />
       <source>&amp;Hide main window at startup</source>
-      <translation />
+      <translation>&amp;Ukryj okno główne przy starcie</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="177" />
       <source>Do not show the main interface and notes on startup.
 (Minimized to tray icon)</source>
-      <translation />
+      <translation>Nie pokazuj głównego interfejsu ani notatek przy starcie.\n(Zminimalizowane do zasobnika)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="185" />
@@ -939,7 +939,7 @@
     <message>
       <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
-      <translation />
+      <translation>Punkt wypunktowania</translation>
     </message>
     <message>
       <location filename="../textformattingtoolbar.py" line="94" />
@@ -1011,7 +1011,7 @@
     <message>
       <location filename="../trash.py" line="78" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Czy na pewno chcesz trwale usunąć wybrane notatki?</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="16" />
@@ -1057,7 +1057,7 @@
 This is the first time that nobleNote has been started.
 This is the portable edition of nobleNote.
 You are encouraged to use the default path, but you can also choose any other directory.</source>
-      <translation />
+      <translation>Witaj w nobleNote!\nTo pierwsze uruchomienie nobleNote.\nTo jest przenośna edycja nobleNote.\nZaleca się użycie domyślnej ścieżki, ale można wybrać dowolny inny katalog.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="64" />
@@ -1065,14 +1065,14 @@ You are encouraged to use the default path, but you can also choose any other di
 The set path for the notes does not exist.
 Maybe it has been moved or renamed.
 You can choose a new directory where the notes are or where they will be saved in.</source>
-      <translation />
+      <translation>Witaj w nobleNote!\nUstawiona ścieżka do notatek nie istnieje.\nMoże została przeniesiona lub zmieniona nazwa.\nMożesz wybrać nowy katalog, w którym znajdują się notatki lub w którym będą zapisywane.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="70" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 Maybe your drive is running in read only mode.</source>
-      <translation />
+      <translation>Witaj w nobleNote!\nŚcieżka, w której znajdują się notatki, nie jest zapisywalna.\nByć może twój dysk pracuje w trybie tylko do odczytu.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="76" />
@@ -1088,7 +1088,7 @@ Możesz wybrać katalog, w którym twoje notatki będą zapisywane.</translation
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>
-      <translation />
+      <translation>Witaj w nobleNote!\nŚcieżka, w której znajdują się notatki, nie jest zapisywalna.\nMożesz wybrać nowy katalog, w którym będą zapisywane notatki. W przeciwnym razie zmiany mogą nie zostać zapisane.</translation>
     </message>
     <message>
       <location filename="../ui/ui_welcome.py" line="15" />

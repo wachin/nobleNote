@@ -501,7 +501,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="138" />
       <source>a</source>
-      <translation />
+      <translation>a</translation>
     </message>
   </context>
   <context>
@@ -873,13 +873,13 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="176" />
       <source>&amp;Hide main window at startup</source>
-      <translation />
+      <translation>&amp;Masquer la fenêtre principale au démarrage</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="177" />
       <source>Do not show the main interface and notes on startup.
 (Minimized to tray icon)</source>
-      <translation />
+      <translation>Ne pas afficher l'interface principale et les notes au démarrage.\n(Minimisé dans la zone de notification)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="185" />
@@ -1053,7 +1053,7 @@
 This is the first time that nobleNote has been started.
 This is the portable edition of nobleNote.
 You are encouraged to use the default path, but you can also choose any other directory.</source>
-      <translation />
+      <translation>Bienvenue dans nobleNote !\nC'est la première fois que nobleNote est lancé.\nCeci est l'édition portable de nobleNote.\nIl est conseillé d'utiliser le chemin par défaut, mais vous pouvez aussi choisir n'importe quel autre dossier.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="64" />

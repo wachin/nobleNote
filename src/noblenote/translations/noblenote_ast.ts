@@ -354,7 +354,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="36" />
       <source>Open recent</source>
-      <translation />
+      <translation>Abrir recién</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="38" />
@@ -505,7 +505,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="138" />
       <source>a</source>
-      <translation />
+      <translation>a</translation>
     </message>
   </context>
   <context>
@@ -635,12 +635,12 @@
     <message>
       <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
-      <translation />
+      <translation>Ocultar barres de ferramientes</translation>
     </message>
     <message>
       <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
-      <translation />
+      <translation>Amosar barres de ferramientes</translation>
     </message>
     <message>
       <location filename="../note.py" line="756" />
@@ -752,17 +752,17 @@
     <message>
       <location filename="../preferences.py" line="102" />
       <source>Could not write settings!</source>
-      <translation />
+      <translation>¡Nun se pudo escribir la configuración!</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="106" />
       <source>Keep old trash folder?</source>
-      <translation />
+      <translation>¿Caltener la carpeta antigua de la papelera?</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="107" />
       <source>Do you want to keep the old trash folder associated with the path %1? (You will be able to see the old files in the trash again if you change back to the previous directory.)</source>
-      <translation />
+      <translation>¿Quies caltener la carpeta antigua de la papelera asociada a la ruta %1? (Podrás ver otra vez los archivos antiguos na papelera si vuelves al direutoriu anterior.)</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="125" />
@@ -787,12 +787,12 @@
     <message>
       <location filename="../preferences.py" line="169" />
       <source>The path "%1" is not writable!</source>
-      <translation />
+      <translation>¡La ruta «%1» nun se puede escribir!</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="180" />
       <source>(Will be updated after pressing OK.)</source>
-      <translation />
+      <translation>(Actualizaráse al pulsiar Aceptar.)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="17" />
@@ -802,7 +802,7 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="27" />
       <source>Root directory:</source>
-      <translation />
+      <translation>Direutoriu raíz:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="36" />
@@ -812,12 +812,12 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="49" />
       <source>Backup directory:</source>
-      <translation />
+      <translation>Direutoriu de copia de seguridá:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="64" />
       <source>Number of recently opened notes</source>
-      <translation />
+      <translation>Númberu de notes abiertes recién</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="73" />
@@ -935,12 +935,12 @@
     <message>
       <location filename="../textformattingtoolbar.py" line="79" />
       <source>&amp;Clear formatting</source>
-      <translation />
+      <translation>&amp;Limpiar formatu</translation>
     </message>
     <message>
       <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
-      <translation />
+      <translation>Puntu de llista</translation>
     </message>
     <message>
       <location filename="../textformattingtoolbar.py" line="94" />
@@ -971,7 +971,7 @@
     <message>
       <location filename="../textformattingtoolbar.py" line="259" />
       <source>Addr&amp;ess:</source>
-      <translation />
+      <translation>&amp;Direición:</translation>
     </message>
   </context>
   <context>
@@ -999,7 +999,7 @@
     <message>
       <location filename="../textsearchtoolbar.py" line="47" />
       <source>&amp;Case sensitive</source>
-      <translation />
+      <translation>&amp;Estremar mayúscules y minúscules</translation>
     </message>
   </context>
   <context>
@@ -1007,12 +1007,12 @@
     <message>
       <location filename="../trash.py" line="77" />
       <source>Deleting notes</source>
-      <translation />
+      <translation>Desaniciando notes</translation>
     </message>
     <message>
       <location filename="../trash.py" line="78" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>¿De xuru que quies desaniciar de forma permanente les notes escoyíes?</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="16" />
@@ -1032,17 +1032,17 @@
     <message>
       <location filename="../ui/ui_trash.py" line="49" />
       <source>Select the notes you want to delete or restore</source>
-      <translation />
+      <translation>Escueya les notes que quies desaniciar o restaurar</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="55" />
       <source>Preview</source>
-      <translation />
+      <translation>Vista previa</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="66" />
       <source>Deleted notes</source>
-      <translation />
+      <translation>Notes desaniciaes</translation>
     </message>
   </context>
   <context>
@@ -1069,28 +1069,28 @@ Aconséyase usar la ruta predeterminada, pero tamién pues escoyer cualesquier o
 The set path for the notes does not exist.
 Maybe it has been moved or renamed.
 You can choose a new directory where the notes are or where they will be saved in.</source>
-      <translation />
+      <translation>¡Bienveníu a nobleNote!\nLa ruta configurada pa les notes nun esiste.\nQuiciabes se movió o se renombró.\nPues escoyer un direutoriu nuevu onde tean les notes o onde se guarden.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="70" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 Maybe your drive is running in read only mode.</source>
-      <translation />
+      <translation>¡Bienveníu a nobleNote!\nLa ruta onde s'atopen les notes nun se puede escribir.\nQuiciabes el to discu ta en mou de solo llectura.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="76" />
       <source>Welcome to nobleNote!
 This is the first time that nobleNote has been started.
 You can choose a directory where the notes will be saved in.</source>
-      <translation />
+      <translation>¡Bienveníu a nobleNote!\nYe la primer vegada que s'anicia nobleNote.\nPues escoyer un direutoriu onde se guarden les notes.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="87" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>
-      <translation />
+      <translation>¡Bienveníu a nobleNote!\nLa ruta onde s'atopen les notes nun se puede escribir.\nPues escoyer un direutoriu nuevu onde se guarden les notes. D'otra miente, los cambios podríen nun guardase.</translation>
     </message>
     <message>
       <location filename="../ui/ui_welcome.py" line="15" />

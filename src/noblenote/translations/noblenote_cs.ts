@@ -16,7 +16,7 @@
     <message>
       <location filename="../backup.py" line="100" />
       <source>deleted note</source>
-      <translation />
+      <translation>smazaná poznámka</translation>
     </message>
   </context>
   <context>
@@ -310,7 +310,7 @@
     <message>
       <location filename="../mainwindow.py" line="771" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Opravdu chcete trvale smazat vybrané poznámky?</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="774" />
@@ -354,7 +354,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="36" />
       <source>Open recent</source>
-      <translation />
+      <translation>Otevřít nedávné</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="38" />
@@ -505,7 +505,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="138" />
       <source>a</source>
-      <translation />
+      <translation>a</translation>
     </message>
   </context>
   <context>
@@ -635,12 +635,12 @@
     <message>
       <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
-      <translation />
+      <translation>Skrýt panely nástrojů</translation>
     </message>
     <message>
       <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
-      <translation />
+      <translation>Zobrazit panely nástrojů</translation>
     </message>
     <message>
       <location filename="../note.py" line="756" />
@@ -792,7 +792,7 @@
     <message>
       <location filename="../preferences.py" line="180" />
       <source>(Will be updated after pressing OK.)</source>
-      <translation />
+      <translation>(Aktualizuje se po stisku OK.)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="17" />
@@ -802,7 +802,7 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="27" />
       <source>Root directory:</source>
-      <translation />
+      <translation>Kořenový adresář:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="36" />
@@ -812,12 +812,12 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="49" />
       <source>Backup directory:</source>
-      <translation />
+      <translation>Adresář záloh:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="64" />
       <source>Number of recently opened notes</source>
-      <translation />
+      <translation>Počet nedávno otevřených poznámek</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="73" />
@@ -867,23 +867,23 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="166" />
       <source>&amp;Open notes from tray</source>
-      <translation />
+      <translation>&amp;Otevřít poznámky z lišty</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="167" />
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notes can be opened from the tray icon when the application is minimized to the system tray&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation />
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Poznámky lze otevřít z ikony lišty, když je aplikace minimalizována do systémové lišty&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="176" />
       <source>&amp;Hide main window at startup</source>
-      <translation />
+      <translation>&amp;Skrýt hlavní okno při spuštění</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="177" />
       <source>Do not show the main interface and notes on startup.
 (Minimized to tray icon)</source>
-      <translation />
+      <translation>Při spuštění nezobrazovat hlavní rozhraní a poznámky.\n(Minimalizováno do lišty)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="185" />
@@ -939,7 +939,7 @@
     <message>
       <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
-      <translation />
+      <translation>Odrážka</translation>
     </message>
     <message>
       <location filename="../textformattingtoolbar.py" line="94" />
@@ -1011,7 +1011,7 @@
     <message>
       <location filename="../trash.py" line="78" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Opravdu chcete trvale smazat vybrané poznámky?</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="16" />
@@ -1057,7 +1057,7 @@
 This is the first time that nobleNote has been started.
 This is the portable edition of nobleNote.
 You are encouraged to use the default path, but you can also choose any other directory.</source>
-      <translation />
+      <translation>Vítejte v nobleNote!\nToto je první spuštění nobleNote.\nToto je přenosná verze nobleNote.\nDoporučujeme použít výchozí cestu, ale můžete zvolit i jiný adresář.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="64" />
@@ -1065,14 +1065,14 @@ You are encouraged to use the default path, but you can also choose any other di
 The set path for the notes does not exist.
 Maybe it has been moved or renamed.
 You can choose a new directory where the notes are or where they will be saved in.</source>
-      <translation />
+      <translation>Vítejte v nobleNote!\nNastavená cesta k poznámkám neexistuje.\nMožná byla přesunuta nebo přejmenována.\nMůžete zvolit nový adresář, kde poznámky jsou nebo kde budou uloženy.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="70" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 Maybe your drive is running in read only mode.</source>
-      <translation />
+      <translation>Vítejte v nobleNote!\nCesta, kde se nacházejí poznámky, není zapisovatelná.\nMožná je váš disk v režimu jen pro čtení.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="76" />
@@ -1088,7 +1088,7 @@ Můžete vybrat adresář, kam budou poznámky uloženy.</translation>
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>
-      <translation />
+      <translation>Vítejte v nobleNote!\nCesta, kde se nacházejí poznámky, není zapisovatelná.\nMůžete zvolit nový adresář, kde budou poznámky uloženy. Jinak se změny nemusí uložit.</translation>
     </message>
     <message>
       <location filename="../ui/ui_welcome.py" line="15" />

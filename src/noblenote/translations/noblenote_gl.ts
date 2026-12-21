@@ -16,7 +16,7 @@
     <message>
       <location filename="../backup.py" line="100" />
       <source>deleted note</source>
-      <translation />
+      <translation>nota eliminada</translation>
     </message>
   </context>
   <context>
@@ -24,7 +24,7 @@
     <message>
       <location filename="../filesystemmodel.py" line="66" />
       <source>Files could not be dropped</source>
-      <translation />
+      <translation>Non se puideron soltar os ficheiros</translation>
     </message>
     <message>
       <location filename="../filesystemmodel.py" line="67" />
@@ -38,7 +38,7 @@
     <message>
       <location filename="../filesystemmodel.py" line="73" />
       <source>File could not be dropped</source>
-      <translation />
+      <translation>Non se puido soltar o ficheiro</translation>
     </message>
     <message>
       <location filename="../filesystemmodel.py" line="74" />
@@ -246,12 +246,12 @@
       <location filename="../mainwindow.py" line="606" />
       <location filename="../mainwindow.py" line="574" />
       <source>Notebook could not be deleted</source>
-      <translation />
+      <translation>Non se puido eliminar o caderno</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="575" />
       <source>The notebook could not be deleted because one notebook must remain</source>
-      <translation />
+      <translation>Non se puido eliminar o caderno porque debe quedar polo menos un caderno</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="584" />
@@ -261,12 +261,12 @@
     <message>
       <location filename="../mainwindow.py" line="585" />
       <source>Are you sure you want to delete the notebook "%1" and move all containing notes to the trash?</source>
-      <translation />
+      <translation>¿Seguro que quere eliminar o caderno «%1» e mover todas as notas que contén ao lixo?</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="607" />
       <source>The notebook could not be deleted because one or more notes inside the notebook could not be deleted.</source>
-      <translation />
+      <translation>Non se puido eliminar o caderno porque unha ou máis notas dentro del non se puideron eliminar.</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="654" />
@@ -276,7 +276,7 @@
     <message>
       <location filename="../mainwindow.py" line="662" />
       <source>Show &amp;Source</source>
-      <translation />
+      <translation>Amosar &amp;fonte</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="707" />
@@ -310,7 +310,7 @@
     <message>
       <location filename="../mainwindow.py" line="771" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Quere eliminar permanentemente as notas seleccionadas?</translation>
     </message>
     <message>
       <location filename="../mainwindow.py" line="774" />
@@ -354,7 +354,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="36" />
       <source>Open recent</source>
-      <translation />
+      <translation>Abrir recentes</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="38" />
@@ -505,7 +505,7 @@
     <message>
       <location filename="../ui/ui_mainwindow.py" line="138" />
       <source>a</source>
-      <translation />
+      <translation>a</translation>
     </message>
   </context>
   <context>
@@ -635,12 +635,12 @@
     <message>
       <location filename="../note.py" line="523" />
       <source>Hide Toolbars</source>
-      <translation />
+      <translation>Agochar barras de ferramentas</translation>
     </message>
     <message>
       <location filename="../note.py" line="525" />
       <source>Show Toolbars</source>
-      <translation />
+      <translation>Amosar barras de ferramentas</translation>
     </message>
     <message>
       <location filename="../note.py" line="756" />
@@ -678,7 +678,7 @@
     <message>
       <location filename="../notedescriptor.py" line="97" />
       <source>This note has been modified by another instance of %1. Should the note be saved under a different name? Else the note will be reloaded.</source>
-      <translation />
+      <translation>Esta nota foi modificada por outra instancia de %1. Quere gardala cun nome diferente? Se non, a nota volverase cargar.</translation>
     </message>
     <message>
       <location filename="../notedescriptor.py" line="124" />
@@ -688,7 +688,7 @@
     <message>
       <location filename="../notedescriptor.py" line="125" />
       <source>This note does not longer exist. Do you want to keep the editor open?</source>
-      <translation />
+      <translation>Esta nota xa non existe. Quere manter o editor aberto?</translation>
     </message>
   </context>
   <context>
@@ -696,7 +696,7 @@
     <message>
       <location filename="../noteimporter.py" line="40" />
       <source>Select one or more tomboy or gnote notes</source>
-      <translation />
+      <translation>Seleccione unha ou máis notas de tomboy ou gnote</translation>
     </message>
     <message>
       <location filename="../noteimporter.py" line="42" />
@@ -752,7 +752,7 @@
     <message>
       <location filename="../preferences.py" line="102" />
       <source>Could not write settings!</source>
-      <translation />
+      <translation>Non se puido escribir a configuración!</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="106" />
@@ -762,7 +762,7 @@
     <message>
       <location filename="../preferences.py" line="107" />
       <source>Do you want to keep the old trash folder associated with the path %1? (You will be able to see the old files in the trash again if you change back to the previous directory.)</source>
-      <translation />
+      <translation>Quere manter o antigo cartafol do lixo asociado á ruta %1? (Poderá ver de novo os ficheiros antigos no lixo se volve ao directorio anterior.)</translation>
     </message>
     <message>
       <location filename="../preferences.py" line="125" />
@@ -792,7 +792,7 @@
     <message>
       <location filename="../preferences.py" line="180" />
       <source>(Will be updated after pressing OK.)</source>
-      <translation />
+      <translation>(Actualizarase ao premer Aceptar.)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="17" />
@@ -802,7 +802,7 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="27" />
       <source>Root directory:</source>
-      <translation />
+      <translation>Directorio raíz:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="36" />
@@ -812,12 +812,12 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="49" />
       <source>Backup directory:</source>
-      <translation />
+      <translation>Directorio de copia de seguridade:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="64" />
       <source>Number of recently opened notes</source>
-      <translation />
+      <translation>Número de notas abertas recentemente</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="73" />
@@ -827,12 +827,12 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="76" />
       <source>&amp;Touch screen scrolling</source>
-      <translation />
+      <translation>&amp;Desprazamento por pantalla táctil</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="90" />
       <source>Note editor default size:</source>
-      <translation />
+      <translation>Tamaño predeterminado do editor de notas:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="95" />
@@ -847,7 +847,7 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="123" />
       <source>Note editor default font:</source>
-      <translation />
+      <translation>Fonte predeterminada do editor de notas:</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="136" />
@@ -867,28 +867,28 @@
     <message>
       <location filename="../ui/ui_preferences.py" line="166" />
       <source>&amp;Open notes from tray</source>
-      <translation />
+      <translation>&amp;Abrir notas dende a bandexa</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="167" />
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notes can be opened from the tray icon when the application is minimized to the system tray&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation />
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;As notas pódense abrir desde a icona da bandexa cando a aplicación se minimiza na bandexa do sistema&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="176" />
       <source>&amp;Hide main window at startup</source>
-      <translation />
+      <translation>&amp;Agochar a ventana principal ao iniciarse</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="177" />
       <source>Do not show the main interface and notes on startup.
 (Minimized to tray icon)</source>
-      <translation />
+      <translation>Non amosar a interface principal e as notas ao iniciarse.\n(Minimizado na bandexa)</translation>
     </message>
     <message>
       <location filename="../ui/ui_preferences.py" line="185" />
       <source>&amp;Show "Show Source" menu entry</source>
-      <translation />
+      <translation>Amo&amp;sar a entrada de menú «Amosar fonte»</translation>
     </message>
   </context>
   <context>
@@ -939,7 +939,7 @@
     <message>
       <location filename="../textformattingtoolbar.py" line="85" />
       <source>Bullet point</source>
-      <translation />
+      <translation>Punto de lista</translation>
     </message>
     <message>
       <location filename="../textformattingtoolbar.py" line="94" />
@@ -1011,7 +1011,7 @@
     <message>
       <location filename="../trash.py" line="78" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
-      <translation />
+      <translation>Quere eliminar permanentemente as notas seleccionadas?</translation>
     </message>
     <message>
       <location filename="../ui/ui_trash.py" line="16" />
@@ -1057,7 +1057,7 @@
 This is the first time that nobleNote has been started.
 This is the portable edition of nobleNote.
 You are encouraged to use the default path, but you can also choose any other directory.</source>
-      <translation />
+      <translation>Benvido a nobleNote!\nEsta é a primeira vez que se inicia nobleNote.\nEsta é a edición portátil de nobleNote.\nRecoméndase empregar a ruta predeterminada, pero tamén pode escoller outro directorio.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="64" />
@@ -1065,28 +1065,28 @@ You are encouraged to use the default path, but you can also choose any other di
 The set path for the notes does not exist.
 Maybe it has been moved or renamed.
 You can choose a new directory where the notes are or where they will be saved in.</source>
-      <translation />
+      <translation>Benvido a nobleNote!\nA ruta configurada para as notas non existe.\nQuizais se moveu ou se renomeou.\nPode escoller un novo directorio onde estean as notas ou onde se gardarán.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="70" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 Maybe your drive is running in read only mode.</source>
-      <translation />
+      <translation>Benvido a nobleNote!\nA ruta onde se atopan as notas non é escribible.\nQuizais a súa unidade está en modo de só lectura.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="76" />
       <source>Welcome to nobleNote!
 This is the first time that nobleNote has been started.
 You can choose a directory where the notes will be saved in.</source>
-      <translation />
+      <translation>Benvido a nobleNote!\nÉ a primeira vez que se inicia nobleNote.\nPode escoller un directorio onde se gardarán as notas.</translation>
     </message>
     <message>
       <location filename="../welcome.py" line="87" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>
-      <translation />
+      <translation>Benvido a nobleNote!\nA ruta onde se atopan as notas non é escribible.\nPode escoller un novo directorio onde se gardarán as notas. Se non, os cambios poderían non gardarse.</translation>
     </message>
     <message>
       <location filename="../ui/ui_welcome.py" line="15" />
