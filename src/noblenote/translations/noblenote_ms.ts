@@ -178,12 +178,12 @@
   <context>
     <name>HtmlNoteWriter</name>
     <message>
-      <location filename="../htmlnotewriter.py" line="126" />
+      <location filename="../htmlnotewriter.py" line="142" />
       <source>default</source>
       <translation>lalai</translation>
     </message>
     <message>
-      <location filename="../htmlnotewriter.py" line="131" />
+      <location filename="../htmlnotewriter.py" line="147" />
       <source>untitled note</source>
       <translation>nota tidak bertajuk</translation>
     </message>
@@ -191,100 +191,110 @@
   <context>
     <name>MainWindow</name>
     <message>
-      <location filename="../mainwindow.py" line="958" />
-      <location filename="../mainwindow.py" line="51" />
+      <location filename="../mainwindow.py" line="1237" />
+      <location filename="../mainwindow.py" line="107" />
       <source>&amp;Restore</source>
       <translation>&amp;Pulih</translation>
     </message>
     <message>
+      <location filename="../mainwindow.py" line="108" />
+      <source>Show &amp;note manager</source>
+      <translation>Tunjuk &amp;pengurus nota</translation>
+    </message>
+    <message>
       <location filename="../ui/ui_mainwindow.py" line="87" />
-      <location filename="../mainwindow.py" line="52" />
+      <location filename="../mainwindow.py" line="110" />
       <source>&amp;Quit</source>
       <translation>&amp;Keluar</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="95" />
+      <location filename="../mainwindow.py" line="119" />
+      <source>Hide the note manager (it stays in the system tray)</source>
+      <translation>Sembunyikan pengurus nota (kekal dalam dulang sistem)</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="167" />
       <source>Type to search for notes</source>
       <translation>Taip untuk gelintar nota</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="332" />
+      <location filename="../mainwindow.py" line="502" />
       <source>default</source>
       <translation>lalai</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="484" />
+      <location filename="../mainwindow.py" line="664" />
       <source>Note does not exist</source>
       <translation>Nota tidak wujud</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="485" />
+      <location filename="../mainwindow.py" line="665" />
       <source>The selected note cannot be opened because it has been moved or renamed!</source>
       <translation>Nota terpilih tidak dapat dibuka kerana ia telah dibuang atau dinamakan semula!</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="516" />
+      <location filename="../mainwindow.py" line="696" />
       <source>new notebook</source>
       <translation>buku nota baru</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="521" />
+      <location filename="../mainwindow.py" line="701" />
       <source>new notebook (%1)</source>
       <translation>buku nota baru (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="533" />
+      <location filename="../mainwindow.py" line="713" />
       <source>new note</source>
       <translation>nota baru</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="538" />
+      <location filename="../mainwindow.py" line="718" />
       <source>new note (%1)</source>
       <translation>nota baru (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="606" />
-      <location filename="../mainwindow.py" line="574" />
+      <location filename="../mainwindow.py" line="786" />
+      <location filename="../mainwindow.py" line="754" />
       <source>Notebook could not be deleted</source>
       <translation>Buku nota tidak dapat dipadam</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="575" />
+      <location filename="../mainwindow.py" line="755" />
       <source>The notebook could not be deleted because one notebook must remain</source>
       <translation>Buku nota tidak dapat dipadam kerana satu buku nota mesti kekal disana</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="584" />
+      <location filename="../mainwindow.py" line="764" />
       <source>Delete Notebook</source>
       <translation>Padam Buku Nota</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="585" />
+      <location filename="../mainwindow.py" line="765" />
       <source>Are you sure you want to delete the notebook "%1" and move all containing notes to the trash?</source>
       <translation>Anda pasti hendak padam buku nota "%1" dan alih semua nota yang terkandung ke tong sampah?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="607" />
+      <location filename="../mainwindow.py" line="787" />
       <source>The notebook could not be deleted because one or more notes inside the notebook could not be deleted.</source>
       <translation>Buku nota tidak dapat dipadam kerana satu buku nota atau lebih nota di dalam buku nota tidak dapat dipadam.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="654" />
+      <location filename="../mainwindow.py" line="834" />
       <source>&amp;Open notes</source>
       <translation>&amp;Buka nota</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="662" />
+      <location filename="../mainwindow.py" line="842" />
       <source>Show &amp;Source</source>
       <translation>Papar &amp;Sumber</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="707" />
+      <location filename="../mainwindow.py" line="887" />
       <source>Copy error</source>
       <translation>Ralat salin</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="708" />
+      <location filename="../mainwindow.py" line="888" />
       <source>Notes of the same names already exist in this notebook:
 
 %1</source>
@@ -293,32 +303,47 @@
 %1</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="743" />
-      <source>&lt;h1&gt;{0} version {1}&lt;/h1&gt;&lt;p&gt;&lt;b&gt;{0}&lt;/b&gt; is a note taking application&lt;/p&gt;&lt;p&gt;Copyright © 2020 Christian Metscher&lt;/p&gt;&lt;p&gt;This is the PyQt6 port of nobleNote.&lt;/p&gt;&lt;p&gt;THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.&lt;/p&gt;&lt;p&gt;PyQt6&lt;/p&gt;</source>
-      <translation>&lt;h1&gt;{0} versi {1}&lt;/h1&gt;&lt;p&gt;&lt;b&gt;{0}&lt;/b&gt; ialah aplikasi mencatat nota&lt;/p&gt;&lt;p&gt;Copyright © 2020 Christian Metscher&lt;/p&gt;&lt;p&gt;Ini ialah port PyQt6 bagi nobleNote.&lt;/p&gt;&lt;p&gt;PERISIAN DISEDIAKAN "SEBAGAIMANA ADANYA", TANPA WARANTI APA-APA, SAMA ADA NYATA ATAU TERSIRAT, TERMASUK TETAPI TIDAK TERHAD KEPADA WARANTI KEBOLEHDAGANGAN, KESESUAIAN UNTUK TUJUAN TERTENTU DAN TAK MELANGGAR.&lt;/p&gt;&lt;p&gt;PyQt6&lt;/p&gt;</translation>
-    </message>
-    <message>
-      <location filename="../mainwindow.py" line="753" />
+      <location filename="../mainwindow.py" line="926" />
       <source>About </source>
       <translation>Perihal </translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="770" />
+      <location filename="../mainwindow.py" line="973" />
+      <source>Author</source>
+      <translation>Pengarang</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="974" />
+      <source>Project</source>
+      <translation>Projek</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="975" />
+      <source>Technologies</source>
+      <translation>Teknologi</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="976" />
+      <source>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</source>
+      <translation>PERISIAN DISEDIAKAN "SEADANYA", TANPA WARANTI SEBARANG JENIS, TERSURAT ATAU TERSIRAT, TERMASUK TETAPI TIDAK TERHAD KEPADA WARANTI KEBOLEHDAGANGAN, KESESUAIAN UNTUK TUJUAN TERTENTU DAN TIDAK MELANGGAR HAK.</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="1001" />
       <source>Deleting notes</source>
       <translation>Memadam nota</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="771" />
+      <location filename="../mainwindow.py" line="1002" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
       <translation>Adakah anda pasti mahu memadam nota yang dipilih secara kekal?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="774" />
+      <location filename="../mainwindow.py" line="1005" />
       <source>Delete Multiple Notes</source>
       <translation>Padam Nota Berbilang</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="775" />
+      <location filename="../mainwindow.py" line="1006" />
       <source>Are you sure you want to move these %1 notes to the trash?
 
 %2</source>
@@ -327,19 +352,37 @@
 %2</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="779" />
+      <location filename="../mainwindow.py" line="1010" />
       <source>Delete Note</source>
       <translation>Padam Nota</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="780" />
+      <location filename="../mainwindow.py" line="1011" />
       <source>Are you sure you want to move the note %1 to the trash?</source>
       <translation>Anda pasti hendak alihkan nota %1 ke tong sampah?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="925" />
+      <location filename="../mainwindow.py" line="1171" />
       <source>&amp;Minimize</source>
       <translation>&amp;Minimumkan</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="1217" />
+      <source>Recover unsaved changes</source>
+      <translation>Pulihkan perubahan yang tidak disimpan</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="1218" />
+      <source>noblenote closed unexpectedly.
+
+Recover unsaved changes to "%1"?
+
+Restore overwrites the note file with the recovered version.</source>
+      <translation>noblenote ditutup secara tidak dijangka.
+
+Pulihkan perubahan yang tidak disimpan pada "%1"?
+
+Pulihkan akan menimpa fail nota dengan versi yang dipulihkan.</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="17" />
@@ -507,166 +550,158 @@
       <source>a</source>
       <translation>a</translation>
     </message>
-    <message>
-      <source>Show &amp;note manager</source>
-      <translation>Tunjuk &amp;pengurus nota</translation>
-    </message>
-    <message>
-      <source>Hide the note manager (it stays in the system tray)</source>
-      <translation>Sembunyikan pengurus nota (kekal dalam dulang sistem)</translation>
-    </message>
   </context>
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="121" />
+      <location filename="../note.py" line="124" />
       <source>&amp;Undo</source>
       <translation>&amp;Buat asal</translation>
     </message>
     <message>
-      <location filename="../note.py" line="123" />
+      <location filename="../note.py" line="126" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Buat asal (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="125" />
+      <location filename="../note.py" line="128" />
       <source>&amp;Redo</source>
       <translation>&amp;Buat semula</translation>
     </message>
     <message>
-      <location filename="../note.py" line="129" />
+      <location filename="../note.py" line="132" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Buat semula (Ctrl+Shift+Z atau Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="131" />
+      <location filename="../note.py" line="134" />
       <source>Change &amp;history…</source>
       <translation>&amp;Sejarah perubahan…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="135" />
+      <location filename="../note.py" line="138" />
       <source>Always on top</source>
       <translation>Sentiasa di atas</translation>
     </message>
     <message>
-      <location filename="../note.py" line="139" />
+      <location filename="../note.py" line="142" />
       <source>&amp;New note in this window…</source>
       <translation>&amp;Nota baharu dalam tetingkap ini…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="750" />
-      <location filename="../note.py" line="332" />
-      <location filename="../note.py" line="322" />
-      <location filename="../note.py" line="268" />
-      <location filename="../note.py" line="251" />
+      <location filename="../note.py" line="760" />
+      <location filename="../note.py" line="336" />
+      <location filename="../note.py" line="326" />
+      <location filename="../note.py" line="272" />
+      <location filename="../note.py" line="255" />
       <source>The note is read-only</source>
       <translation>Nota ini baca sahaja</translation>
     </message>
     <message>
-      <location filename="../note.py" line="255" />
+      <location filename="../note.py" line="259" />
       <source>Nothing to undo</source>
       <translation>Tiada apa untuk dibuat asal</translation>
     </message>
     <message>
-      <location filename="../note.py" line="286" />
-      <location filename="../note.py" line="256" />
+      <location filename="../note.py" line="290" />
+      <location filename="../note.py" line="260" />
       <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
       <translation>Buat semula dengan Ctrl+Shift+Z (atau Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="272" />
+      <location filename="../note.py" line="276" />
       <source>Nothing to redo</source>
       <translation>Tiada apa untuk dibuat semula</translation>
     </message>
     <message>
-      <location filename="../note.py" line="289" />
-      <location filename="../note.py" line="272" />
+      <location filename="../note.py" line="293" />
+      <location filename="../note.py" line="276" />
       <source>Undo with Ctrl+Z</source>
       <translation>Buat asal dengan Ctrl+Z</translation>
     </message>
     <message>
-      <location filename="../note.py" line="285" />
+      <location filename="../note.py" line="289" />
       <source>Undone</source>
       <translation>Dibuat asal</translation>
     </message>
     <message>
-      <location filename="../note.py" line="288" />
+      <location filename="../note.py" line="292" />
       <source>Redone</source>
       <translation>Dibuat semula</translation>
     </message>
     <message>
-      <location filename="../note.py" line="295" />
+      <location filename="../note.py" line="299" />
       <source>Restored: «%1»</source>
       <translation>Dipulihkan: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="297" />
+      <location filename="../note.py" line="301" />
       <source>Written: «%1»</source>
       <translation>Ditulis: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="299" />
+      <location filename="../note.py" line="303" />
       <source>Removed: «%1»</source>
       <translation>Dipadam: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="754" />
-      <location filename="../note.py" line="305" />
+      <location filename="../note.py" line="764" />
+      <location filename="../note.py" line="309" />
       <source>The history is not ready</source>
       <translation>Sejarah belum sedia</translation>
     </message>
     <message>
-      <location filename="../note.py" line="340" />
+      <location filename="../note.py" line="344" />
       <source>The note could not be restored</source>
       <translation>Nota tidak dapat dipulihkan</translation>
     </message>
     <message>
-      <location filename="../note.py" line="341" />
+      <location filename="../note.py" line="345" />
       <source>Its text no longer matches the recorded changes.</source>
       <translation>Teksnya tidak lagi sepadan dengan perubahan yang direkodkan.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="350" />
+      <location filename="../note.py" line="355" />
       <source>Note restored</source>
       <translation>Nota dipulihkan</translation>
     </message>
     <message>
-      <location filename="../note.py" line="351" />
+      <location filename="../note.py" line="356" />
       <source>The later changes are still in the history.</source>
       <translation>Perubahan kemudian masih ada dalam sejarah.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="352" />
+      <location filename="../note.py" line="357" />
       <source>History: Ctrl+Shift+H</source>
       <translation>Sejarah: Ctrl+Shift+H</translation>
     </message>
     <message>
-      <location filename="../note.py" line="523" />
+      <location filename="../note.py" line="528" />
       <source>Hide Toolbars</source>
       <translation>Sembunyikan Bar Alat</translation>
     </message>
     <message>
-      <location filename="../note.py" line="525" />
+      <location filename="../note.py" line="530" />
       <source>Show Toolbars</source>
       <translation>Tunjukkan Bar Alat</translation>
     </message>
     <message>
-      <location filename="../note.py" line="756" />
+      <location filename="../note.py" line="766" />
       <source>new note</source>
       <translation>nota baharu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="758" />
+      <location filename="../note.py" line="768" />
       <source>New note</source>
       <translation>Nota baharu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="759" />
+      <location filename="../note.py" line="769" />
       <source>Name of the new note:</source>
       <translation>Nama nota baharu:</translation>
     </message>
     <message>
-      <location filename="../note.py" line="779" />
+      <location filename="../note.py" line="789" />
       <source>The note could not be created</source>
       <translation>Nota tidak dapat dicipta</translation>
     </message>
@@ -697,6 +732,14 @@
       <location filename="../notedescriptor.py" line="125" />
       <source>This note does not longer exist. Do you want to keep the editor open?</source>
       <translation>Nota ini tidak lagi wujud. Anda hendak kekalkan penyunting terbuka?</translation>
+    </message>
+  </context>
+  <context>
+    <name>NoteGroupDelegate</name>
+    <message>
+      <location filename="../mainwindow.py" line="91" />
+      <source>Linked notes:</source>
+      <translation>Nota berpaut:</translation>
     </message>
   </context>
   <context>
@@ -783,22 +826,22 @@
       <translation>Tidak dapat padam folder tong sampah!</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="163" />
+      <location filename="../preferences.py" line="166" />
       <source>Open Directory</source>
       <translation>Buka Direktori</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="168" />
+      <location filename="../preferences.py" line="171" />
       <source>No Write Access</source>
       <translation>Tiada Capaian Tulis</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="169" />
+      <location filename="../preferences.py" line="172" />
       <source>The path "%1" is not writable!</source>
       <translation>Laluan "%1" tidak boleh ditulis!</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="180" />
+      <location filename="../preferences.py" line="183" />
       <source>(Will be updated after pressing OK.)</source>
       <translation>(Akan dikemas kini selepas menekan OK.)</translation>
     </message>
