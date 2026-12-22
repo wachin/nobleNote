@@ -37,6 +37,27 @@ class TextBrowser(QTextBrowser):
             return
         super().keyPressEvent(event)
 
+    def mouseDoubleClickEvent(self, event):
+        super().mouseDoubleClickEvent(event)
+        cursor = self.textCursor()
+        if not cursor.hasSelection():
+            return
+        selected = cursor.selectedText()
+        # Qt may include trailing spaces in a word selection; drop them,
+        # like other note editors do, so copying a password does not add
+        # an extra space.
+        if "\u2029" in selected:
+            return
+        trimmed = selected.rstrip(" \t\u00a0")
+        trailing = len(selected) - len(trimmed)
+        if trailing <= 0:
+            return
+        start = cursor.selectionStart()
+        cursor.setPosition(start)
+        cursor.setPosition(cursor.selectionEnd() - trailing,
+                           QTextCursor.MoveMode.KeepAnchor)
+        self.setTextCursor(cursor)
+
     def focusInEvent(self, event):
         self.signalFocusInEvent.emit()
         super().focusInEvent(event)
