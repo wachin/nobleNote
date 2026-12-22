@@ -1,5 +1,7 @@
 Copyright (c) 2022 Christian Metscher <hakaishi@web.de>,
                    Fabian Deuchler <Taiko000@gmail.com>
+Copyright (c) 2026 Washington Indacochea Delgado <linuxfrontier@proton.me>
+                   (PyQt6 port)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
