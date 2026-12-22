@@ -600,16 +600,24 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
             # close any open note windows (normally not children of this)
             for note in list(self._notes()):
+                # capture the file path before closing: close() may delete the
+                # underlying C++ object (WA_DeleteOnClose) and make the
+                # descriptor unreachable afterwards
+                path = None
+                try:
+                    nd = note.note_descriptor()
+                    if nd is not None:
+                        path = nd.file_path()
+                except RuntimeError:
+                    path = None
                 try:
                     note.close()
-                    # close() runs the closeEvent which removes the note from
-                    # the open notes list, so re-add it here
-                    if note.note_descriptor():
-                        Note.add_to_open_note_list(
-                            note.note_descriptor().file_path())
                 except RuntimeError:
-                    # the C++ object was already destroyed (WA_DeleteOnClose)
-                    continue
+                    pass
+                # close() runs the closeEvent which removes the note from
+                # the open notes list, so re-add it here so the notes reopen
+                if path:
+                    Note.add_to_open_note_list(path)
             QApplication.setQuitOnLastWindowClosed(True)
 
         super().closeEvent(event)
