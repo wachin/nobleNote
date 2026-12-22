@@ -37,6 +37,27 @@ class TextBrowser(QTextBrowser):
             return
         super().keyPressEvent(event)
 
+    def _trim_selection_trailing(self):
+        """Drop trailing spaces and line separators from the selection."""
+        cursor = self.textCursor()
+        if not cursor.hasSelection():
+            return
+        selected = cursor.selectedText()
+        trimmed = selected.rstrip(" \t\u00a0\u2029\u2028\n")
+        trailing = len(selected) - len(trimmed)
+        if trailing <= 0:
+            return
+        start = cursor.selectionStart()
+        end = cursor.selectionEnd()
+        cursor.setPosition(start)
+        cursor.setPosition(end - trailing, QTextCursor.MoveMode.KeepAnchor)
+        self.setTextCursor(cursor)
+
+    def mouseReleaseEvent(self, event):
+        super().mouseReleaseEvent(event)
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._trim_selection_trailing()
+
     def mouseDoubleClickEvent(self, event):
         super().mouseDoubleClickEvent(event)
         cursor = self.textCursor()
@@ -53,9 +74,9 @@ class TextBrowser(QTextBrowser):
         if trailing <= 0:
             return
         start = cursor.selectionStart()
+        end = cursor.selectionEnd()
         cursor.setPosition(start)
-        cursor.setPosition(cursor.selectionEnd() - trailing,
-                           QTextCursor.MoveMode.KeepAnchor)
+        cursor.setPosition(end - trailing, QTextCursor.MoveMode.KeepAnchor)
         self.setTextCursor(cursor)
 
     def focusInEvent(self, event):
