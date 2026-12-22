@@ -206,7 +206,7 @@ class SpellCheck(QObject):
         self.checker = HunspellChecker(
             str(QSettings().value("spell_check_language", "") or ""))
         self.enabled_ = bool(
-            QSettings().value("spell_check_enabled", True)
+            QSettings().value("spell_check_enabled", True, type=bool)
             and self.checker.available())
         self.format_ = _underline_format()
         self.timer.stop()

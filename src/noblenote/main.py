@@ -80,7 +80,7 @@ def main() -> int:
                                  + app.applicationName()))
 
     window = MainWindow()
-    if bool(QSettings().value("Hide_main_at_startup", False)):
+    if QSettings().value("Hide_main_at_startup", False, type=bool):
         window.show_open_notes()
     else:
         window.show()

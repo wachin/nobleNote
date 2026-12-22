@@ -15,7 +15,7 @@ class Welcome(QDialog, Ui_Welcome):
         self.setupUi(self)
 
         app = QApplication.instance()
-        self.is_portable = bool(QSettings().value("isPortable", False))
+        self.is_portable = QSettings().value("isPortable", False, type=bool)
         if self.is_portable:
             default_path = QDir.toNativeSeparators(
                 app.applicationDirPath() + "/" + app.applicationName())

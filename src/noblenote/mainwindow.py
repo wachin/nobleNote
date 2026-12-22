@@ -140,7 +140,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
             self.icon_creator = SystemTrayCreator(self)
 
-            if QSettings().value("open_notes_from_tray", False):
+            if QSettings().value("open_notes_from_tray", False, type=bool):
                 self.icon_creator.noteClicked.connect(self.open_one_note)
                 self.i_menu.aboutToShow.connect(self._populate_tray_menu_from_notes)
 
@@ -158,7 +158,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.tool_bar.addAction(self.actionHistory)
         self.tool_bar.addAction(self.actionTrash)
         self.tool_bar.addAction(self.actionConfigure)
-        toolbar_visible = bool(QSettings().value("mainwindow_toolbar_visible", True))
+        toolbar_visible = bool(QSettings().value("mainwindow_toolbar_visible", True, type=bool))
         self.actionShowToolbar.setChecked(toolbar_visible)
         self.tool_bar.setVisible(toolbar_visible)
 # ------------------------------------------------------------------
@@ -216,7 +216,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.note_view.setDragEnabled(True)
         self.folder_view.setDragEnabled(False)
 
-        if bool(QSettings().value("kinetic_scrolling", False)):
+        if QSettings().value("kinetic_scrolling", False, type=bool):
             QScroller.grabGesture(self.folder_view.viewport(),
                                   QScroller.ScrollerGestureType.TouchGesture)
             QScroller.grabGesture(self.note_view.viewport(),
@@ -459,7 +459,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def write_backup_dir_path(self):
         """Generates a backup path according to OS and portability."""
-        if not bool(QSettings().value("isPortable", False)):  # not portable
+        if not QSettings().value("isPortable", False, type=bool):  # not portable
             suffix = str(QSettings().value("root_path", ""))
             suffix = suffix.replace("/", "_")
             locations = QStandardPaths.standardLocations(
@@ -535,7 +535,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.icon_creator.noteClicked.disconnect()
         except TypeError:  # no connection yet
             pass
-        if QSettings().value("open_notes_from_tray", False):
+        if QSettings().value("open_notes_from_tray", False, type=bool):
             self.icon_creator.noteClicked.connect(self.open_one_note)
             try:
                 self.i_menu.aboutToShow.disconnect()
@@ -592,7 +592,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.folder_view.selectionModel().selectedRows()[0])
 
     def closeEvent(self, event):
-        if bool(QSettings().value("dont_quit_on_close", False)):
+        if bool(QSettings().value("dont_quit_on_close", False, type=bool)):
             self.hide()
         else:
             QSettings().setValue("mainwindow_size", self.saveGeometry())
@@ -676,7 +676,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self._add_open_note(note)
         note.setObjectName(path)
         Note.add_to_open_note_list(path)
-        if bool(QSettings().value("kinetic_scrolling", False)):
+        if QSettings().value("kinetic_scrolling", False, type=bool):
             QScroller.grabGesture(note.text_edit().viewport(),
                                   QScroller.ScrollerGestureType.TouchGesture)
         # only show the searchBar if the note contains the search text
@@ -837,7 +837,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             menu.addAction(self.actionDelete_note)
 
             # show source code menu entry
-            if (bool(QSettings().value("show_source", False))
+            if (QSettings().value("show_source", False, type=bool)
                     and len(self.note_view.selectionModel().selectedRows()) == 1):
                 show_source = QAction(self.tr("Show &Source"), menu)
                 show_source.triggered.connect(self.open_note_source)
@@ -1025,7 +1025,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         text_edit.setPlainText(content)
         source_window.setCentralWidget(text_edit)
 
-        if bool(QSettings().value("kinetic_scrolling", False)):
+        if QSettings().value("kinetic_scrolling", False, type=bool):
             QScroller.grabGesture(text_edit.viewport(),
                                   QScroller.ScrollerGestureType.TouchGesture)
 
