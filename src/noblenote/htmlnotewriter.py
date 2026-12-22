@@ -88,8 +88,24 @@ class HtmlNoteWriter:
             html = html[:head_idx + len("<head>")] + meta_line + html[head_idx + len("<head>"):]
 
         try:
-            with open(self.file_path_, "w", encoding="utf-8") as f:
-                f.write(html)
+            import os
+            import tempfile
+            directory = os.path.dirname(os.path.abspath(self.file_path_))
+            os.makedirs(directory, exist_ok=True)
+            fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".note_",
+                                            suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.write(html)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp_path, self.file_path_)
+            except Exception:
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+                raise
         except OSError:
             pass
 

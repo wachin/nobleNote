@@ -40,6 +40,15 @@ def main() -> int:
     app.setQuitOnLastWindowClosed(False)
     QSettings.setDefaultFormat(QSettings.Format.IniFormat)
 
+    from .recovery import (create_session_lock, is_crashed,
+                           remove_session_lock, cleanup_all_recoveries)
+    crashed = is_crashed()
+    create_session_lock()
+    def _clean_shutdown():
+        cleanup_all_recoveries()
+        remove_session_lock()
+    app.aboutToQuit.connect(_clean_shutdown)
+
     # portable version: store the settings next to the executable
     app_dir = QDir.toNativeSeparators(app.applicationDirPath())
     settings_file_path = app_dir + "/" + app.applicationName() + "/" + \
@@ -84,6 +93,10 @@ def main() -> int:
         window.show_open_notes()
     else:
         window.show()
+
+    if crashed:
+        from PyQt6.QtCore import QTimer
+        QTimer.singleShot(500, window.check_recovery)
 
     return app.exec()
 

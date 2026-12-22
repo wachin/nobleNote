@@ -1150,6 +1150,38 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 note.setObjectName(path)
                 note.show_after_loaded()
 
+    def check_recovery(self):
+        """Offer to restore notes left by a previous unexpected exit."""
+        try:
+            from .recovery import list_recoveries, restore_recovery, discard_recovery
+        except Exception:
+            return
+        entries = list_recoveries()
+        if not entries:
+            return
+        from PyQt6.QtWidgets import QMessageBox
+        for entry in entries:
+            title = entry.get("title") or entry.get("recovery_file", "")
+            answer = QMessageBox.question(
+                self, self.tr("Recover unsaved changes"),
+                self.tr("noblenote closed unexpectedly.\n\n"
+                        "Recover unsaved changes to \"%1\"?\n\n"
+                        "Restore overwrites the note file with the recovered "
+                        "version.")
+                .replace("%1", str(title)),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+            if answer == QMessageBox.StandardButton.Yes:
+                path = restore_recovery(entry)
+                if path and Path(path).exists() and not self.note_is_open(path):
+                    note = Note(path)
+                    self._add_open_note(note)
+                    note.setObjectName(path)
+                    note.show_after_loaded()
+                    note.text_document.setModified(True)
+                discard_recovery(entry)
+            else:
+                discard_recovery(entry)
+
     def hideEvent(self, event):
         self.minimize_restore_action.setText(self.tr("&Restore"))
         super().hideEvent(event)

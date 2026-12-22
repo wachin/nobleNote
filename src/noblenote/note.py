@@ -694,6 +694,11 @@ class Note(QMainWindow, Ui_Note):
             # lose what was typed before changing to the other note
             old.save(old.file_path(), old.uuid(), True)
             self.text_document.setModified(False)
+            try:
+                from .recovery import remove_recovery
+                remove_recovery(old.file_path(), old.uuid())
+            except Exception:
+                pass
         self._save_current_cursor()
         if self._history is not None:
             self._history.detach()
@@ -799,6 +804,13 @@ class Note(QMainWindow, Ui_Note):
         if self._history_window is not None:
             self._history_window.close()
         self.note_descriptor_.state_change()
+        # clean close: drop the crash-recovery copy for this note
+        try:
+            from .recovery import remove_recovery
+            remove_recovery(self.note_descriptor_.file_path(),
+                            self.note_descriptor_.uuid())
+        except Exception:
+            pass
         # collect everything that requires the gui thread
         variant_list = [self.size(),
                         self.saveState(),

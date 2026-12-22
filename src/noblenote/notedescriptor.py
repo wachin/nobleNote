@@ -160,6 +160,13 @@ class NoteDescriptor(QObject):
         if uuid_str and backup_dir:
             self.write_backup(backup_dir + QDir.separator() + uuid_str, uuid_)
 
+        # crash recovery: keep a copy that survives an unexpected exit
+        try:
+            from .recovery import write_recovery
+            write_recovery(file_path, uuid_, self.title_)
+        except Exception:
+            pass
+
         if self.note_widget_:
             self.note_widget_.setWindowTitle(self.title_)
 
