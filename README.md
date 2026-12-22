@@ -170,6 +170,20 @@ deleted text back into the note, and can put the note back to exactly how it was
 right after any change, by undoing the later changes one by one. Those changes
 stay in the history, so nothing is lost.
 
+### Autosave and crash recovery
+
+Notes are saved automatically about two seconds after the last edit, so there is
+no "Save" button to press. On top of that, every save keeps a recovery copy of
+the note in `recovery/` next to the configuration file. The copy is removed when
+the note is closed normally.
+
+If nobleNote is closed unexpectedly (crash, kill, power loss), the recovery
+copies survive. On the next start nobleNote detects the interrupted session and
+offers to restore each affected note: *Restore* overwrites the note file with the
+recovered version and opens it (marked as modified, so the next save keeps it);
+*Discard* deletes the recovery copy. Note writes are atomic (temporary file plus
+rename), so a crash during a save cannot leave a half-written note behind.
+
 ### Translations
 
 The port ships 11 translations (`src/noblenote/translations/*.qm`) for: Asturian,
