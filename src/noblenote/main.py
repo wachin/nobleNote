@@ -4,10 +4,11 @@
 """Application entry point."""
 
 import os
+import signal
 import sys
 from pathlib import Path
 
-from PyQt6.QtCore import QDir, QFileInfo, QLibraryInfo, QLocale, QSettings
+from PyQt6.QtCore import QDir, QFileInfo, QLibraryInfo, QLocale, QSettings, QTimer
 from PyQt6.QtWidgets import QApplication, QDialog, QMessageBox, QStyleFactory
 
 from .mainwindow import MainWindow
@@ -48,6 +49,30 @@ def main() -> int:
         cleanup_all_recoveries()
         remove_session_lock()
     app.aboutToQuit.connect(_clean_shutdown)
+
+    # Normal shutdown/logout sends SIGTERM; quit through Qt so the session
+    # lock and recovery copies are removed instead of looking like a crash.
+    _pending_quit = {"requested": False}
+
+    def _signal_quit(signum, frame):
+        _pending_quit["requested"] = True
+
+    for _sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        try:
+            signal.signal(_sig, _signal_quit)
+        except (ValueError, OSError):
+            pass
+
+    _signal_timer = QTimer()
+    _signal_timer.setInterval(200)
+
+    def _poll_signal():
+        if _pending_quit["requested"]:
+            _signal_timer.stop()
+            app.quit()
+
+    _signal_timer.timeout.connect(_poll_signal)
+    _signal_timer.start()
 
     # portable version: store the settings next to the executable
     app_dir = QDir.toNativeSeparators(app.applicationDirPath())
@@ -95,7 +120,6 @@ def main() -> int:
         window.show()
 
     if crashed:
-        from PyQt6.QtCore import QTimer
         QTimer.singleShot(500, window.check_recovery)
 
     return app.exec()
