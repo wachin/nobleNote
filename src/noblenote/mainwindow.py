@@ -15,12 +15,12 @@ from PyQt6.QtCore import (QDir, QFileInfo, QFileSystemWatcher, QModelIndex,
                           QPoint, QSettings, QStandardPaths, Qt, QTimer,
                           QItemSelectionModel)
 from PyQt6.QtGui import (QAction, QColor, QKeySequence)
-from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QFileDialog,
-                             QInputDialog, QListView,
-                             QMainWindow, QMenu, QMessageBox, QScroller,
-                             QSplitter, QStyle, QStyledItemDelegate,
+from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QDialog,
+                             QFileDialog, QHBoxLayout, QInputDialog, QLabel,
+                             QListView, QMainWindow, QMenu, QMessageBox,
+                             QScroller, QSplitter, QStyle, QStyledItemDelegate,
                              QSystemTrayIcon, QTextEdit, QToolTip,
-                             QToolButton)
+                             QToolButton, QVBoxLayout)
 
 from .backup import Backup
 from .fileiconprovider import FileIconProvider
@@ -918,19 +918,70 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         super().keyPressEvent(event)
 
     def about(self):
+        from .resources import icon
         version = APP_VERSION
         app_name = QApplication.instance().applicationName() or "nobleNote"
-        html = self.tr("<h1>{0} version {1}</h1>"
-                       "<p><b>{0}</b> is a note taking application</p>"
-                       "<p>Copyright © 2020 Christian Metscher</p>"
-                       "<p>This is the PyQt6 port of nobleNote.</p>"
-                       "<p>THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT "
-                       "WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING "
-                       "BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, "
-                       "FITNESS FOR A PARTICULAR PURPOSE AND "
-                       "NONINFRINGEMENT.</p>"
-                       "<p>PyQt6</p>").format(app_name, version)
-        QMessageBox.about(self, self.tr("About ") + app_name, html)
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.tr("About ") + app_name)
+        dialog.setMinimumWidth(480)
+
+        outer = QHBoxLayout(dialog)
+        outer.setContentsMargins(16, 16, 16, 16)
+        outer.setSpacing(20)
+
+        # left: large application icon, vertically centered
+        icon_label = QLabel(dialog)
+        pix = icon("nobleNote").pixmap(128, 128)
+        icon_label.setPixmap(pix)
+        icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        icon_label.setMinimumWidth(140)
+        outer.addWidget(icon_label, 0, Qt.AlignmentFlag.AlignVCenter)
+
+        # right: text
+        right = QVBoxLayout()
+        right.setSpacing(8)
+        title = QLabel(dialog)
+        title.setText("<h2>%s <span style=\"font-weight:normal;\">%s</span></h2>"
+                      % (app_name, version))
+        right.addWidget(title)
+
+        body = QLabel(dialog)
+        body.setWordWrap(True)
+        body.setOpenExternalLinks(True)
+        body.setTextFormat(Qt.TextFormat.RichText)
+        body.setText(
+            "<p><b>%s</b> is a cross-platform note-taking application. "
+            "Manage notes in a simple two-pane layout with notebooks and an "
+            "integrated rich text editor; notes are stored in HTML for maximum "
+            "compatibility with other applications.</p>"
+            "<p>This is the PyQt6 port of the original C++/Qt nobleNote, with "
+            "persistent undo history, linked notes shown in one window, an "
+            "optional spell checker, autosave and crash recovery.</p>"
+            "<p><b>%s</b><br/>"
+            "Washington Indacochea Delgado &lt;linuxfrontier@proton.me&gt;<br/>"
+            "PyQt6 port of nobleNote. Original authors: Christian Metscher, "
+            "Fabian Deuchler.</p>"
+            "<p><b>%s</b><br/>"
+            "<a href=\"https://github.com/wachin/nobleNote\">"
+            "https://github.com/wachin/nobleNote</a></p>"
+            "<p><b>%s</b><br/>"
+            "Python 3, PyQt6 / Qt6, SQLite (change history), "
+            "Hunspell (optional spell checking).</p>"
+            "<p><i>%s</i></p>"
+            % (app_name,
+               self.tr("Author"),
+               self.tr("Project"),
+               self.tr("Technologies"),
+               self.tr("THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY "
+                       "OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT "
+                       "LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS "
+                       "FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.")))
+        right.addWidget(body)
+        right.addStretch(1)
+        outer.addLayout(right, 1)
+
+        dialog.exec()
 
     def remove_note(self):
         if not self.note_view.selectionModel().selectedRows():
