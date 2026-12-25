@@ -570,14 +570,29 @@ class Note(QMainWindow, Ui_Note):
             menu.addAction(self.undo_action)
             menu.addAction(self.redo_action)
             menu.addSeparator()
-        # put "Paste without formatting" right after the normal Paste entry
+        # put "Paste without formatting" right after the normal Paste entry;
+        # Qt adds the shortcut to the text ("&Pegar\tControl+V"), so keep
+        # only the label part and drop the mnemonic marker
         paste_texts = {
-            QCoreApplication.translate(text_context, "&Paste").replace("&", ""),
+            QCoreApplication.translate(text_context, "&Paste")
+            .split("\t")[0].replace("&", "").strip(),
             "Paste",
         }
-        for action in menu.actions():
-            if action.text().replace("&", "") in paste_texts:
-                menu.insertAction(action, self.paste_plain_action)
+        # Qt's own translations may label the entry in any language, so also
+        # recognize it by the shortcut suffix Qt appends to its text
+        paste_shortcut = QKeySequence(QKeySequence.StandardKey.Paste).toString(
+            QKeySequence.SequenceFormat.NativeText)
+        actions = menu.actions()
+        for index, action in enumerate(actions):
+            label, _, shortcut = action.text().partition("\t")
+            label = label.replace("&", "").strip()
+            if label in paste_texts or (shortcut and shortcut == paste_shortcut):
+                following = (actions[index + 1]
+                             if index + 1 < len(actions) else None)
+                if following is not None:
+                    menu.insertAction(following, self.paste_plain_action)
+                else:
+                    menu.addAction(self.paste_plain_action)
                 break
         self.spell_check.populate_menu(menu,
                                        self.text_browser.cursorRect().center())
