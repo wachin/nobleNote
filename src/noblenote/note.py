@@ -181,7 +181,7 @@ class Note(QMainWindow, Ui_Note):
             | Qt.TextInteractionFlag.LinksAccessibleByMouse)
 
         self.gridLayout.addWidget(self.text_browser, 0, 0, 1, 1)
-        self.banner = UndoBanner(self.centralwidget)
+        self.banner = UndoBanner(self)
         self.text_browser.setFocus()
 
         self.search_bar = TextSearchToolbar(self.text_browser, self)

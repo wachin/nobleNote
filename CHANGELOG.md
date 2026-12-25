@@ -22,10 +22,11 @@ is still kept in [NEWS](NEWS).
   misspelled words, suggestions and "Add to dictionary" in the context menu,
   and dictionary selection and toggle in the preferences. It is optional:
   without the Hunspell bindings or dictionaries the editor works as before.
-- A big reminder over the editor when undoing or redoing, with the shortcut
-  that reverses the action (`Ctrl+Shift+Z` or `Ctrl+Y` to redo). Undo and redo
-  are also buttons in the formatting toolbar and entries in the context menu,
-  with light and dark icons.
+- A big reminder when undoing or redoing, with the shortcut that reverses the
+  action (`Ctrl+Shift+Z` or `Ctrl+Y` to redo). It is a separate floating window
+  placed beside the note (right, left or above it), so it does not cover the
+  text being edited. Undo and redo are also buttons in the formatting toolbar
+  and entries in the context menu, with light and dark icons.
 - "Always on top" in the context menu of a note keeps that note window
   above the other windows, also without a compositor. The choice is saved
   per note and restored when the note opens again.

@@ -11,7 +11,7 @@ Estado del port de C++/Qt6 a Python/PyQt6.
 - **Traducciones funcionando**: 11 idiomas, `.qm` versionados y traductor cargado al arrancar.
 - **Iconos reales** (20 SVG + 11 variantes oscuras + `.ico`), **arrastrar y soltar** con `MoveAction`, **19 claves de `QSettings`** identicas al C++ (mas 3 nuevas de ortografia).
 - **Barra de titulo propia** (sin marco nativo) con la barra de formato dentro, y **correccion ortografica opcional con Hunspell**.
-- **Deshacer/rehacer con aviso grande** al pulsar `Ctrl+Z`/`Ctrl+Shift+Z` (o `Ctrl+Y`), botones en la barra de formato, menu contextual e iconos claro/oscuro.
+- **Deshacer/rehacer con aviso grande** al pulsar `Ctrl+Z`/`Ctrl+Shift+Z` (o `Ctrl+Y`), botones en la barra de formato, menu contextual e iconos claro/oscuro. El aviso es una ventana flotante aparte, junto a la nota (derecha, izquierda o arriba), sin tapar el texto.
 - **Historial persistente por nota** en SQLite (`history/undo-history.sqlite3` junto a la configuracion, tambien en modo portable), con ventana de historial (`Ctrl+Shift+H`) para copiar/insertar texto borrado o devolver la nota a como estaba justo
 despues de un cambio, deshaciendo los posteriores uno a uno.
 
