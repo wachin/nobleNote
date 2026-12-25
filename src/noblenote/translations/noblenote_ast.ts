@@ -554,154 +554,164 @@ Restaurar sobrescribe'l ficheru de la nota cola versión recuperada.</translatio
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="124" />
+      <location filename="../note.py" line="125" />
       <source>&amp;Undo</source>
       <translation>&amp;Desfacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="126" />
+      <location filename="../note.py" line="127" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Desfacer (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="128" />
+      <location filename="../note.py" line="129" />
       <source>&amp;Redo</source>
       <translation>&amp;Refacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="132" />
+      <location filename="../note.py" line="133" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Refacer (Ctrl+Shift+Z o Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="134" />
+      <location filename="../note.py" line="135" />
       <source>Change &amp;history…</source>
       <translation>Historial de &amp;cambeos…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="138" />
+      <location filename="../note.py" line="139" />
       <source>Always on top</source>
       <translation>Siempres enriba</translation>
     </message>
     <message>
-      <location filename="../note.py" line="142" />
+      <location filename="../note.py" line="143" />
       <source>&amp;New note in this window…</source>
       <translation>&amp;Nota nueva nesta ventana…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="760" />
-      <location filename="../note.py" line="336" />
-      <location filename="../note.py" line="326" />
-      <location filename="../note.py" line="272" />
-      <location filename="../note.py" line="255" />
+      <location filename="../note.py" line="146" />
+      <source>Paste without &amp;formatting</source>
+      <translation>Pegar ensin &amp;formatu</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="149" />
+      <source>Paste without formatting (Ctrl+Shift+V)</source>
+      <translation>Pegar ensin formatu (Ctrl+Shift+V)</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="786" />
+      <location filename="../note.py" line="349" />
+      <location filename="../note.py" line="339" />
+      <location filename="../note.py" line="279" />
+      <location filename="../note.py" line="262" />
       <source>The note is read-only</source>
       <translation>La nota ye de namás llectura</translation>
     </message>
     <message>
-      <location filename="../note.py" line="259" />
+      <location filename="../note.py" line="266" />
       <source>Nothing to undo</source>
       <translation>Nun hai nada que desfacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="290" />
-      <location filename="../note.py" line="260" />
+      <location filename="../note.py" line="297" />
+      <location filename="../note.py" line="267" />
       <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
       <translation>Refacer con Ctrl+Shift+Z (o Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="276" />
+      <location filename="../note.py" line="283" />
       <source>Nothing to redo</source>
       <translation>Nun hai nada que refacer</translation>
     </message>
     <message>
-      <location filename="../note.py" line="293" />
-      <location filename="../note.py" line="276" />
+      <location filename="../note.py" line="300" />
+      <location filename="../note.py" line="283" />
       <source>Undo with Ctrl+Z</source>
       <translation>Desfacer con Ctrl+Z</translation>
     </message>
     <message>
-      <location filename="../note.py" line="289" />
+      <location filename="../note.py" line="296" />
       <source>Undone</source>
       <translation>Desfechu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="292" />
+      <location filename="../note.py" line="299" />
       <source>Redone</source>
       <translation>Refechu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="299" />
+      <location filename="../note.py" line="306" />
       <source>Restored: «%1»</source>
       <translation>Restauráu: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="301" />
+      <location filename="../note.py" line="308" />
       <source>Written: «%1»</source>
       <translation>Escritu: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="303" />
+      <location filename="../note.py" line="310" />
       <source>Removed: «%1»</source>
       <translation>Desaniciáu: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="764" />
-      <location filename="../note.py" line="309" />
+      <location filename="../note.py" line="790" />
+      <location filename="../note.py" line="322" />
       <source>The history is not ready</source>
       <translation>L'historial nun ta llistu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="344" />
+      <location filename="../note.py" line="357" />
       <source>The note could not be restored</source>
       <translation>Nun se pudo restaurar la nota</translation>
     </message>
     <message>
-      <location filename="../note.py" line="345" />
+      <location filename="../note.py" line="358" />
       <source>Its text no longer matches the recorded changes.</source>
       <translation>El so testu yá nun coincide colos cambeos rexistraos.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="355" />
+      <location filename="../note.py" line="368" />
       <source>Note restored</source>
       <translation>Nota restaurada</translation>
     </message>
     <message>
-      <location filename="../note.py" line="356" />
+      <location filename="../note.py" line="369" />
       <source>The later changes are still in the history.</source>
       <translation>Los cambeos posteriores siguen nel historial.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="357" />
+      <location filename="../note.py" line="370" />
       <source>History: Ctrl+Shift+H</source>
       <translation>Historial: Ctrl+Shift+H</translation>
     </message>
     <message>
-      <location filename="../note.py" line="528" />
+      <location filename="../note.py" line="545" />
       <source>Hide Toolbars</source>
       <translation>Ocultar barres de ferramientes</translation>
     </message>
     <message>
-      <location filename="../note.py" line="530" />
+      <location filename="../note.py" line="547" />
       <source>Show Toolbars</source>
       <translation>Amosar barres de ferramientes</translation>
     </message>
     <message>
-      <location filename="../note.py" line="766" />
+      <location filename="../note.py" line="792" />
       <source>new note</source>
       <translation>nota nueva</translation>
     </message>
     <message>
-      <location filename="../note.py" line="768" />
+      <location filename="../note.py" line="794" />
       <source>New note</source>
       <translation>Nota nueva</translation>
     </message>
     <message>
-      <location filename="../note.py" line="769" />
+      <location filename="../note.py" line="795" />
       <source>Name of the new note:</source>
       <translation>Nome de la nota nueva:</translation>
     </message>
     <message>
-      <location filename="../note.py" line="789" />
+      <location filename="../note.py" line="815" />
       <source>The note could not be created</source>
       <translation>Nun se pudo crear la nota</translation>
     </message>

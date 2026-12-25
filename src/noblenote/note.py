@@ -105,6 +105,7 @@ class Note(QMainWindow, Ui_Note):
         self.spell_check = SpellCheck(self.text_browser, self)
         self.text_browser.undoRequested.connect(self.undo)
         self.text_browser.redoRequested.connect(self.redo)
+        self.text_browser.pastePlainRequested.connect(self.paste_plain_text)
         self.text_browser.ensureCursorVisible()
         # tab size 4 (android compatibility)
         self.text_browser.setTabStopDistance(
@@ -141,8 +142,14 @@ class Note(QMainWindow, Ui_Note):
         self.new_linked_note_action = QAction(
             icon("newNote"), self.tr("&New note in this window…"), self)
         self.new_linked_note_action.triggered.connect(self.create_linked_note)
+        self.paste_plain_action = QAction(
+            self.tr("Paste without &formatting"), self)
+        self.paste_plain_action.setShortcut(QKeySequence("Ctrl+Shift+V"))
+        self.paste_plain_action.setToolTip(
+            self.tr("Paste without formatting (Ctrl+Shift+V)"))
+        self.paste_plain_action.triggered.connect(self.paste_plain_text)
         for action in (self.undo_action, self.redo_action,
-                       self.history_action):
+                       self.history_action, self.paste_plain_action):
             self.addAction(action)
 
         self._history = None
@@ -302,6 +309,12 @@ class Note(QMainWindow, Ui_Note):
                 else:
                     detail = self.tr("Removed: «%1»").replace("%1", snippet)
         self._show_history_banner(title, detail, hint)
+
+    def paste_plain_text(self):
+        """Paste the clipboard as plain text, without the copied format."""
+        if self.note_descriptor_.read_only():
+            return
+        self.text_browser.paste_plain_text()
 
     def show_history_window(self):
         """Open the window with the whole change history of this note."""
@@ -520,6 +533,10 @@ class Note(QMainWindow, Ui_Note):
         self.search_bar.setVisible(True)
 
     def show_context_menu(self, point):
+        mime = QApplication.clipboard().mimeData()
+        self.paste_plain_action.setEnabled(
+            not self.note_descriptor_.read_only() and mime is not None
+            and mime.hasText())
         menu = self._create_context_menu()
         menu.exec(self.text_browser.mapToGlobal(point))
 
@@ -553,6 +570,15 @@ class Note(QMainWindow, Ui_Note):
             menu.addAction(self.undo_action)
             menu.addAction(self.redo_action)
             menu.addSeparator()
+        # put "Paste without formatting" right after the normal Paste entry
+        paste_texts = {
+            QCoreApplication.translate(text_context, "&Paste").replace("&", ""),
+            "Paste",
+        }
+        for action in menu.actions():
+            if action.text().replace("&", "") in paste_texts:
+                menu.insertAction(action, self.paste_plain_action)
+                break
         self.spell_check.populate_menu(menu,
                                        self.text_browser.cursorRect().center())
         menu.addSeparator()

@@ -44,6 +44,9 @@ is still kept in [NEWS](NEWS).
 
 ### Changed
 
+- "Paste without formatting" (`Ctrl+Shift+V`) inserts the clipboard as plain
+  text, keeping the editor font and without the colors, fonts or other formats
+  copied from web pages. It is also in the context menu of the note.
 - The editor font family and size are chosen in Preferences; the formatting
   toolbar makes room for the note title and gets a button to open Preferences.
 - Translations regenerated with `pylupdate6 --no-obsolete`. Form strings are

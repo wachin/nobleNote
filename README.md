@@ -172,6 +172,12 @@ deleted text back into the note, and can put the note back to exactly how it was
 right after any change, by undoing the later changes one by one. Those changes
 stay in the history, so nothing is lost.
 
+### Paste without formatting
+
+`Ctrl+Shift+V`, or "Paste without formatting" in the context menu, pastes the
+clipboard as plain text. It uses the editor font, so colors and fonts copied
+from a web page do not come with the text.
+
 ### Autosave and crash recovery
 
 Notes are saved automatically about two seconds after the last edit, so there is

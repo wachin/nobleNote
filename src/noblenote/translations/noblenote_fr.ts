@@ -550,154 +550,164 @@ Restaurer écrase le fichier de la note avec la version récupérée.</translati
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="124" />
+      <location filename="../note.py" line="125" />
       <source>&amp;Undo</source>
       <translation>&amp;Annuler</translation>
     </message>
     <message>
-      <location filename="../note.py" line="126" />
+      <location filename="../note.py" line="127" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Annuler (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="128" />
+      <location filename="../note.py" line="129" />
       <source>&amp;Redo</source>
       <translation>&amp;Rétablir</translation>
     </message>
     <message>
-      <location filename="../note.py" line="132" />
+      <location filename="../note.py" line="133" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Rétablir (Ctrl+Shift+Z ou Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="134" />
+      <location filename="../note.py" line="135" />
       <source>Change &amp;history…</source>
       <translation>&amp;Historique des modifications…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="138" />
+      <location filename="../note.py" line="139" />
       <source>Always on top</source>
       <translation>Toujours au premier plan</translation>
     </message>
     <message>
-      <location filename="../note.py" line="142" />
+      <location filename="../note.py" line="143" />
       <source>&amp;New note in this window…</source>
       <translation>&amp;Nouvelle note dans cette fenêtre…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="760" />
-      <location filename="../note.py" line="336" />
-      <location filename="../note.py" line="326" />
-      <location filename="../note.py" line="272" />
-      <location filename="../note.py" line="255" />
+      <location filename="../note.py" line="146" />
+      <source>Paste without &amp;formatting</source>
+      <translation>Coller sans &amp;mise en forme</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="149" />
+      <source>Paste without formatting (Ctrl+Shift+V)</source>
+      <translation>Coller sans mise en forme (Ctrl+Shift+V)</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="786" />
+      <location filename="../note.py" line="349" />
+      <location filename="../note.py" line="339" />
+      <location filename="../note.py" line="279" />
+      <location filename="../note.py" line="262" />
       <source>The note is read-only</source>
       <translation>La note est en lecture seule</translation>
     </message>
     <message>
-      <location filename="../note.py" line="259" />
+      <location filename="../note.py" line="266" />
       <source>Nothing to undo</source>
       <translation>Rien à annuler</translation>
     </message>
     <message>
-      <location filename="../note.py" line="290" />
-      <location filename="../note.py" line="260" />
+      <location filename="../note.py" line="297" />
+      <location filename="../note.py" line="267" />
       <source>Redo with Ctrl+Shift+Z (or Ctrl+Y)</source>
       <translation>Rétablir avec Ctrl+Shift+Z (ou Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="276" />
+      <location filename="../note.py" line="283" />
       <source>Nothing to redo</source>
       <translation>Rien à rétablir</translation>
     </message>
     <message>
-      <location filename="../note.py" line="293" />
-      <location filename="../note.py" line="276" />
+      <location filename="../note.py" line="300" />
+      <location filename="../note.py" line="283" />
       <source>Undo with Ctrl+Z</source>
       <translation>Annuler avec Ctrl+Z</translation>
     </message>
     <message>
-      <location filename="../note.py" line="289" />
+      <location filename="../note.py" line="296" />
       <source>Undone</source>
       <translation>Annulé</translation>
     </message>
     <message>
-      <location filename="../note.py" line="292" />
+      <location filename="../note.py" line="299" />
       <source>Redone</source>
       <translation>Rétabli</translation>
     </message>
     <message>
-      <location filename="../note.py" line="299" />
+      <location filename="../note.py" line="306" />
       <source>Restored: «%1»</source>
       <translation>Restauré : « %1 »</translation>
     </message>
     <message>
-      <location filename="../note.py" line="301" />
+      <location filename="../note.py" line="308" />
       <source>Written: «%1»</source>
       <translation>Écrit : « %1 »</translation>
     </message>
     <message>
-      <location filename="../note.py" line="303" />
+      <location filename="../note.py" line="310" />
       <source>Removed: «%1»</source>
       <translation>Supprimé : « %1 »</translation>
     </message>
     <message>
-      <location filename="../note.py" line="764" />
-      <location filename="../note.py" line="309" />
+      <location filename="../note.py" line="790" />
+      <location filename="../note.py" line="322" />
       <source>The history is not ready</source>
       <translation>L'historique n'est pas prêt</translation>
     </message>
     <message>
-      <location filename="../note.py" line="344" />
+      <location filename="../note.py" line="357" />
       <source>The note could not be restored</source>
       <translation>La note n'a pas pu être restaurée</translation>
     </message>
     <message>
-      <location filename="../note.py" line="345" />
+      <location filename="../note.py" line="358" />
       <source>Its text no longer matches the recorded changes.</source>
       <translation>Son texte ne correspond plus aux modifications enregistrées.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="355" />
+      <location filename="../note.py" line="368" />
       <source>Note restored</source>
       <translation>Note restaurée</translation>
     </message>
     <message>
-      <location filename="../note.py" line="356" />
+      <location filename="../note.py" line="369" />
       <source>The later changes are still in the history.</source>
       <translation>Les modifications ultérieures sont toujours dans l'historique.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="357" />
+      <location filename="../note.py" line="370" />
       <source>History: Ctrl+Shift+H</source>
       <translation>Historique : Ctrl+Shift+H</translation>
     </message>
     <message>
-      <location filename="../note.py" line="528" />
+      <location filename="../note.py" line="545" />
       <source>Hide Toolbars</source>
       <translation>Masquer les barres de taches</translation>
     </message>
     <message>
-      <location filename="../note.py" line="530" />
+      <location filename="../note.py" line="547" />
       <source>Show Toolbars</source>
       <translation>Afficher les barres de taches</translation>
     </message>
     <message>
-      <location filename="../note.py" line="766" />
+      <location filename="../note.py" line="792" />
       <source>new note</source>
       <translation>nouvelle note</translation>
     </message>
     <message>
-      <location filename="../note.py" line="768" />
+      <location filename="../note.py" line="794" />
       <source>New note</source>
       <translation>Nouvelle note</translation>
     </message>
     <message>
-      <location filename="../note.py" line="769" />
+      <location filename="../note.py" line="795" />
       <source>Name of the new note:</source>
       <translation>Nom de la nouvelle note :</translation>
     </message>
     <message>
-      <location filename="../note.py" line="789" />
+      <location filename="../note.py" line="815" />
       <source>The note could not be created</source>
       <translation>La note n'a pas pu être créée</translation>
     </message>

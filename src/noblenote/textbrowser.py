@@ -5,7 +5,7 @@
 from PyQt6.QtCore import Qt, QUrl, pyqtSignal
 from PyQt6.QtGui import (QDesktopServices, QKeySequence, QTextCharFormat,
                          QTextCursor, QTextDocumentFragment)
-from PyQt6.QtWidgets import QTextBrowser
+from PyQt6.QtWidgets import QApplication, QTextBrowser
 
 from .textdocument import clear_font_overrides
 
@@ -15,6 +15,7 @@ class TextBrowser(QTextBrowser):
     signalFocusOutEvent = pyqtSignal()
     undoRequested = pyqtSignal()
     redoRequested = pyqtSignal()
+    pastePlainRequested = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -33,6 +34,12 @@ class TextBrowser(QTextBrowser):
                 or (event.key() == Qt.Key.Key_Y
                     and event.modifiers() == Qt.KeyboardModifier.ControlModifier)):
             self.redoRequested.emit()
+            event.accept()
+            return
+        if (event.key() == Qt.Key.Key_V
+                and event.modifiers() == (Qt.KeyboardModifier.ControlModifier
+                                          | Qt.KeyboardModifier.ShiftModifier)):
+            self.pastePlainRequested.emit()
             event.accept()
             return
         super().keyPressEvent(event)
@@ -113,6 +120,25 @@ class TextBrowser(QTextBrowser):
             self.ensureCursorVisible()
         else:
             super().insertFromMimeData(source)
+
+    def paste_plain_text(self):
+        """Insert the clipboard as plain text, without the copied format."""
+        if self.isReadOnly():
+            return False
+        mime = QApplication.clipboard().mimeData()
+        if mime is None or not mime.hasText():
+            return False
+        text = mime.text().replace("\r\n", "\n").replace("\r", "\n")
+        cursor = self.textCursor()
+        cursor.beginEditBlock()
+        if cursor.hasSelection():
+            cursor.removeSelectedText()
+        cursor.insertText(text, cursor.charFormat())
+        cursor.endEditBlock()
+        self.setTextCursor(cursor)
+        self.ensureCursorVisible()
+        self.setFocus()
+        return True
 
     def slot_set_read_only(self, ro: bool):
         self.setReadOnly(ro)
