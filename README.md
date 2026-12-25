@@ -158,10 +158,9 @@ rebuilt.
 
 ### Undo, redo and the change history
 
-`Ctrl+Z` undoes and shows a big reminder with the shortcut that redoes the
-change (`Ctrl+Shift+Z`, or `Ctrl+Y`). The reminder appears beside the note
-window (right, left or above it), so it does not cover the text. Every change
-is also recorded per note in
+`Ctrl+Z` undoes and shows a big reminder of what happened. The reminder
+appears beside the note window (right, left or above it), so it does not cover
+the text. Every change is also recorded per note in
 `history/undo-history.sqlite3` next to the settings file (also in portable
 mode), so deleted text is not lost when the note is reloaded or nobleNote is
 closed.
@@ -171,6 +170,12 @@ window: it lists every change with its date and text, can copy or insert the
 deleted text back into the note, and can put the note back to exactly how it was
 right after any change, by undoing the later changes one by one. Those changes
 stay in the history, so nothing is lost.
+
+### Keyboard shortcuts
+
+"Keyboard shortcuts" in the Help menu of the note manager, and in the context
+menu of a note, lists every shortcut grouped by area: notes, note editor and
+text formatting.
 
 ### Paste without formatting
 

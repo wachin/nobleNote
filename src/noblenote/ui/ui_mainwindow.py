@@ -64,6 +64,7 @@ class Ui_MainWindow:
         self.menu_View.addAction(self.actionHistory)
 
         self.menu_Settings.addAction(self.actionConfigure)
+        self.menu_Help.addAction(self.actionShortcuts)
         self.menu_Help.addAction(self.actionAbout)
 
         self.menubar.addAction(self.menuFile.menuAction())
@@ -95,6 +96,9 @@ class Ui_MainWindow:
 
         self.actionTrash = QAction(icon("trash"), translate("MainWindow", "&Trash"), main_window)
         self.actionTrash.setShortcut(QKeySequence(translate("MainWindow", "Ctrl+Shift+T")))
+
+        self.actionShortcuts = QAction(
+            translate("MainWindow", "&Keyboard shortcuts"), main_window)
 
         self.actionAbout = QAction(translate("MainWindow", "&About"), main_window)
 

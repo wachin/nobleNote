@@ -135,6 +135,9 @@ class Note(QMainWindow, Ui_Note):
         self.history_action = QAction(self.tr("Change &history…"), self)
         self.history_action.setShortcut(QKeySequence("Ctrl+Shift+H"))
         self.history_action.triggered.connect(self.show_history_window)
+        self.shortcuts_action = QAction(
+            self.tr("&Keyboard shortcuts"), self)
+        self.shortcuts_action.triggered.connect(self.show_shortcuts)
         # keep this note above the other windows, also without a compositor
         self.always_on_top_action = QAction(self.tr("Always on top"), self)
         self.always_on_top_action.setCheckable(True)
@@ -253,18 +256,15 @@ class Note(QMainWindow, Ui_Note):
         else:
             self._history.reset_baseline()
 
-    def _show_history_banner(self, title: str, detail: str = "",
-                             hint: str = ""):
-        self.banner.show_message(title, detail, hint)
+    def _show_history_banner(self, title: str, detail: str = ""):
+        self.banner.show_message(title, detail)
 
     def undo(self):
         if self.note_descriptor_.read_only():
             self._show_history_banner(self.tr("The note is read-only"))
             return
         if not self.text_document.isUndoAvailable():
-            self._show_history_banner(
-                self.tr("Nothing to undo"), "",
-                self.tr("Redo with Ctrl+Shift+Z (or Ctrl+Y)"))
+            self._show_history_banner(self.tr("Nothing to undo"))
             return
         if self._history is not None:
             self._history.mark_next(ENTRY_UNDO)
@@ -279,8 +279,7 @@ class Note(QMainWindow, Ui_Note):
             self._show_history_banner(self.tr("The note is read-only"))
             return
         if not self.text_document.isRedoAvailable():
-            self._show_history_banner(
-                self.tr("Nothing to redo"), "", self.tr("Undo with Ctrl+Z"))
+            self._show_history_banner(self.tr("Nothing to redo"))
             return
         if self._history is not None:
             self._history.mark_next(ENTRY_REDO)
@@ -294,10 +293,8 @@ class Note(QMainWindow, Ui_Note):
         entry = self._history.last_written if self._history else None
         if kind == "undo":
             title = self.tr("Undone")
-            hint = self.tr("Redo with Ctrl+Shift+Z (or Ctrl+Y)")
         else:
             title = self.tr("Redone")
-            hint = self.tr("Undo with Ctrl+Z")
         detail = ""
         if entry is not None:
             snippet = one_line(entry.removed or entry.added, 80)
@@ -308,7 +305,7 @@ class Note(QMainWindow, Ui_Note):
                     detail = self.tr("Written: «%1»").replace("%1", snippet)
                 else:
                     detail = self.tr("Removed: «%1»").replace("%1", snippet)
-        self._show_history_banner(title, detail, hint)
+        self._show_history_banner(title, detail)
 
     def paste_plain_text(self):
         """Paste the clipboard as plain text, without the copied format."""
@@ -366,8 +363,12 @@ class Note(QMainWindow, Ui_Note):
         self.text_document.setModified(True)
         self._show_history_banner(
             self.tr("Note restored"),
-            self.tr("The later changes are still in the history."),
-            self.tr("History: Ctrl+Shift+H"))
+            self.tr("The later changes are still in the history."))
+
+    def show_shortcuts(self):
+        """Open the list of all keyboard shortcuts."""
+        from .shortcutsdialog import ShortcutsDialog
+        ShortcutsDialog(self).exec()
 
     @staticmethod
     def _main_window():
@@ -598,6 +599,7 @@ class Note(QMainWindow, Ui_Note):
                                        self.text_browser.cursorRect().center())
         menu.addSeparator()
         menu.addAction(self.show_hide_toolbars)
+        menu.addAction(self.shortcuts_action)
         menu.addAction(self.history_action)
         menu.addAction(self.new_linked_note_action)
         menu.addAction(self.always_on_top_action)

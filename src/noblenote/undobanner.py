@@ -2,11 +2,11 @@
 # Licensed under the MIT license.
 """A big, transient reminder shown next to the note window.
 
-It is used when the note is undone or redone: it tells what happened and,
-very prominently, which shortcut redoes or undoes it. It is a separate,
-frameless tool window, so it never covers the text of the note being edited:
-it sits beside the note window (right, left or above it), on top of the other
-windows and without taking the keyboard focus away from the editor.
+It is used when the note is undone or redone: it tells what happened. It is
+a separate, frameless tool window, so it never covers the text of the note
+being edited: it sits beside the note window (right, left or above it), on
+top of the other windows and without taking the keyboard focus away from the
+editor.
 """
 
 from __future__ import annotations
@@ -48,15 +48,9 @@ class UndoBanner(QFrame):
         self.detail_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.detail_label.setWordWrap(True)
         self.detail_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.hint_label = QLabel(self)
-        self.hint_label.setObjectName("UndoBannerHint")
-        self.hint_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.hint_label.setWordWrap(True)
-        self.hint_label.setTextFormat(Qt.TextFormat.PlainText)
 
         layout.addWidget(self.title_label)
         layout.addWidget(self.detail_label)
-        layout.addWidget(self.hint_label)
 
         shadow = QGraphicsDropShadowEffect(self)
         shadow.setBlurRadius(24)
@@ -78,11 +72,6 @@ class UndoBanner(QFrame):
             "#UndoBannerDetail {"
             "  color: palette(text);"
             "  font-size: 16px;"
-            "}"
-            "#UndoBannerHint {"
-            "  color: palette(text);"
-            "  font-size: 15px;"
-            "  font-weight: bold;"
             "}")
 
         self._timer = QTimer(self)
@@ -107,12 +96,10 @@ class UndoBanner(QFrame):
             return QRect(QPoint(0, 0), QSize(4096, 4096))
         return screen.availableGeometry()
 
-    def show_message(self, title: str, detail: str, hint: str):
+    def show_message(self, title: str, detail: str = ""):
         self.title_label.setText(title)
         self.detail_label.setText(detail)
         self.detail_label.setVisible(bool(detail))
-        self.hint_label.setText(hint)
-        self.hint_label.setVisible(bool(hint))
         self._resize_to_window()
         self.relocate()
         self.show()

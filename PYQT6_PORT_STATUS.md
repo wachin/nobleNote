@@ -4,14 +4,14 @@ Estado del port de C++/Qt6 a Python/PyQt6.
 
 ## Estado actual: COMPLETO (a nivel de codigo)
 
-- **25/26** archivos `.cpp` tienen equivalente en `src/noblenote/` (36 modulos, todos importan);
+- **25/26** archivos `.cpp` tienen equivalente en `src/noblenote/` (37 modulos, todos importan);
   `xorcipher` no se usaba y se borro.
 - **164 metodos** del C++: 149 con el mismo nombre en snake_case, 15 renombrados o codigo muerto (ver abajo).
 - **5/5** formularios `.ui` portados a `src/noblenote/ui/ui_*.py`.
 - **Traducciones funcionando**: 11 idiomas, `.qm` versionados y traductor cargado al arrancar.
 - **Iconos reales** (20 SVG + 11 variantes oscuras + `.ico`), **arrastrar y soltar** con `MoveAction`, **19 claves de `QSettings`** identicas al C++ (mas 3 nuevas de ortografia).
 - **Barra de titulo propia** (sin marco nativo) con la barra de formato dentro, y **correccion ortografica opcional con Hunspell**.
-- **Deshacer/rehacer con aviso grande** al pulsar `Ctrl+Z`/`Ctrl+Shift+Z` (o `Ctrl+Y`), botones en la barra de formato, menu contextual e iconos claro/oscuro. El aviso es una ventana flotante aparte, junto a la nota (derecha, izquierda o arriba), sin tapar el texto.
+- **Deshacer/rehacer con aviso grande** al pulsar `Ctrl+Z`/`Ctrl+Shift+Z` (o `Ctrl+Y`), botones en la barra de formato, menu contextual e iconos claro/oscuro. El aviso es una ventana flotante aparte, junto a la nota (derecha, izquierda o arriba), sin tapar el texto y sin mostrar atajos de teclado en el recuadro (`shortcutsdialog.py` muestra todos los atajos: Ayuda > Atajos de teclado y menu contextual de la nota).
 - **Historial persistente por nota** en SQLite (`history/undo-history.sqlite3` junto a la configuracion, tambien en modo portable), con ventana de historial (`Ctrl+Shift+H`) para copiar/insertar texto borrado o devolver la nota a como estaba justo
 despues de un cambio, deshaciendo los posteriores uno a uno.
 
@@ -70,6 +70,7 @@ src/noblenote/                 # 33 modulos
 ├── resources.py               # iconos SVG + alias del resource original
 ├── titlebar.py                # barra de titulo propia (modulo nuevo)
 ├── spellchecker.py            # correccion ortografica con Hunspell (nuevo)
+├── shortcutsdialog.py         # ventana con todos los atajos de teclado (nuevo)
 ├── version.py                 # version.txt
 ├── version.txt                # 1.5.0
 ├── requirements.txt           # dependencias (tambien en pyproject.toml)

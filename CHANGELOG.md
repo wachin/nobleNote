@@ -22,11 +22,14 @@ is still kept in [NEWS](NEWS).
   misspelled words, suggestions and "Add to dictionary" in the context menu,
   and dictionary selection and toggle in the preferences. It is optional:
   without the Hunspell bindings or dictionaries the editor works as before.
-- A big reminder when undoing or redoing, with the shortcut that reverses the
-  action (`Ctrl+Shift+Z` or `Ctrl+Y` to redo). It is a separate floating window
-  placed beside the note (right, left or above it), so it does not cover the
-  text being edited. Undo and redo are also buttons in the formatting toolbar
-  and entries in the context menu, with light and dark icons.
+- A big reminder when undoing or redoing, without keyboard shortcuts in the
+  message. It is a separate floating window placed beside the note (right,
+  left or above it), so it does not cover the text being edited. Undo and redo
+  are also buttons in the formatting toolbar and entries in the context menu,
+  with light and dark icons.
+- "Keyboard shortcuts" in the Help menu of the note manager and in the context
+  menu of a note opens a window with every keyboard shortcut, grouped into
+  notes, note editor and text formatting.
 - "Always on top" in the context menu of a note keeps that note window
   above the other windows, also without a compositor. The choice is saved
   per note and restored when the note opens again.
@@ -46,7 +49,8 @@ is still kept in [NEWS](NEWS).
 
 - "Paste without formatting" (`Ctrl+Shift+V`) inserts the clipboard as plain
   text, keeping the editor font and without the colors, fonts or other formats
-  copied from web pages. It is also in the context menu of the note.
+  copied from web pages. It is also in the context menu of the note, and its
+  shortcut is listed in the keyboard shortcuts window.
 - The editor font family and size are chosen in Preferences; the formatting
   toolbar makes room for the note title and gets a button to open Preferences.
 - Translations regenerated with `pylupdate6 --no-obsolete`. Form strings are

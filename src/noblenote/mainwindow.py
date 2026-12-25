@@ -329,6 +329,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.tool_bar.visibilityChanged.connect(self.actionShowToolbar.setChecked)
 
         self.actionConfigure.triggered.connect(self.show_preferences)
+        self.actionShortcuts.triggered.connect(self.show_shortcuts)
         self.actionAbout.triggered.connect(self.about)
         self.search_text.sendCleared.connect(self.select_folder)
 
@@ -916,6 +917,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.note_view.update(index)
 
         super().keyPressEvent(event)
+
+    def show_shortcuts(self):
+        from .shortcutsdialog import ShortcutsDialog
+        ShortcutsDialog(self).exec()
 
     def about(self):
         from .resources import icon
