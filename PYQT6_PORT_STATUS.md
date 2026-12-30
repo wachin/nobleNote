@@ -13,7 +13,7 @@ Estado del port de C++/Qt6 a Python/PyQt6.
 - **Barra de titulo propia** (sin marco nativo) con la barra de formato dentro, y **correccion ortografica opcional con Hunspell**.
 - **Deshacer/rehacer con aviso grande** al pulsar `Ctrl+Z`/`Ctrl+Shift+Z` (o `Ctrl+Y`), botones en la barra de formato, menu contextual e iconos claro/oscuro. El aviso es una ventana flotante aparte, junto a la nota (derecha, izquierda o arriba), sin tapar el texto y sin mostrar atajos de teclado en el recuadro (`shortcutsdialog.py` muestra todos los atajos: Ayuda > Atajos de teclado y menu contextual de la nota).
 - **Historial persistente por nota** en SQLite (`history/undo-history.sqlite3` junto a la configuracion, tambien en modo portable), con ventana de historial (`Ctrl+Shift+H`) para copiar/insertar texto borrado o devolver la nota a como estaba justo
-despues de un cambio, deshaciendo los posteriores uno a uno.
+despues de un cambio, deshaciendo los posteriores uno a uno. La ventana de historial y los demas dialogos (preferencias, atajos, papelera, acerca de, bienvenida) tienen botones de minimizar y maximizar y recuerdan su posicion y tamano (`windowstate.py`, clave `Windows/<nombre>/geometry`).
 
 Pendiente: validar en una sesion grafica real. El codigo C++ y los `.ui` originales ya
 se borraron de `src/`; siguen disponibles en el tag **`v1.5.0-cpp`**.
@@ -71,6 +71,7 @@ src/noblenote/                 # 33 modulos
 ├── titlebar.py                # barra de titulo propia (modulo nuevo)
 ├── spellchecker.py            # correccion ortografica con Hunspell (nuevo)
 ├── shortcutsdialog.py         # ventana con todos los atajos de teclado (nuevo)
+├── windowstate.py             # recuerda posicion/tamano de los dialogos (nuevo)
 ├── version.py                 # version.txt
 ├── version.txt                # 1.5.0
 ├── requirements.txt           # dependencias (tambien en pyproject.toml)

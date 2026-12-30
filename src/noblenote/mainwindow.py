@@ -930,6 +930,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         dialog = QDialog(self)
         dialog.setWindowTitle(self.tr("About ") + app_name)
         dialog.setMinimumWidth(480)
+        from .windowstate import remember_window_geometry
+        remember_window_geometry(dialog, "about")
 
         outer = QHBoxLayout(dialog)
         outer.setContentsMargins(16, 16, 16, 16)

@@ -13,6 +13,8 @@ class Welcome(QDialog, Ui_Welcome):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setupUi(self)
+        from .windowstate import remember_window_geometry
+        remember_window_geometry(self, "welcome")
 
         app = QApplication.instance()
         self.is_portable = QSettings().value("isPortable", False, type=bool)

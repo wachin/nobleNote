@@ -93,6 +93,8 @@ class HistoryWindow(QDialog):
         self.note_title_ = note_title
         self.setWindowTitle(self.tr("Change history") + " — " + note_title)
         self.resize(900, 620)
+        from .windowstate import remember_window_geometry
+        remember_window_geometry(self, "history")
         self.setModal(False)
 
         self._all_entries: list[HistoryEntry] = []

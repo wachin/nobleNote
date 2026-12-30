@@ -14,6 +14,8 @@ class ShortcutsDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(self.tr("Keyboard shortcuts"))
         self.setMinimumWidth(460)
+        from .windowstate import remember_window_geometry
+        remember_window_geometry(self, "shortcuts")
 
         layout = QVBoxLayout(self)
         self.tree = QTreeWidget(self)

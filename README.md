@@ -169,7 +169,9 @@ closed.
 window: it lists every change with its date and text, can copy or insert the
 deleted text back into the note, and can put the note back to exactly how it was
 right after any change, by undoing the later changes one by one. Those changes
-stay in the history, so nothing is lost.
+stay in the history, so nothing is lost. The history window can be minimized and
+maximized, and nobleNote remembers its position and size, as it does for the
+preferences, keyboard shortcuts, trash, about and welcome windows.
 
 ### Keyboard shortcuts
 

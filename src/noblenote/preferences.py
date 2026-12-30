@@ -22,6 +22,8 @@ class Preferences(QDialog, Ui_Preferences):
         super().__init__(parent)
         self.setupUi(self)
         self.retranslateUi(self)
+        from .windowstate import remember_window_geometry
+        remember_window_geometry(self, "preferences")
 
         self.settings = QSettings(self)
         self.root_path = ""

@@ -15,6 +15,8 @@ class Trash(QDialog, Ui_Trash):
     def __init__(self, backup_data_hash, parent=None):
         super().__init__(parent)
         self.setupUi(self)
+        from .windowstate import remember_window_geometry
+        remember_window_geometry(self, "trash")
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
 
         for key, values in backup_data_hash.items():
