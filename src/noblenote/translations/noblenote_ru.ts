@@ -53,124 +53,124 @@
   <context>
     <name>HistoryWindow</name>
     <message>
-      <location filename="../historywindow.py" line="181" />
+      <location filename="../historywindow.py" line="183" />
       <location filename="../historywindow.py" line="94" />
       <source>Change history</source>
       <translation>История изменений</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="102" />
+      <location filename="../historywindow.py" line="104" />
       <source>Every change of this note is kept here, also after closing nobleNote. Select a change to read, copy or insert the deleted text, or to restore the note to how it was right after that change.</source>
       <translation>Каждое изменение этой заметки хранится здесь, в том числе после закрытия nobleNote. Выберите изменение, чтобы прочитать, скопировать или вставить удалённый текст либо вернуть заметку к состоянию сразу после этого изменения.</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="112" />
+      <location filename="../historywindow.py" line="114" />
       <source>Search in the deleted or written text</source>
       <translation>Поиск в удалённом или написанном тексте</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="137" />
+      <location filename="../historywindow.py" line="139" />
       <source>Copy deleted text</source>
       <translation>Копировать удалённый текст</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="139" />
+      <location filename="../historywindow.py" line="141" />
       <source>Insert in the note</source>
       <translation>Вставить в заметку</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="141" />
+      <location filename="../historywindow.py" line="143" />
       <source>Restore the note to this moment</source>
       <translation>Вернуть заметку к этому моменту</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="142" />
+      <location filename="../historywindow.py" line="144" />
       <source>Refresh</source>
       <translation>Обновить</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="169" />
+      <location filename="../historywindow.py" line="171" />
       <source>Note opened</source>
       <translation>Заметка открыта</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="170" />
+      <location filename="../historywindow.py" line="172" />
       <source>Note reloaded</source>
       <translation>Заметка перезагружена</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="171" />
+      <location filename="../historywindow.py" line="173" />
       <source>Text typed</source>
       <translation>Текст набран</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="172" />
+      <location filename="../historywindow.py" line="174" />
       <source>Text deleted</source>
       <translation>Текст удалён</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="173" />
+      <location filename="../historywindow.py" line="175" />
       <source>Text replaced</source>
       <translation>Текст заменён</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="174" />
+      <location filename="../historywindow.py" line="176" />
       <source>Undo</source>
       <translation>Отменить</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="175" />
+      <location filename="../historywindow.py" line="177" />
       <source>Redo</source>
       <translation>Повторить</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="176" />
+      <location filename="../historywindow.py" line="178" />
       <source>Note restored</source>
       <translation>Заметка восстановлена</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="220" />
+      <location filename="../historywindow.py" line="222" />
       <source>Action: </source>
       <translation>Действие: </translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="221" />
+      <location filename="../historywindow.py" line="223" />
       <source>Date and time: </source>
       <translation>Дата и время: </translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="225" />
+      <location filename="../historywindow.py" line="227" />
       <source>Removed text:</source>
       <translation>Удалённый текст:</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="227" />
+      <location filename="../historywindow.py" line="229" />
       <source>Added text:</source>
       <translation>Добавленный текст:</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="229" />
+      <location filename="../historywindow.py" line="231" />
       <source>This entry has no text of its own.</source>
       <translation>У этой записи нет собственного текста.</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="258" />
+      <location filename="../historywindow.py" line="260" />
       <source>The note will go back to exactly how it was right after this change (%1), undoing the later changes one by one. They are not deleted from the history: you can read them here again. Do you want to continue?</source>
       <translation>Заметка вернётся точно к состоянию сразу после этого изменения (%1), отменяя последующие изменения по одному. Они не удаляются из истории: вы можете прочитать их здесь снова. Продолжить?</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="278" />
-      <location filename="../historywindow.py" line="268" />
+      <location filename="../historywindow.py" line="280" />
+      <location filename="../historywindow.py" line="270" />
       <source>Restore the note</source>
       <translation>Восстановить заметку</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="269" />
+      <location filename="../historywindow.py" line="271" />
       <source>There is no saved restoration point before this change. Open the note and make a change first.</source>
       <translation>Перед этим изменением нет сохранённой точки восстановления. Откройте заметку и сначала внесите изменение.</translation>
     </message>
     <message>
-      <location filename="../historywindow.py" line="273" />
+      <location filename="../historywindow.py" line="275" />
       <source>The note will go back to its state at %1. Later changes are not deleted from the history: you can read them here again. Do you want to continue?</source>
       <translation>Заметка вернётся к своему состоянию на %1. Последующие изменения не удаляются из истории: вы можете прочитать их здесь снова. Продолжить?</translation>
     </message>
@@ -191,7 +191,7 @@
   <context>
     <name>MainWindow</name>
     <message>
-      <location filename="../mainwindow.py" line="1242" />
+      <location filename="../mainwindow.py" line="1259" />
       <location filename="../mainwindow.py" line="107" />
       <source>&amp;Restore</source>
       <translation>Восст&amp;ановить</translation>
@@ -308,42 +308,42 @@
       <translation>О программе </translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="978" />
+      <location filename="../mainwindow.py" line="980" />
       <source>Author</source>
       <translation>Автор</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="979" />
+      <location filename="../mainwindow.py" line="981" />
       <source>Project</source>
       <translation>Проект</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="980" />
+      <location filename="../mainwindow.py" line="982" />
       <source>Technologies</source>
       <translation>Технологии</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="981" />
+      <location filename="../mainwindow.py" line="983" />
       <source>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</source>
       <translation>ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ "КАК ЕСТЬ", БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ И ОТСУТСТВИЯ НАРУШЕНИЯ ПРАВ.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1006" />
+      <location filename="../mainwindow.py" line="1008" />
       <source>Deleting notes</source>
       <translation>Удаление заметок</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1007" />
+      <location filename="../mainwindow.py" line="1009" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
       <translation>Вы уверены, что хотите навсегда удалить выбранные заметки?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1010" />
+      <location filename="../mainwindow.py" line="1012" />
       <source>Delete Multiple Notes</source>
       <translation>Множественное удаление</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1011" />
+      <location filename="../mainwindow.py" line="1013" />
       <source>Are you sure you want to move these %1 notes to the trash?
 
 %2</source>
@@ -352,37 +352,33 @@
 %2</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1015" />
+      <location filename="../mainwindow.py" line="1017" />
       <source>Delete Note</source>
       <translation>Удалить заметку</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1016" />
+      <location filename="../mainwindow.py" line="1018" />
       <source>Are you sure you want to move the note %1 to the trash?</source>
       <translation>Переместить заметку %1 в корзину?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1176" />
+      <location filename="../mainwindow.py" line="1178" />
       <source>&amp;Minimize</source>
       <translation>&amp;Свернуть</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1222" />
-      <source>Recover unsaved changes</source>
-      <translation>Восстановить несохранённые изменения</translation>
+      <location filename="../mainwindow.py" line="1253" />
+      <source>Notes recovered</source>
+      <translation>Восстановленные заметки</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1223" />
-      <source>noblenote closed unexpectedly.
+      <location filename="../mainwindow.py" line="1254" />
+      <source>noblenote closed unexpectedly. These notes were recovered automatically:
 
-Recover unsaved changes to "%1"?
+%1</source>
+      <translation>noblenote неожиданно закрылся. Эти заметки были восстановлены автоматически:
 
-Restore overwrites the note file with the recovered version.</source>
-      <translation>noblenote неожиданно закрылся.
-
-Восстановить несохранённые изменения в «%1»?
-
-Восстановление перезапишет файл заметки восстановленной версией.</translation>
+%1</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="17" />
@@ -794,57 +790,57 @@ Restore overwrites the note file with the recovered version.</source>
   <context>
     <name>Preferences</name>
     <message>
-      <location filename="../preferences.py" line="41" />
+      <location filename="../preferences.py" line="43" />
       <source>Hunspell is not available</source>
       <translation>Hunspell недоступен</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="101" />
+      <location filename="../preferences.py" line="103" />
       <source>Warning</source>
       <translation>Предупреждение</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="102" />
+      <location filename="../preferences.py" line="104" />
       <source>Could not write settings!</source>
       <translation>Не могу сохранить настройки!</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="106" />
+      <location filename="../preferences.py" line="108" />
       <source>Keep old trash folder?</source>
       <translation>Сохранить старый путь к корзины?</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="107" />
+      <location filename="../preferences.py" line="109" />
       <source>Do you want to keep the old trash folder associated with the path %1? (You will be able to see the old files in the trash again if you change back to the previous directory.)</source>
       <translation>Сохранить старую папку для корзины, ассоциированную с путём %1? (Вы сможете снова увидеть старые файлы в корзине, если выберете путь, который был до этого.)</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="125" />
+      <location filename="../preferences.py" line="127" />
       <source>Couldn't delete trash folder</source>
       <translation>Не могу удалить папку корзины</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="126" />
+      <location filename="../preferences.py" line="128" />
       <source>Could not delete the trash folder!</source>
       <translation>Не могу удалить папку корзины!</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="166" />
+      <location filename="../preferences.py" line="168" />
       <source>Open Directory</source>
       <translation>Открыть каталог</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="171" />
+      <location filename="../preferences.py" line="173" />
       <source>No Write Access</source>
       <translation>Нет прав на запись</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="172" />
+      <location filename="../preferences.py" line="174" />
       <source>The path "%1" is not writable!</source>
       <translation>Путь «%1» не имеет прав на запись!</translation>
     </message>
     <message>
-      <location filename="../preferences.py" line="183" />
+      <location filename="../preferences.py" line="185" />
       <source>(Will be updated after pressing OK.)</source>
       <translation>(Будет обновлено после нажатия ОК.)</translation>
     </message>
@@ -948,170 +944,170 @@ Restore overwrites the note file with the recovered version.</source>
   <context>
     <name>ShortcutsDialog</name>
     <message>
-      <location filename="../shortcutsdialog.py" line="22" />
+      <location filename="../shortcutsdialog.py" line="15" />
       <source>Keyboard shortcuts</source>
       <translation>Сочетания клавиш</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="28" />
+      <location filename="../shortcutsdialog.py" line="23" />
       <source>Action</source>
       <translation>Действие</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="28" />
+      <location filename="../shortcutsdialog.py" line="23" />
       <source>Shortcut</source>
       <translation>Сочетание клавиш</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="37" />
+      <location filename="../shortcutsdialog.py" line="32" />
       <source>Notes</source>
       <translation>Заметки</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="38" />
+      <location filename="../shortcutsdialog.py" line="33" />
       <source>New note</source>
       <translation>Новая заметка</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="39" />
+      <location filename="../shortcutsdialog.py" line="34" />
       <source>Rename note</source>
       <translation>Переименовать заметку</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="40" />
+      <location filename="../shortcutsdialog.py" line="35" />
       <source>Delete note</source>
       <translation>Удалить заметку</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="41" />
+      <location filename="../shortcutsdialog.py" line="36" />
       <source>New notebook</source>
       <translation>Новый блокнот</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="42" />
+      <location filename="../shortcutsdialog.py" line="37" />
       <source>Rename notebook</source>
       <translation>Переименовать блокнот</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="43" />
+      <location filename="../shortcutsdialog.py" line="38" />
       <source>Delete notebook</source>
       <translation>Удалить блокнот</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="55" />
-      <location filename="../shortcutsdialog.py" line="44" />
+      <location filename="../shortcutsdialog.py" line="50" />
+      <location filename="../shortcutsdialog.py" line="39" />
       <source>Cut</source>
       <translation>Вырезать</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="57" />
-      <location filename="../shortcutsdialog.py" line="45" />
+      <location filename="../shortcutsdialog.py" line="52" />
+      <location filename="../shortcutsdialog.py" line="40" />
       <source>Paste</source>
       <translation>Вставить</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="46" />
+      <location filename="../shortcutsdialog.py" line="41" />
       <source>Delete</source>
       <translation>Удалить</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="47" />
+      <location filename="../shortcutsdialog.py" line="42" />
       <source>Configure...</source>
       <translation>Настроить…</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="48" />
+      <location filename="../shortcutsdialog.py" line="43" />
       <source>Quit</source>
       <translation>Выход</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="50" />
+      <location filename="../shortcutsdialog.py" line="45" />
       <source>Note editor</source>
       <translation>Редактор заметок</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="51" />
+      <location filename="../shortcutsdialog.py" line="46" />
       <source>Undo</source>
       <translation>Отменить</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="53" />
-      <location filename="../shortcutsdialog.py" line="52" />
+      <location filename="../shortcutsdialog.py" line="48" />
+      <location filename="../shortcutsdialog.py" line="47" />
       <source>Redo</source>
       <translation>Повторить</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="54" />
+      <location filename="../shortcutsdialog.py" line="49" />
       <source>Paste without formatting</source>
       <translation>Вставить без форматирования</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="56" />
+      <location filename="../shortcutsdialog.py" line="51" />
       <source>Copy</source>
       <translation>Копировать</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="58" />
+      <location filename="../shortcutsdialog.py" line="53" />
       <source>Select all</source>
       <translation>Выделить всё</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="59" />
+      <location filename="../shortcutsdialog.py" line="54" />
       <source>Find</source>
       <translation>Найти</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="60" />
+      <location filename="../shortcutsdialog.py" line="55" />
       <source>Show or hide the toolbars</source>
       <translation>Показать или скрыть панели инструментов</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="61" />
+      <location filename="../shortcutsdialog.py" line="56" />
       <source>Change history…</source>
       <translation>История изменений…</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="62" />
+      <location filename="../shortcutsdialog.py" line="57" />
       <source>Close the search bar</source>
       <translation>Закрыть панель поиска</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="64" />
+      <location filename="../shortcutsdialog.py" line="59" />
       <source>Text formatting</source>
       <translation>Форматирование текста</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="65" />
+      <location filename="../shortcutsdialog.py" line="60" />
       <source>Bold</source>
       <translation>Полужирный</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="66" />
+      <location filename="../shortcutsdialog.py" line="61" />
       <source>Italic</source>
       <translation>Курсив</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="67" />
+      <location filename="../shortcutsdialog.py" line="62" />
       <source>Underline</source>
       <translation>Подчёркнутый</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="68" />
+      <location filename="../shortcutsdialog.py" line="63" />
       <source>Strike Out</source>
       <translation>Зачёркнутый</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="69" />
+      <location filename="../shortcutsdialog.py" line="64" />
       <source>Hyperlink</source>
       <translation>Ссылка</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="70" />
+      <location filename="../shortcutsdialog.py" line="65" />
       <source>Clear formatting</source>
       <translation>Очистить форматирование</translation>
     </message>
     <message>
-      <location filename="../shortcutsdialog.py" line="71" />
+      <location filename="../shortcutsdialog.py" line="66" />
       <source>Bullet point</source>
       <translation>Маркер списка</translation>
     </message>
@@ -1229,12 +1225,12 @@ Restore overwrites the note file with the recovered version.</source>
   <context>
     <name>Trash</name>
     <message>
-      <location filename="../trash.py" line="77" />
+      <location filename="../trash.py" line="79" />
       <source>Deleting notes</source>
       <translation>Удаление заметок</translation>
     </message>
     <message>
-      <location filename="../trash.py" line="78" />
+      <location filename="../trash.py" line="80" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
       <translation>Вы уверены, что хотите навсегда удалить выбранные заметки?</translation>
     </message>
@@ -1272,12 +1268,12 @@ Restore overwrites the note file with the recovered version.</source>
   <context>
     <name>Welcome</name>
     <message>
-      <location filename="../welcome.py" line="41" />
+      <location filename="../welcome.py" line="43" />
       <source>Choose a directory</source>
       <translation>Выберите каталог</translation>
     </message>
     <message>
-      <location filename="../welcome.py" line="58" />
+      <location filename="../welcome.py" line="60" />
       <source>Welcome to nobleNote!
 This is the first time that nobleNote has been started.
 This is the portable edition of nobleNote.
@@ -1285,7 +1281,7 @@ You are encouraged to use the default path, but you can also choose any other di
       <translation>Добро пожаловать в nobleNote!\nЭто первый запуск nobleNote.\nЭто переносная версия nobleNote.\nРекомендуется использовать путь по умолчанию, но вы также можете выбрать любой другой каталог.</translation>
     </message>
     <message>
-      <location filename="../welcome.py" line="64" />
+      <location filename="../welcome.py" line="66" />
       <source>Welcome to nobleNote!
 The set path for the notes does not exist.
 Maybe it has been moved or renamed.
@@ -1293,14 +1289,14 @@ You can choose a new directory where the notes are or where they will be saved i
       <translation>Добро пожаловать в nobleNote!\nУказанный путь для заметок не существует.\nВозможно, он был перемещён или переименован.\nВы можете выбрать новый каталог, где находятся заметки или куда они будут сохраняться.</translation>
     </message>
     <message>
-      <location filename="../welcome.py" line="70" />
+      <location filename="../welcome.py" line="72" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 Maybe your drive is running in read only mode.</source>
       <translation>Добро пожаловать в nobleNote!\nПуть, в котором находятся заметки, недоступен для записи.\nВозможно, ваш диск работает в режиме только для чтения.</translation>
     </message>
     <message>
-      <location filename="../welcome.py" line="76" />
+      <location filename="../welcome.py" line="78" />
       <source>Welcome to nobleNote!
 This is the first time that nobleNote has been started.
 You can choose a directory where the notes will be saved in.</source>
@@ -1309,7 +1305,7 @@ You can choose a directory where the notes will be saved in.</source>
 Вы можете выбрать каталог, в котором будут храниться заметки.</translation>
     </message>
     <message>
-      <location filename="../welcome.py" line="87" />
+      <location filename="../welcome.py" line="89" />
       <source>Welcome to nobleNote!
 The path where the notes are located is not writable.
 You can choose a new directory where the notes will be saved in. Otherwise changes might not be saved.</source>

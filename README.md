@@ -194,10 +194,13 @@ the note is closed normally.
 
 If nobleNote is closed unexpectedly (crash, kill, power loss), the recovery
 copies survive. On the next start nobleNote detects the interrupted session and
-offers to restore each affected note: *Restore* overwrites the note file with the
-recovered version and opens it (marked as modified, so the next save keeps it);
-*Discard* deletes the recovery copy. Note writes are atomic (temporary file plus
-rename), so a crash during a save cannot leave a half-written note behind.
+checks each recovery copy against its note file. Notes whose file is missing or
+differs from the copy are restored automatically and opened (marked as modified,
+so the next save keeps them); copies that match the note are just deleted. One
+message lists the notes that were recovered, with no question for each note.
+Copies without a known note path are saved into the notes folder under their
+title. Note writes are atomic (temporary file plus rename), so a crash during a
+save cannot leave a half-written note behind.
 
 ### Translations
 

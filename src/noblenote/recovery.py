@@ -189,19 +189,47 @@ def discard_recovery(entry: dict):
         pass
 
 
-def restore_recovery(entry: dict) -> str:
+def recovery_needs_restore(entry: dict) -> bool:
+    """True if the note file is missing or differs from the recovery copy."""
+    rpath = recovery_dir() / entry.get("recovery_file", "")
+    if not rpath.exists():
+        return False
+    note_path = entry.get("note_path", "")
+    if not note_path:
+        return True
+    path = Path(note_path)
+    if not path.exists():
+        return True
+    try:
+        return rpath.read_bytes() != path.read_bytes()
+    except OSError:
+        return False
+
+
+def restore_recovery(entry: dict, fallback_dir: str = "") -> str:
     """Copy the recovery file over the original note path. Returns the path
-    to open (original if it existed, else the recovery file location)."""
+    to open (original if it existed, else a new file in fallback_dir, else
+    the recovery file location)."""
     rpath = recovery_dir() / entry.get("recovery_file", "")
     note_path = entry.get("note_path", "")
     try:
-        if note_path and Path(note_path).parent.exists():
+        if note_path and (Path(note_path).parent.exists() or fallback_dir):
             Path(note_path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(str(rpath), note_path)
             return note_path
-        # original path unknown/missing: keep recovery file as the note by
-        # copying into a new file in the root notes folder is not possible
-        # without root_path; fall back to the recovery file itself.
+        if fallback_dir:
+            # original path unknown/missing: copy the recovery into the
+            # notes folder under its title so it is not lost
+            folder = Path(fallback_dir)
+            folder.mkdir(parents=True, exist_ok=True)
+            stem = str(entry.get("title") or rpath.stem or "recovered")
+            target = folder / (stem + ".html")
+            counter = 1
+            while target.exists():
+                counter += 1
+                target = folder / ("%s (%d).html" % (stem, counter))
+            shutil.copyfile(str(rpath), str(target))
+            return str(target)
         return str(rpath)
     except OSError:
         return str(rpath)

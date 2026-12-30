@@ -1209,36 +1209,51 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 note.show_after_loaded()
 
     def check_recovery(self):
-        """Offer to restore notes left by a previous unexpected exit."""
+        """Restore automatically the notes left by an unexpected exit.
+
+        A note is restored only when its file is missing or differs from the
+        recovery copy, so nothing that is already safe is overwritten.
+        Recovery copies that match the note are just deleted.
+        """
         try:
-            from .recovery import list_recoveries, restore_recovery, discard_recovery
+            from .recovery import (list_recoveries, restore_recovery,
+                                   discard_recovery, recovery_needs_restore,
+                                   recovery_dir)
         except Exception:
             return
         entries = list_recoveries()
         if not entries:
             return
         from PyQt6.QtWidgets import QMessageBox
+        root_path = str(QSettings().value("root_path", "") or "")
+        restored = []
         for entry in entries:
-            title = entry.get("title") or entry.get("recovery_file", "")
-            answer = QMessageBox.question(
-                self, self.tr("Recover unsaved changes"),
-                self.tr("noblenote closed unexpectedly.\n\n"
-                        "Recover unsaved changes to \"%1\"?\n\n"
-                        "Restore overwrites the note file with the recovered "
-                        "version.")
-                .replace("%1", str(title)),
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-            if answer == QMessageBox.StandardButton.Yes:
-                path = restore_recovery(entry)
-                if path and Path(path).exists() and not self.note_is_open(path):
-                    note = Note(path)
-                    self._add_open_note(note)
-                    note.setObjectName(path)
-                    note.show_after_loaded()
-                    note.text_document.setModified(True)
-                discard_recovery(entry)
-            else:
-                discard_recovery(entry)
+            rpath = recovery_dir() / entry.get("recovery_file", "")
+            if recovery_needs_restore(entry):
+                title = entry.get("title") or entry.get("recovery_file", "")
+                path = restore_recovery(entry, root_path)
+                if path and Path(path).exists():
+                    if not self.note_is_open(path):
+                        note = Note(path)
+                        self._add_open_note(note)
+                        note.setObjectName(path)
+                        note.show_after_loaded()
+                        note.text_document.setModified(True)
+                    restored.append(str(title))
+                # never delete a recovery copy that is still the note file
+                try:
+                    same = Path(path).resolve() == rpath.resolve()
+                except (OSError, TypeError):
+                    same = False
+                if same:
+                    continue
+            discard_recovery(entry)
+        if restored:
+            QMessageBox.information(
+                self, self.tr("Notes recovered"),
+                self.tr("noblenote closed unexpectedly. These notes were recovered "
+                        "automatically:\n\n%1")
+                .replace("%1", "\n".join('\"%s\"' % t for t in restored)))
 
     def hideEvent(self, event):
         self.minimize_restore_action.setText(self.tr("&Restore"))

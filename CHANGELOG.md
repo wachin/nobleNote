@@ -52,6 +52,12 @@ is still kept in [NEWS](NEWS).
 
 ### Changed
 
+- Crash recovery is automatic: after an unexpected exit nobleNote compares
+each recovery copy with its note file, restores only the notes whose file is
+missing or differs from the copy, and deletes the copies that match. It no
+longer asks about each note one by one; a single message lists the notes that
+were recovered. Recovery copies without a known note path are saved into the
+notes folder under their title.
 - "Paste without formatting" (`Ctrl+Shift+V`) inserts the clipboard as plain
   text, keeping the editor font and without the colors, fonts or other formats
   copied from web pages. It is also in the context menu of the note, and its
