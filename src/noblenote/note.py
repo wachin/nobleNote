@@ -538,10 +538,10 @@ class Note(QMainWindow, Ui_Note):
         self.paste_plain_action.setEnabled(
             not self.note_descriptor_.read_only() and mime is not None
             and mime.hasText())
-        menu = self._create_context_menu()
-        menu.exec(self.text_browser.mapToGlobal(point))
+        menu = self._create_context_menu(point)
+        menu.exec(self.text_browser.viewport().mapToGlobal(point))
 
-    def _create_context_menu(self):
+    def _create_context_menu(self, point=None):
         if self.search_bar.isVisible() or self.toolbar.isVisible():
             self.show_hide_toolbars.setText(self.tr("Hide Toolbars"))
         else:
@@ -595,8 +595,9 @@ class Note(QMainWindow, Ui_Note):
                 else:
                     menu.addAction(self.paste_plain_action)
                 break
-        self.spell_check.populate_menu(menu,
-                                       self.text_browser.cursorRect().center())
+        if point is None:
+            point = self.text_browser.cursorRect().center()
+        self.spell_check.populate_menu(menu, point)
         menu.addSeparator()
         menu.addAction(self.show_hide_toolbars)
         menu.addAction(self.shortcuts_action)
