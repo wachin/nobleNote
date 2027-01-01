@@ -4,13 +4,14 @@ Estado del port de C++/Qt6 a Python/PyQt6.
 
 ## Estado actual: COMPLETO (a nivel de codigo)
 
-- **25/26** archivos `.cpp` tienen equivalente en `src/noblenote/` (37 modulos, todos importan);
+- **25/26** archivos `.cpp` tienen equivalente en `src/noblenote/` (39 modulos, todos importan);
   `xorcipher` no se usaba y se borro.
 - **164 metodos** del C++: 149 con el mismo nombre en snake_case, 15 renombrados o codigo muerto (ver abajo).
 - **5/5** formularios `.ui` portados a `src/noblenote/ui/ui_*.py`.
 - **Traducciones funcionando**: 11 idiomas, `.qm` versionados y traductor cargado al arrancar.
-- **Iconos reales** (20 SVG + 11 variantes oscuras + `.ico`), **arrastrar y soltar** con `MoveAction`, **19 claves de `QSettings`** identicas al C++ (mas 3 nuevas de ortografia).
+- **Iconos reales** (22 SVG + 20 variantes oscuras + `.ico`), **arrastrar y soltar** con `MoveAction`, **19 claves de `QSettings`** identicas al C++ (mas 3 nuevas de ortografia).
 - **Barra de titulo propia** (sin marco nativo) con la barra de formato dentro, y **correccion ortografica opcional con Hunspell**.
+- **Menu contextual de la nota** con una fila de botones de solo icono (Cortar, Copiar, Pegar, Copiar ubicacion del enlace, Pegar sin formato, Borrar), alineada a la izquierda como en el Explorador de Windows; iconos de 22 px en botones de 34 px, encima de las sugerencias ortograficas (para la palabra bajo el cursor), y luego Deshacer/Rehacer sin duplicar.
 - **Deshacer/rehacer con aviso grande** al pulsar `Ctrl+Z`/`Ctrl+Shift+Z` (o `Ctrl+Y`), botones en la barra de formato, menu contextual e iconos claro/oscuro. El aviso es una ventana flotante aparte, junto a la nota (derecha, izquierda o arriba), sin tapar el texto y sin mostrar atajos de teclado en el recuadro (`shortcutsdialog.py` muestra todos los atajos: Ayuda > Atajos de teclado y menu contextual de la nota).
 - **Historial persistente por nota** en SQLite (`history/undo-history.sqlite3` junto a la configuracion, tambien en modo portable), con ventana de historial (`Ctrl+Shift+H`) para copiar/insertar texto borrado o devolver la nota a como estaba justo
 despues de un cambio, deshaciendo los posteriores uno a uno. La ventana de historial y los demas dialogos (preferencias, atajos, papelera, acerca de, bienvenida) tienen botones de minimizar y maximizar y recuerdan su posicion y tamano (`windowstate.py`, clave `Windows/<nombre>/geometry`).
@@ -37,7 +38,7 @@ Layout `src`, asi que `PYTHONPATH=src` (o la instalacion) es obligatorio: el paq
 ## Estructura del port
 
 ```
-src/noblenote/                 # 33 modulos
+src/noblenote/                 # 39 modulos
 ├── __init__.py                # marca de paquete
 ├── __main__.py                # python3 -m noblenote
 ├── main.py                    # QApplication, QSettings portables, traductores
@@ -72,10 +73,14 @@ src/noblenote/                 # 33 modulos
 ├── spellchecker.py            # correccion ortografica con Hunspell (nuevo)
 ├── shortcutsdialog.py         # ventana con todos los atajos de teclado (nuevo)
 ├── windowstate.py             # recuerda posicion/tamano de los dialogos (nuevo)
+├── recovery.py                # recuperacion automatica tras cierre inesperado (nuevo)
+├── undobanner.py              # aviso flotante grande al deshacer/rehacer (nuevo)
+├── undohistory.py             # historial persistente por nota en SQLite (nuevo)
+├── historywindow.py           # ventana del historial de cambios (nuevo)
 ├── version.py                 # version.txt
 ├── version.txt                # 1.5.0
 ├── requirements.txt           # dependencias (tambien en pyproject.toml)
-├── icons/                     # light/ (22 SVG + noblenote.ico) + dark/ (14 SVG)
+├── icons/                     # light/ (22 SVG + noblenote.ico) + dark/ (20 SVG)
 ├── translations/              # 11 .ts + 11 .qm
 └── ui/                        # ui_*.py
 ```

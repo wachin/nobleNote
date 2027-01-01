@@ -185,6 +185,29 @@ text formatting.
 clipboard as plain text. It uses the editor font, so colors and fonts copied
 from a web page do not come with the text.
 
+### The note context menu
+
+A right click in a note opens a context menu. The top of the menu is a single
+row of icon-only buttons, packed to the left, in the same order and style as
+the Windows Explorer context menu:
+
+1. **Cut**: cuts the selected text.
+2. **Copy**: copies the selected text.
+3. **Paste**: pastes the clipboard.
+4. **Copy link location**: copies the address of the link under the cursor.
+5. **Paste without formatting**: pastes the clipboard as plain text.
+6. **Delete**: deletes the selected text.
+
+Each button is enabled only when its action is possible. For example, *Copy link
+location* is enabled only over a link, and *Cut* and *Delete* only with selected
+text. The buttons have tooltips and no text labels. The icons are 22 px in 34 px
+buttons, and they follow the light or dark color scheme.
+
+Under the icon row come the spelling suggestions for the misspelled word under
+the cursor, with "Add to dictionary", then Undo and Redo, then the rest of the
+note options (toolbars, keyboard shortcuts, change history, new note in this
+window, always on top).
+
 ### Autosave and crash recovery
 
 Notes are saved automatically about two seconds after the last edit, so there is

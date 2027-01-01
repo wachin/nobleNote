@@ -19,7 +19,8 @@ is still kept in [NEWS](NEWS).
 - Monochrome icons for dark color schemes in `src/noblenote/icons/dark/`; they
   are recolored when the system palette changes.
 - Spell checking with Hunspell in the note editor: red wavy underline for
-  misspelled words, suggestions and "Add to dictionary" in the context menu,
+  misspelled words, suggestions and "Add to dictionary" in the context menu
+  below the icon row,
   and dictionary selection and toggle in the preferences. It is optional:
   without the Hunspell bindings or dictionaries the editor works as before.
 - A big reminder when undoing or redoing, without keyboard shortcuts in the
@@ -52,6 +53,15 @@ is still kept in [NEWS](NEWS).
 
 ### Changed
 
+- The context menu of a note opens with a row of icon-only buttons for Cut,
+  Copy, Paste, Copy link location, Paste without formatting and Delete, packed
+  to the left like the Windows Explorer context menu. The icons are 22 px in
+  34 px buttons, follow the light and dark color scheme, and are enabled only
+  when their action is possible. The row has new icons for Copy link location
+  and Paste without formatting. Undo and Redo stay as text entries with icons
+  below the spelling suggestions, and are no longer duplicated.
+- Spelling suggestions in the context menu are for the word under the cursor,
+  where the user right-clicked, not for the word at the text cursor.
 - Crash recovery is automatic: after an unexpected exit nobleNote compares
 each recovery copy with its note file, restores only the notes whose file is
 missing or differs from the copy, and deletes the copies that match. It no
