@@ -552,12 +552,14 @@ class Note(QMainWindow, Ui_Note):
         # replace them with the actions of the note window
         # the context is assembled at runtime so that these Qt-internal
         # strings do not end up in the nobleNote translation files
-        text_context = "QText" + "Control"
-        builtin_texts = {
-            QCoreApplication.translate(text_context, "&Undo").replace("&", ""),
-            QCoreApplication.translate(text_context, "&Redo").replace("&", ""),
-            "Undo", "Redo",
-        }
+        # Qt 6 labels these entries in the "QWidgetTextControl" context;
+        # the older "QTextControl" context is checked too
+        text_contexts = ("QTextControl", "QWidgetTextControl")
+        builtin_texts = {"Undo", "Redo"}
+        for text_context in text_contexts:
+            for label in ("&Undo", "&Redo"):
+                builtin_texts.add(QCoreApplication.translate(
+                    text_context, label).replace("&", ""))
         for action in list(menu.actions()):
             if action.text().replace("&", "") in builtin_texts:
                 menu.removeAction(action)
@@ -574,11 +576,11 @@ class Note(QMainWindow, Ui_Note):
         # put "Paste without formatting" right after the normal Paste entry;
         # Qt adds the shortcut to the text ("&Pegar\tControl+V"), so keep
         # only the label part and drop the mnemonic marker
-        paste_texts = {
-            QCoreApplication.translate(text_context, "&Paste")
-            .split("\t")[0].replace("&", "").strip(),
-            "Paste",
-        }
+        paste_texts = {"Paste"}
+        for text_context in text_contexts:
+            paste_texts.add(QCoreApplication.translate(
+                text_context, "&Paste")
+                .split("\t")[0].replace("&", "").strip())
         # Qt's own translations may label the entry in any language, so also
         # recognize it by the shortcut suffix Qt appends to its text
         paste_shortcut = QKeySequence(QKeySequence.StandardKey.Paste).toString(
