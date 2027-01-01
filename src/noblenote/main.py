@@ -8,7 +8,8 @@ import signal
 import sys
 from pathlib import Path
 
-from PyQt6.QtCore import QDir, QFileInfo, QLibraryInfo, QLocale, QSettings, QTimer
+from PyQt6.QtCore import (QCoreApplication, QDir, QFileInfo,
+                          QLibraryInfo, QLocale, QSettings, QTimer)
 from PyQt6.QtWidgets import QApplication, QDialog, QMessageBox, QStyleFactory
 
 from .mainwindow import MainWindow
@@ -89,8 +90,10 @@ def main() -> int:
         QSettings().setValue("isPortable", False)
 
     if not QSettings().isWritable():
-        QMessageBox.critical(None, "Settings not writable",
-                             "%s settings not writable!" % app.applicationName())
+        QMessageBox.critical(
+            None, QCoreApplication.translate("Main", "Settings not writable"),
+            QCoreApplication.translate("Main", "%s settings not writable!")
+            .replace("%s", app.applicationName()))
 
     if not Path(str(QSettings().value("import_path", ""))).exists():
         QSettings().setValue("import_path", QDir.homePath())

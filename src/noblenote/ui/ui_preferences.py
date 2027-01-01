@@ -74,7 +74,8 @@ class Ui_Preferences:
 # row 11
         self.kineticScrolling = QCheckBox(pref_dialog)
         self.kineticScrolling.setText(translate("Preferences", "&Touch screen scrolling"))
-        self.kineticScrolling.setToolTip("Enables drag to scroll")
+        self.kineticScrolling.setToolTip(
+            translate("Preferences", "Enables drag to scroll"))
         self.gridLayout.addWidget(self.kineticScrolling, 11, 1)
 
         # row 12

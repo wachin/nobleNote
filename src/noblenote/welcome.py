@@ -80,11 +80,11 @@ class Welcome(QDialog, Ui_Welcome):
                     "nobleNote has been started.\nYou can choose a directory "
                     "where the notes will be saved in."))
             elif root_path_is_set and not root_path_exists:
-                self.welcomeText.setText(
+                self.welcomeText.setText(self.tr(
                     "Welcome to nobleNote!\nThe set path for the notes does not "
                     "exist.\nMaybe it has been moved or renamed.\nYou can choose "
                     "a new directory where the notes are or where they will be "
-                    "saved in.")
+                    "saved in."))
             elif root_path_exists and not root_path_is_writable:
                 self.welcomeText.setText(self.tr(
                     "Welcome to nobleNote!\nThe path where the notes are located "
