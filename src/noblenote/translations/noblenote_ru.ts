@@ -555,152 +555,177 @@
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="125" />
+      <location filename="../note.py" line="157" />
       <source>&amp;Undo</source>
       <translation>&amp;Отменить</translation>
     </message>
     <message>
-      <location filename="../note.py" line="127" />
+      <location filename="../note.py" line="159" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Отменить (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="129" />
+      <location filename="../note.py" line="161" />
       <source>&amp;Redo</source>
       <translation>&amp;Повторить</translation>
     </message>
     <message>
-      <location filename="../note.py" line="133" />
+      <location filename="../note.py" line="165" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Повторить (Ctrl+Shift+Z или Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="135" />
+      <location filename="../note.py" line="167" />
       <source>Change &amp;history…</source>
       <translation>История &amp;изменений…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="139" />
+      <location filename="../note.py" line="171" />
       <source>&amp;Keyboard shortcuts</source>
       <translation>&amp;Сочетания клавиш</translation>
     </message>
     <message>
-      <location filename="../note.py" line="142" />
+      <location filename="../note.py" line="174" />
       <source>Always on top</source>
       <translation>Поверх всех окон</translation>
     </message>
     <message>
-      <location filename="../note.py" line="146" />
+      <location filename="../note.py" line="178" />
       <source>&amp;New note in this window…</source>
       <translation>&amp;Новая заметка в этом окне…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="149" />
+      <location filename="../note.py" line="181" />
       <source>Paste without &amp;formatting</source>
       <translation>Вставить без &amp;форматирования</translation>
     </message>
     <message>
-      <location filename="../note.py" line="152" />
+      <location filename="../note.py" line="184" />
       <source>Paste without formatting (Ctrl+Shift+V)</source>
       <translation>Вставить без форматирования (Ctrl+Shift+V)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="803" />
-      <location filename="../note.py" line="346" />
-      <location filename="../note.py" line="336" />
-      <location filename="../note.py" line="279" />
-      <location filename="../note.py" line="264" />
+      <location filename="../note.py" line="829" />
+      <location filename="../note.py" line="379" />
+      <location filename="../note.py" line="369" />
+      <location filename="../note.py" line="312" />
+      <location filename="../note.py" line="297" />
       <source>The note is read-only</source>
       <translation>Заметка доступна только для чтения</translation>
     </message>
     <message>
-      <location filename="../note.py" line="267" />
+      <location filename="../note.py" line="300" />
       <source>Nothing to undo</source>
       <translation>Нечего отменять</translation>
     </message>
     <message>
-      <location filename="../note.py" line="282" />
+      <location filename="../note.py" line="315" />
       <source>Nothing to redo</source>
       <translation>Нечего повторять</translation>
     </message>
     <message>
-      <location filename="../note.py" line="295" />
+      <location filename="../note.py" line="328" />
       <source>Undone</source>
       <translation>Отменено</translation>
     </message>
     <message>
-      <location filename="../note.py" line="297" />
+      <location filename="../note.py" line="330" />
       <source>Redone</source>
       <translation>Повторено</translation>
     </message>
     <message>
-      <location filename="../note.py" line="303" />
+      <location filename="../note.py" line="336" />
       <source>Restored: «%1»</source>
       <translation>Восстановлено: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="305" />
+      <location filename="../note.py" line="338" />
       <source>Written: «%1»</source>
       <translation>Написано: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="307" />
+      <location filename="../note.py" line="340" />
       <source>Removed: «%1»</source>
       <translation>Удалено: «%1»</translation>
     </message>
     <message>
-      <location filename="../note.py" line="807" />
-      <location filename="../note.py" line="319" />
+      <location filename="../note.py" line="833" />
+      <location filename="../note.py" line="352" />
       <source>The history is not ready</source>
       <translation>История ещё не готова</translation>
     </message>
     <message>
-      <location filename="../note.py" line="354" />
+      <location filename="../note.py" line="387" />
       <source>The note could not be restored</source>
       <translation>Не удалось восстановить заметку</translation>
     </message>
     <message>
-      <location filename="../note.py" line="355" />
+      <location filename="../note.py" line="388" />
       <source>Its text no longer matches the recorded changes.</source>
       <translation>Её текст больше не соответствует записанным изменениям.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="365" />
+      <location filename="../note.py" line="398" />
       <source>Note restored</source>
       <translation>Заметка восстановлена</translation>
     </message>
     <message>
-      <location filename="../note.py" line="366" />
+      <location filename="../note.py" line="399" />
       <source>The later changes are still in the history.</source>
       <translation>Последующие изменения остались в истории.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="546" />
+      <location filename="../note.py" line="585" />
       <source>Hide Toolbars</source>
       <translation>Скрыть панели инструментов</translation>
     </message>
     <message>
-      <location filename="../note.py" line="548" />
+      <location filename="../note.py" line="587" />
       <source>Show Toolbars</source>
       <translation>Показать панели инструментов</translation>
     </message>
     <message>
-      <location filename="../note.py" line="809" />
+      <location filename="../note.py" line="599" />
+      <source>Cut</source>
+      <translation>Вырезать</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="601" />
+      <source>Copy</source>
+      <translation>Копировать</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="603" />
+      <source>Paste</source>
+      <translation>Вставить</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="606" />
+      <source>Copy link location</source>
+      <translation>Копировать местоположение ссылки</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="610" />
+      <source>Delete</source>
+      <translation>Удалить</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="835" />
       <source>new note</source>
       <translation>новая заметка</translation>
     </message>
     <message>
-      <location filename="../note.py" line="811" />
+      <location filename="../note.py" line="837" />
       <source>New note</source>
       <translation>Новая заметка</translation>
     </message>
     <message>
-      <location filename="../note.py" line="812" />
+      <location filename="../note.py" line="838" />
       <source>Name of the new note:</source>
       <translation>Имя новой заметки:</translation>
     </message>
     <message>
-      <location filename="../note.py" line="832" />
+      <location filename="../note.py" line="858" />
       <source>The note could not be created</source>
       <translation>Не удалось создать заметку</translation>
     </message>

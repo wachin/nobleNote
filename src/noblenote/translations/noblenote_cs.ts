@@ -555,152 +555,177 @@
   <context>
     <name>Note</name>
     <message>
-      <location filename="../note.py" line="125" />
+      <location filename="../note.py" line="157" />
       <source>&amp;Undo</source>
       <translation>&amp;Zpět</translation>
     </message>
     <message>
-      <location filename="../note.py" line="127" />
+      <location filename="../note.py" line="159" />
       <source>Undo (Ctrl+Z)</source>
       <translation>Zpět (Ctrl+Z)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="129" />
+      <location filename="../note.py" line="161" />
       <source>&amp;Redo</source>
       <translation>&amp;Znovu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="133" />
+      <location filename="../note.py" line="165" />
       <source>Redo (Ctrl+Shift+Z or Ctrl+Y)</source>
       <translation>Znovu (Ctrl+Shift+Z nebo Ctrl+Y)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="135" />
+      <location filename="../note.py" line="167" />
       <source>Change &amp;history…</source>
       <translation>Historie &amp;změn…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="139" />
+      <location filename="../note.py" line="171" />
       <source>&amp;Keyboard shortcuts</source>
       <translation>&amp;Klávesové zkratky</translation>
     </message>
     <message>
-      <location filename="../note.py" line="142" />
+      <location filename="../note.py" line="174" />
       <source>Always on top</source>
       <translation>Vždy navrchu</translation>
     </message>
     <message>
-      <location filename="../note.py" line="146" />
+      <location filename="../note.py" line="178" />
       <source>&amp;New note in this window…</source>
       <translation>&amp;Nová poznámka v tomto okně…</translation>
     </message>
     <message>
-      <location filename="../note.py" line="149" />
+      <location filename="../note.py" line="181" />
       <source>Paste without &amp;formatting</source>
       <translation>Vložit bez &amp;formátování</translation>
     </message>
     <message>
-      <location filename="../note.py" line="152" />
+      <location filename="../note.py" line="184" />
       <source>Paste without formatting (Ctrl+Shift+V)</source>
       <translation>Vložit bez formátování (Ctrl+Shift+V)</translation>
     </message>
     <message>
-      <location filename="../note.py" line="803" />
-      <location filename="../note.py" line="346" />
-      <location filename="../note.py" line="336" />
-      <location filename="../note.py" line="279" />
-      <location filename="../note.py" line="264" />
+      <location filename="../note.py" line="829" />
+      <location filename="../note.py" line="379" />
+      <location filename="../note.py" line="369" />
+      <location filename="../note.py" line="312" />
+      <location filename="../note.py" line="297" />
       <source>The note is read-only</source>
       <translation>Poznámka je pouze pro čtení</translation>
     </message>
     <message>
-      <location filename="../note.py" line="267" />
+      <location filename="../note.py" line="300" />
       <source>Nothing to undo</source>
       <translation>Není co vrátit</translation>
     </message>
     <message>
-      <location filename="../note.py" line="282" />
+      <location filename="../note.py" line="315" />
       <source>Nothing to redo</source>
       <translation>Není co znovu provést</translation>
     </message>
     <message>
-      <location filename="../note.py" line="295" />
+      <location filename="../note.py" line="328" />
       <source>Undone</source>
       <translation>Vráceno</translation>
     </message>
     <message>
-      <location filename="../note.py" line="297" />
+      <location filename="../note.py" line="330" />
       <source>Redone</source>
       <translation>Znovu provedeno</translation>
     </message>
     <message>
-      <location filename="../note.py" line="303" />
+      <location filename="../note.py" line="336" />
       <source>Restored: «%1»</source>
       <translation>Obnoveno: „%1“</translation>
     </message>
     <message>
-      <location filename="../note.py" line="305" />
+      <location filename="../note.py" line="338" />
       <source>Written: «%1»</source>
       <translation>Napsáno: „%1“</translation>
     </message>
     <message>
-      <location filename="../note.py" line="307" />
+      <location filename="../note.py" line="340" />
       <source>Removed: «%1»</source>
       <translation>Odstraněno: „%1“</translation>
     </message>
     <message>
-      <location filename="../note.py" line="807" />
-      <location filename="../note.py" line="319" />
+      <location filename="../note.py" line="833" />
+      <location filename="../note.py" line="352" />
       <source>The history is not ready</source>
       <translation>Historie není připravena</translation>
     </message>
     <message>
-      <location filename="../note.py" line="354" />
+      <location filename="../note.py" line="387" />
       <source>The note could not be restored</source>
       <translation>Poznámku se nepodařilo obnovit</translation>
     </message>
     <message>
-      <location filename="../note.py" line="355" />
+      <location filename="../note.py" line="388" />
       <source>Its text no longer matches the recorded changes.</source>
       <translation>Její text již neodpovídá zaznamenaným změnám.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="365" />
+      <location filename="../note.py" line="398" />
       <source>Note restored</source>
       <translation>Poznámka obnovena</translation>
     </message>
     <message>
-      <location filename="../note.py" line="366" />
+      <location filename="../note.py" line="399" />
       <source>The later changes are still in the history.</source>
       <translation>Pozdější změny jsou stále v historii.</translation>
     </message>
     <message>
-      <location filename="../note.py" line="546" />
+      <location filename="../note.py" line="585" />
       <source>Hide Toolbars</source>
       <translation>Skrýt panely nástrojů</translation>
     </message>
     <message>
-      <location filename="../note.py" line="548" />
+      <location filename="../note.py" line="587" />
       <source>Show Toolbars</source>
       <translation>Zobrazit panely nástrojů</translation>
     </message>
     <message>
-      <location filename="../note.py" line="809" />
+      <location filename="../note.py" line="599" />
+      <source>Cut</source>
+      <translation>Vyjmout</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="601" />
+      <source>Copy</source>
+      <translation>Kopírovat</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="603" />
+      <source>Paste</source>
+      <translation>Vložit</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="606" />
+      <source>Copy link location</source>
+      <translation>Kopírovat umístění odkazu</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="610" />
+      <source>Delete</source>
+      <translation>Smazat</translation>
+    </message>
+    <message>
+      <location filename="../note.py" line="835" />
       <source>new note</source>
       <translation>nová poznámka</translation>
     </message>
     <message>
-      <location filename="../note.py" line="811" />
+      <location filename="../note.py" line="837" />
       <source>New note</source>
       <translation>Nová poznámka</translation>
     </message>
     <message>
-      <location filename="../note.py" line="812" />
+      <location filename="../note.py" line="838" />
       <source>Name of the new note:</source>
       <translation>Název nové poznámky:</translation>
     </message>
     <message>
-      <location filename="../note.py" line="832" />
+      <location filename="../note.py" line="858" />
       <source>The note could not be created</source>
       <translation>Poznámku se nepodařilo vytvořit</translation>
     </message>

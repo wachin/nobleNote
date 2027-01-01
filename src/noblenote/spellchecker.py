@@ -277,7 +277,7 @@ class SpellCheck(QObject):
             return None
         return cursor
 
-    def populate_menu(self, menu, position) -> bool:
+    def populate_menu(self, menu, position, insert_before=None) -> bool:
         """Add the suggestions and "Add to dictionary" to a context menu."""
         cursor = self.misspelled_cursor(position)
         if cursor is None:
@@ -299,11 +299,12 @@ class SpellCheck(QObject):
             lambda _checked=False, text=word: self.add_to_dictionary(text))
         actions.append(add_action)
 
-        first = menu.actions()[0] if menu.actions() else None
-        if first is None:
+        if insert_before is None:
+            insert_before = menu.actions()[0] if menu.actions() else None
+        if insert_before is None:
             menu.addActions(actions)
         else:
-            menu.insertActions(first, actions)
+            menu.insertActions(insert_before, actions)
         return True
 
     def _replace(self, cursor, word: str):

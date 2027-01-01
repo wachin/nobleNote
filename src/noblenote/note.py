@@ -5,12 +5,13 @@
 import uuid as _uuid
 from pathlib import Path
 
-from PyQt6.QtCore import (QByteArray, QCoreApplication, QDateTime, QEvent,
-                          QObject, QRect, QSettings, QSize, Qt, pyqtSignal)
+from PyQt6.QtCore import (QByteArray, QDateTime, QEvent, QObject, QRect,
+                          QSettings, QSize, Qt, pyqtSignal)
 from PyQt6.QtGui import (QAction, QColor, QFont, QKeySequence, QPainter,
                          QTextDocument)
-from PyQt6.QtWidgets import (QApplication, QDialog, QInputDialog, QLineEdit,
-                             QMainWindow, QWidget)
+from PyQt6.QtWidgets import (QApplication, QDialog, QHBoxLayout, QInputDialog,
+                             QLineEdit, QMainWindow, QMenu, QToolButton, QWidget,
+                             QWidgetAction)
 
 from .datetimeutil import create_quid
 from .historywindow import HistoryWindow
@@ -87,6 +88,37 @@ class NoteFrame(QObject):
             strip.raise_()
 
 
+class _ContextMenuIconBar(QWidget):
+    """One row of icon buttons shown at the top of the note context menu."""
+
+    def __init__(self, menu: QMenu, entries):
+        super().__init__()
+        self._menu = menu
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(6, 4, 6, 4)
+        layout.setSpacing(2)
+        for icon_, label, enabled, callback in entries:
+            button = QToolButton(self)
+            button.setIcon(icon_)
+            button.setIconSize(QSize(18, 18))
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+            button.setAutoRaise(True)
+            button.setFixedSize(30, 30)
+            button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            button.setEnabled(enabled)
+            button.setToolTip(label)
+            button.setAccessibleName(label)
+            button.clicked.connect(
+                lambda _checked=False, callback=callback:
+                self._run(callback))
+            layout.addWidget(button)
+
+    def _run(self, callback):
+        callback()
+        self._menu.close()
+
+
 class Note(QMainWindow, Ui_Note):
     # emitted when the linked-note group of this note changes
     linkedGroupChanged = pyqtSignal()
@@ -146,7 +178,7 @@ class Note(QMainWindow, Ui_Note):
             icon("newNote"), self.tr("&New note in this window…"), self)
         self.new_linked_note_action.triggered.connect(self.create_linked_note)
         self.paste_plain_action = QAction(
-            self.tr("Paste without &formatting"), self)
+            icon("pastePlain"), self.tr("Paste without &formatting"), self)
         self.paste_plain_action.setShortcut(QKeySequence("Ctrl+Shift+V"))
         self.paste_plain_action.setToolTip(
             self.tr("Paste without formatting (Ctrl+Shift+V)"))
@@ -236,6 +268,7 @@ class Note(QMainWindow, Ui_Note):
         self.undo_action.setIcon(icon("undo"))
         self.redo_action.setIcon(icon("redo"))
         self.new_linked_note_action.setIcon(icon("newNote"))
+        self.paste_plain_action.setIcon(icon("pastePlain"))
 
     # ------------------------------------------------------------------
     def _suspend_history(self):
@@ -541,65 +574,55 @@ class Note(QMainWindow, Ui_Note):
         menu = self._create_context_menu(point)
         menu.exec(self.text_browser.viewport().mapToGlobal(point))
 
+    def _delete_selection(self):
+        cursor = self.text_browser.textCursor()
+        if cursor.hasSelection():
+            cursor.removeSelectedText()
+            self.text_browser.setTextCursor(cursor)
+
     def _create_context_menu(self, point=None):
         if self.search_bar.isVisible() or self.toolbar.isVisible():
             self.show_hide_toolbars.setText(self.tr("Hide Toolbars"))
         else:
             self.show_hide_toolbars.setText(self.tr("Show Toolbars"))
 
-        menu = self.text_browser.createStandardContextMenu()
-        # the built-in undo/redo entries have no reminder and no history:
-        # replace them with the actions of the note window
-        # the context is assembled at runtime so that these Qt-internal
-        # strings do not end up in the nobleNote translation files
-        # Qt 6 labels these entries in the "QWidgetTextControl" context;
-        # the older "QTextControl" context is checked too
-        text_contexts = ("QTextControl", "QWidgetTextControl")
-        builtin_texts = {"Undo", "Redo"}
-        for text_context in text_contexts:
-            for label in ("&Undo", "&Redo"):
-                builtin_texts.add(QCoreApplication.translate(
-                    text_context, label).replace("&", ""))
-        for action in list(menu.actions()):
-            if action.text().replace("&", "") in builtin_texts:
-                menu.removeAction(action)
-        first = menu.actions()[0] if menu.actions() else None
-        if first is not None:
-            menu.insertAction(first, self.redo_action)
-            menu.insertAction(self.redo_action, self.undo_action)
-            if not first.isSeparator():
-                menu.insertSeparator(first)
-        else:
-            menu.addAction(self.undo_action)
-            menu.addAction(self.redo_action)
-            menu.addSeparator()
-        # put "Paste without formatting" right after the normal Paste entry;
-        # Qt adds the shortcut to the text ("&Pegar\tControl+V"), so keep
-        # only the label part and drop the mnemonic marker
-        paste_texts = {"Paste"}
-        for text_context in text_contexts:
-            paste_texts.add(QCoreApplication.translate(
-                text_context, "&Paste")
-                .split("\t")[0].replace("&", "").strip())
-        # Qt's own translations may label the entry in any language, so also
-        # recognize it by the shortcut suffix Qt appends to its text
-        paste_shortcut = QKeySequence(QKeySequence.StandardKey.Paste).toString(
-            QKeySequence.SequenceFormat.NativeText)
-        actions = menu.actions()
-        for index, action in enumerate(actions):
-            label, _, shortcut = action.text().partition("\t")
-            label = label.replace("&", "").strip()
-            if label in paste_texts or (shortcut and shortcut == paste_shortcut):
-                following = (actions[index + 1]
-                             if index + 1 < len(actions) else None)
-                if following is not None:
-                    menu.insertAction(following, self.paste_plain_action)
-                else:
-                    menu.addAction(self.paste_plain_action)
-                break
         if point is None:
             point = self.text_browser.cursorRect().center()
-        self.spell_check.populate_menu(menu, point)
+        read_only = self.note_descriptor_.read_only()
+        has_selection = self.text_browser.textCursor().hasSelection()
+        mime = QApplication.clipboard().mimeData()
+        has_text = mime is not None and mime.hasText()
+        link = self.text_browser.anchorAt(point)
+        can_edit = has_selection and not read_only
+        plain_label = self.paste_plain_action.text().replace("&", "")
+        entries = [
+            (icon("cut"), self.tr("Cut"), can_edit,
+             self.text_browser.cut),
+            (icon("copy"), self.tr("Copy"), has_selection,
+             self.text_browser.copy),
+            (icon("paste"), self.tr("Paste"),
+             not read_only and self.text_browser.canPaste(),
+             self.text_browser.paste),
+            (icon("copyLink"), self.tr("Copy link location"), bool(link),
+             lambda: QApplication.clipboard().setText(link)),
+            (icon("pastePlain"), plain_label, not read_only and has_text,
+             self.paste_plain_text),
+            (icon("delete"), self.tr("Delete"), can_edit,
+             self._delete_selection),
+        ]
+
+        menu = QMenu(self)
+        bar = _ContextMenuIconBar(menu, entries)
+        bar_action = QWidgetAction(menu)
+        bar_action.setDefaultWidget(bar)
+        menu.addAction(bar_action)
+        menu.addSeparator()
+        suggestions_marker = menu.addSeparator()
+        if not self.spell_check.populate_menu(
+                menu, point, insert_before=suggestions_marker):
+            menu.removeAction(suggestions_marker)
+        menu.addAction(self.undo_action)
+        menu.addAction(self.redo_action)
         menu.addSeparator()
         menu.addAction(self.show_hide_toolbars)
         menu.addAction(self.shortcuts_action)

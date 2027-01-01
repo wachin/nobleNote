@@ -49,6 +49,8 @@ LIGHT_GLYPH_COLOR = "#535353"
 _FLAT_ON_LIGHT = {
     "file.svg", "filenew.svg", "fileremove.svg", "filerename.svg",
     "preferences.svg", "trash.svg",
+    "cut.svg", "copy.svg", "paste.svg", "copy_link.svg",
+    "paste_plain.svg", "delete.svg",
 }
 
 # aliases used by the original Qt resource file
@@ -64,6 +66,12 @@ _ALIASES = {
     "renameNote": "filerename.svg",
     "file": "file.svg",
     "cut_file": "cut_file.svg",
+    "cut": "cut.svg",
+    "copy": "copy.svg",
+    "paste": "paste.svg",
+    "copyLink": "copy_link.svg",
+    "pastePlain": "paste_plain.svg",
+    "delete": "delete.svg",
     "folder": "folder.svg",
     "bulletpoints": "bulletpoints.svg",
     "trash": "trash.svg",
