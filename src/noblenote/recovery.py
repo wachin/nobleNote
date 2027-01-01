@@ -31,28 +31,105 @@ def session_lock_path() -> Path:
     return _config_dir() / "session.lock"
 
 
+def _pid_alive(pid: int) -> bool:
+    """True if a process with this pid exists."""
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        try:
+            import ctypes
+            handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+            if not handle:
+                return False
+            ctypes.windll.kernel32.CloseHandle(handle)
+            return True
+        except Exception:
+            return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def _read_lock_pids() -> list:
+    """Pids listed in session.lock (one per line, old files hold one)."""
+    try:
+        text = session_lock_path().read_text(encoding="utf-8")
+    except OSError:
+        return []
+    pids = []
+    for token in text.split():
+        try:
+            pids.append(int(token))
+        except ValueError:
+            pass
+    return pids
+
+
+def _write_lock_pids(pids: list):
+    try:
+        session_lock_path().write_text(
+            "\n".join(str(pid) for pid in pids) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def has_other_instance() -> bool:
+    """True if another live nobleNote instance is running."""
+    own = os.getpid()
+    return any(pid != own and _pid_alive(pid) for pid in _read_lock_pids())
+
+
 def is_crashed() -> bool:
-    """True if a previous session did not shut down cleanly."""
-    return session_lock_path().exists()
+    """True if a previous session did not shut down cleanly.
+
+    A lock whose process is still alive belongs to a running instance, not
+    to a crashed session.
+    """
+    if not session_lock_path().exists():
+        return False
+    return not any(_pid_alive(pid) for pid in _read_lock_pids())
 
 
 def create_session_lock():
     try:
         recovery_dir().mkdir(parents=True, exist_ok=True)
-        session_lock_path().write_text(str(os.getpid()), encoding="utf-8")
+        own = os.getpid()
+        pids = [pid for pid in _read_lock_pids()
+                if pid != own and _pid_alive(pid)]
+        pids.append(own)
+        _write_lock_pids(pids)
     except OSError:
         pass
 
 
 def remove_session_lock():
+    """Drop this process from the lock; delete the file if no one is left."""
     try:
-        session_lock_path().unlink(missing_ok=True)
+        own = os.getpid()
+        pids = [pid for pid in _read_lock_pids()
+                if pid != own and _pid_alive(pid)]
+        if pids:
+            _write_lock_pids(pids)
+        else:
+            session_lock_path().unlink(missing_ok=True)
     except OSError:
         pass
 
 
 def cleanup_all_recoveries():
-    """Remove every recovery copy (clean shutdown)."""
+    """Remove every recovery copy (clean shutdown of the last instance).
+
+    While another instance is still running its notes are not safe yet, so
+    the copies are kept.
+    """
+    if has_other_instance():
+        return
     try:
         rdir = recovery_dir()
         if rdir.exists():
