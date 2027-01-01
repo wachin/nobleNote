@@ -97,6 +97,10 @@ class DateTime:
 
     @staticmethod
     def to_iso8601(dt: QDateTime) -> str:
+        # Tomboy/Gnote dates keep their UTC offset: ISODate already prints it,
+        # so convert them to local time before adding the offset again.
+        if dt.timeSpec() != Qt.TimeSpec.LocalTime:
+            dt = dt.toLocalTime()
         base = dt.toString(Qt.DateFormat.ISODate)
         msec = dt.toString("zzz")
         return base + "." + msec + "0000" + DateTime.get_time_zone_offset(dt)
