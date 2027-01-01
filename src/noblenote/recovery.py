@@ -4,7 +4,9 @@
 
 A recovery copy is written whenever a note is saved.  On a clean close
 the copy is deleted; if the application stops unexpectedly the copy
-survives and is offered back on the next start.
+survives.  On the next start, a note whose file is missing or differs
+from its recovery copy is restored automatically; the other copies are
+discarded.
 """
 
 import contextlib
