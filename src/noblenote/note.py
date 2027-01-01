@@ -97,14 +97,14 @@ class _ContextMenuIconBar(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         layout = QHBoxLayout(self)
         layout.setContentsMargins(6, 4, 6, 4)
-        layout.setSpacing(2)
+        layout.setSpacing(0)
         for icon_, label, enabled, callback in entries:
             button = QToolButton(self)
             button.setIcon(icon_)
-            button.setIconSize(QSize(18, 18))
+            button.setIconSize(QSize(22, 22))
             button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
             button.setAutoRaise(True)
-            button.setFixedSize(30, 30)
+            button.setFixedSize(34, 34)
             button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             button.setEnabled(enabled)
             button.setToolTip(label)
@@ -113,6 +113,7 @@ class _ContextMenuIconBar(QWidget):
                 lambda _checked=False, callback=callback:
                 self._run(callback))
             layout.addWidget(button)
+        layout.addStretch(1)
 
     def _run(self, callback):
         callback()
