@@ -956,29 +956,38 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         body.setWordWrap(True)
         body.setOpenExternalLinks(True)
         body.setTextFormat(Qt.TextFormat.RichText)
-        body.setText(
-            "<p><b>%s</b> is a cross-platform note-taking application. "
-            "Manage notes in a simple two-pane layout with notebooks and an "
-            "integrated rich text editor; notes are stored in HTML for maximum "
-            "compatibility with other applications.</p>"
-            "<p>This is the PyQt6 port of the original C++/Qt nobleNote, with "
+        description = self.tr(
+            "%1 is a cross-platform note-taking application. Manage notes in "
+            "a simple two-pane layout with notebooks and an integrated rich "
+            "text editor; notes are stored in HTML for maximum compatibility "
+            "with other applications.").replace("%1", app_name)
+        port_text = self.tr(
+            "This is the PyQt6 port of the original C++/Qt nobleNote, with "
             "persistent undo history, linked notes shown in one window, an "
-            "optional spell checker, autosave and crash recovery.</p>"
+            "optional spell checker, autosave and crash recovery.")
+        body.setText(
+            "<p>%s</p>"
+            "<p>%s</p>"
             "<p><b>%s</b><br/>"
             "Washington Indacochea Delgado &lt;linuxfrontier@proton.me&gt;<br/>"
-            "PyQt6 port of nobleNote.<br/>"
-            "Original authors: Christian Metscher, Fabian Deuchler.</p>"
+            "%s<br/>"
+            "%s</p>"
             "<p><b>%s</b><br/>"
             "<a href=\"https://github.com/wachin/nobleNote\">"
             "https://github.com/wachin/nobleNote</a></p>"
             "<p><b>%s</b><br/>"
-            "Python 3, PyQt6 / Qt6, SQLite (change history), "
-            "Hunspell (optional spell checking).</p>"
+            "%s</p>"
             "<p><i>%s</i></p>"
-            % (app_name,
+            % (description,
+               port_text,
                self.tr("Author"),
+               self.tr("PyQt6 port of nobleNote."),
+               self.tr("Original authors: Christian Metscher, "
+                       "Fabian Deuchler."),
                self.tr("Project"),
                self.tr("Technologies"),
+               self.tr("Python 3, PyQt6 / Qt6, SQLite (change history), "
+                       "Hunspell (optional spell checking)."),
                self.tr("THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY "
                        "OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT "
                        "LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS "

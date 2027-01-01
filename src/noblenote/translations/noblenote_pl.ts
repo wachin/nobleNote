@@ -178,12 +178,12 @@
   <context>
     <name>HtmlNoteWriter</name>
     <message>
-      <location filename="../htmlnotewriter.py" line="142" />
+      <location filename="../htmlnotewriter.py" line="140" />
       <source>default</source>
       <translation>domyślny</translation>
     </message>
     <message>
-      <location filename="../htmlnotewriter.py" line="147" />
+      <location filename="../htmlnotewriter.py" line="145" />
       <source>untitled note</source>
       <translation>notatka bez tytułu</translation>
     </message>
@@ -204,110 +204,110 @@
   <context>
     <name>MainWindow</name>
     <message>
-      <location filename="../mainwindow.py" line="1259" />
-      <location filename="../mainwindow.py" line="107" />
+      <location filename="../mainwindow.py" line="1267" />
+      <location filename="../mainwindow.py" line="106" />
       <source>&amp;Restore</source>
       <translation>&amp;Przywróć</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="108" />
+      <location filename="../mainwindow.py" line="107" />
       <source>Show &amp;note manager</source>
       <translation>Pokaż &amp;menedżera notatek</translation>
     </message>
     <message>
       <location filename="../ui/ui_mainwindow.py" line="88" />
-      <location filename="../mainwindow.py" line="110" />
+      <location filename="../mainwindow.py" line="109" />
       <source>&amp;Quit</source>
       <translation>&amp;Wyjdź</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="119" />
+      <location filename="../mainwindow.py" line="118" />
       <source>Hide the note manager (it stays in the system tray)</source>
       <translation>Ukryj menedżera notatek (pozostanie w zasobniku systemowym)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="167" />
+      <location filename="../mainwindow.py" line="166" />
       <source>Type to search for notes</source>
       <translation>Szukaj notatek</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="503" />
+      <location filename="../mainwindow.py" line="502" />
       <source>default</source>
       <translation>domyślny</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="665" />
+      <location filename="../mainwindow.py" line="664" />
       <source>Note does not exist</source>
       <translation>Notatka nie istnieje</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="666" />
+      <location filename="../mainwindow.py" line="665" />
       <source>The selected note cannot be opened because it has been moved or renamed!</source>
       <translation>Nie można otworzyć zaznaczonej notatki, ponieważ została przeniesiona lub jej nazwa uległa zmianie!</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="697" />
+      <location filename="../mainwindow.py" line="696" />
       <source>new notebook</source>
       <translation>nowy notes</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="702" />
+      <location filename="../mainwindow.py" line="701" />
       <source>new notebook (%1)</source>
       <translation>nowy notes (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="714" />
+      <location filename="../mainwindow.py" line="713" />
       <source>new note</source>
       <translation>nowa notatka</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="719" />
+      <location filename="../mainwindow.py" line="718" />
       <source>new note (%1)</source>
       <translation>nowa notatka (%1)</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="787" />
-      <location filename="../mainwindow.py" line="755" />
+      <location filename="../mainwindow.py" line="786" />
+      <location filename="../mainwindow.py" line="754" />
       <source>Notebook could not be deleted</source>
       <translation>Nie można usunąć notesu</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="756" />
+      <location filename="../mainwindow.py" line="755" />
       <source>The notebook could not be deleted because one notebook must remain</source>
       <translation>Nie można usunąć tego notesu, ponieważ jeden notes musi pozostać</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="765" />
+      <location filename="../mainwindow.py" line="764" />
       <source>Delete Notebook</source>
       <translation>Usuń notes</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="766" />
+      <location filename="../mainwindow.py" line="765" />
       <source>Are you sure you want to delete the notebook "%1" and move all containing notes to the trash?</source>
       <translation>Jesteś pewien, że chcesz usunąć notes "%1" i przenieść całą jego zawartość do kosza?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="788" />
+      <location filename="../mainwindow.py" line="787" />
       <source>The notebook could not be deleted because one or more notes inside the notebook could not be deleted.</source>
       <translation>Notes nie może zostać usunięty, ponieważ nie można usunąć jednej lub więcej notatek w tym notesie.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="835" />
+      <location filename="../mainwindow.py" line="834" />
       <source>&amp;Open notes</source>
       <translation>&amp;Otwórz notatki</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="843" />
+      <location filename="../mainwindow.py" line="842" />
       <source>Show &amp;Source</source>
       <translation>Pokaż &amp;Źródło</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="888" />
+      <location filename="../mainwindow.py" line="887" />
       <source>Copy error</source>
       <translation>Błąd kopiowania</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="889" />
+      <location filename="../mainwindow.py" line="888" />
       <source>Notes of the same names already exist in this notebook:
 
 %1</source>
@@ -316,47 +316,72 @@
 %1</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="931" />
+      <location filename="../mainwindow.py" line="930" />
       <source>About </source>
       <translation>O programie </translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="980" />
+      <location filename="../mainwindow.py" line="959" />
+      <source>%1 is a cross-platform note-taking application. Manage notes in a simple two-pane layout with notebooks and an integrated rich text editor; notes are stored in HTML for maximum compatibility with other applications.</source>
+      <translation>%1 to wieloplatformowa aplikacja do robienia notatek. Zarządzaj notatkami w prostym układzie dwupanelowym z zeszytami i wbudowanym edytorem tekstu sformatowanego; notatki są zapisywane w HTML, aby zapewnić maksymalną zgodność z innymi aplikacjami.</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="964" />
+      <source>This is the PyQt6 port of the original C++/Qt nobleNote, with persistent undo history, linked notes shown in one window, an optional spell checker, autosave and crash recovery.</source>
+      <translation>To jest port PyQt6 oryginalnego nobleNote z C++/Qt, z trwałą historią cofania, połączonymi notatkami w jednym oknie, opcjonalnym sprawdzaniem pisowni, automatycznym zapisem i odzyskiwaniem po awarii.</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="983" />
       <source>Author</source>
       <translation>Autor</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="981" />
+      <location filename="../mainwindow.py" line="984" />
+      <source>PyQt6 port of nobleNote.</source>
+      <translation>Port PyQt6 nobleNote.</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="985" />
+      <source>Original authors: Christian Metscher, Fabian Deuchler.</source>
+      <translation>Pierwotni autorzy: Christian Metscher, Fabian Deuchler.</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="987" />
       <source>Project</source>
       <translation>Projekt</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="982" />
+      <location filename="../mainwindow.py" line="988" />
       <source>Technologies</source>
       <translation>Technologie</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="983" />
+      <location filename="../mainwindow.py" line="989" />
+      <source>Python 3, PyQt6 / Qt6, SQLite (change history), Hunspell (optional spell checking).</source>
+      <translation>Python 3, PyQt6 / Qt6, SQLite (historia zmian), Hunspell (opcjonalne sprawdzanie pisowni).</translation>
+    </message>
+    <message>
+      <location filename="../mainwindow.py" line="991" />
       <source>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</source>
       <translation>OPROGRAMOWANIE JEST DOSTARCZANE "TAK JAK JEST", BEZ JAKIEJKOLWIEK GWARANCJI, WYRAŹNEJ LUB DOROZUMIANEJ, W TYM MIĘDZY INNYMI GWARANCJI PRZYDATNOŚCI HANDLOWEJ, PRZYDATNOŚCI DO OKREŚLONEGO CELU I NIE NARUSZANIA PRAW.</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1008" />
+      <location filename="../mainwindow.py" line="1016" />
       <source>Deleting notes</source>
       <translation>Usuwanie notatek</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1009" />
+      <location filename="../mainwindow.py" line="1017" />
       <source>Are you sure you want to permanently delete the selected notes?</source>
       <translation>Czy na pewno chcesz trwale usunąć wybrane notatki?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1012" />
+      <location filename="../mainwindow.py" line="1020" />
       <source>Delete Multiple Notes</source>
       <translation>Usuń wiele notatek</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1013" />
+      <location filename="../mainwindow.py" line="1021" />
       <source>Are you sure you want to move these %1 notes to the trash?
 
 %2</source>
@@ -365,27 +390,27 @@
 %2</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1017" />
+      <location filename="../mainwindow.py" line="1025" />
       <source>Delete Note</source>
       <translation>Usuń notatkę</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1018" />
+      <location filename="../mainwindow.py" line="1026" />
       <source>Are you sure you want to move the note %1 to the trash?</source>
       <translation>Jesteś pewien, że chcesz przenieść notatkę %1 do kosza?</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1178" />
+      <location filename="../mainwindow.py" line="1186" />
       <source>&amp;Minimize</source>
       <translation>&amp;Minimalizuj</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1253" />
+      <location filename="../mainwindow.py" line="1261" />
       <source>Notes recovered</source>
       <translation>Odzyskane notatki</translation>
     </message>
     <message>
-      <location filename="../mainwindow.py" line="1254" />
+      <location filename="../mainwindow.py" line="1262" />
       <source>noblenote closed unexpectedly. These notes were recovered automatically:
 
 %1</source>
@@ -774,7 +799,7 @@
   <context>
     <name>NoteGroupDelegate</name>
     <message>
-      <location filename="../mainwindow.py" line="91" />
+      <location filename="../mainwindow.py" line="90" />
       <source>Linked notes:</source>
       <translation>Powiązane notatki:</translation>
     </message>
@@ -782,17 +807,17 @@
   <context>
     <name>NoteImporter</name>
     <message>
-      <location filename="../noteimporter.py" line="40" />
+      <location filename="../noteimporter.py" line="39" />
       <source>Select one or more tomboy or gnote notes</source>
       <translation>Zaznacz jedną lub więcej notatek aplikacji tomboy lub gnote</translation>
     </message>
     <message>
-      <location filename="../noteimporter.py" line="42" />
+      <location filename="../noteimporter.py" line="41" />
       <source>Notes</source>
       <translation>Notatki</translation>
     </message>
     <message>
-      <location filename="../noteimporter.py" line="60" />
+      <location filename="../noteimporter.py" line="59" />
       <source>Importing notes...</source>
       <translation>Importowanie notatek...</translation>
     </message>
@@ -1227,12 +1252,12 @@
       <translation>&amp;Nowa notatka w tym oknie…</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="258" />
+      <location filename="../textformattingtoolbar.py" line="257" />
       <source>Insert hyperlink</source>
       <translation>Wstaw hiperłącze</translation>
     </message>
     <message>
-      <location filename="../textformattingtoolbar.py" line="259" />
+      <location filename="../textformattingtoolbar.py" line="258" />
       <source>Addr&amp;ess:</source>
       <translation>Adr&amp;es:</translation>
     </message>
