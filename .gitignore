@@ -59,8 +59,6 @@ build/
 dist/
 *.egg
 
-# Local launcher for this machine (absolute paths)
-noblenote-local.desktop
 
 # Virtual environments
 venv/

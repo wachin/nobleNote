@@ -118,43 +118,19 @@ On the first start nobleNote asks for the folder where the notes are stored; it 
 be changed later in *Preferences*. The configuration file is `~/.config/nobleNote.conf`
 (an `.ini` file, the same keys the C++ version used, so an existing setup is picked up).
 
-### Desktop entry and icon
+### Launcher script and icon
 
-The repository ships the two files a launcher needs: `noblenote.desktop` and the SVG
-icon at `src/noblenote/icons/light/noblenote.svg`.
-
-Per user (no root needed):
-
-```bash
-install -Dm644 noblenote.desktop ~/.local/share/applications/noblenote.desktop
-install -Dm644 src/noblenote/icons/light/noblenote.svg \
-        ~/.local/share/icons/hicolor/scalable/apps/noblenote.svg
-update-desktop-database ~/.local/share/applications 2>/dev/null || true
-gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor 2>/dev/null || true
-```
-
-System-wide:
+The repository ships `noblenote.sh`, a launcher that runs nobleNote from this
+checkout with the system Python, and the SVG icon at
+`src/noblenote/icons/light/noblenote.svg`.
 
 ```bash
-sudo install -Dm644 noblenote.desktop /usr/share/applications/noblenote.desktop
-sudo install -Dm644 src/noblenote/icons/light/noblenote.svg \
-     /usr/share/icons/hicolor/scalable/apps/noblenote.svg
-sudo update-desktop-database /usr/share/applications
-sudo gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+./noblenote.sh
 ```
 
-Two details decide whether the entry actually starts the program:
-
-- **`Icon=noblenote`** is an icon *theme* name, not a path. It resolves because the
-  SVG above is installed as `noblenote.svg` inside the hicolor theme. If you prefer
-  not to touch the icon theme, put an absolute path in the entry instead:
-  `Icon=/home/<you>/.local/share/noblenote/noblenote.svg`
-- **`Exec=noblenote`** needs that command in the `PATH` of the desktop session. A
-  virtualenv is *not* activated there, so with the installation above use the
-  absolute path: `Exec=/home/<you>/.local/share/noblenote/venv/bin/noblenote`
-
-After copying the files, log out and back in (or restart the shell) so the menu is
-rebuilt.
+To start it from the application menu, point a desktop entry at the script with
+its absolute path, for example `Exec=/home/<you>/Dev/noblenote/noblenote.sh`.
+Then log out and back in (or restart the shell) so the menu is rebuilt.
 
 ### Undo, redo and the change history
 

@@ -85,7 +85,7 @@ src/noblenote/                 # 39 modulos
 └── ui/                        # ui_*.py
 ```
 
-En la raiz: `pyproject.toml` (src-layout, `noblenote` como entry point), `noblenote.desktop`,
+En la raiz: `pyproject.toml` (src-layout, `noblenote` como entry point), `noblenote.sh`,
 `README.md`, `CHANGELOG.md`, `NEWS`, `COPYING` y `screenshot/`. El C++ original y los `.ui`
 ya no estan: viven en el tag `v1.5.0-cpp`.
 
