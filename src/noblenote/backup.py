@@ -6,7 +6,7 @@ and shows a Trash window where trashed notes can be inspected and restored."""
 import threading
 from pathlib import Path
 
-from PyQt6.QtCore import QDir, QFileInfo, QObject, QSettings, Qt
+from PyQt6.QtCore import QFileInfo, QObject, QSettings, Qt
 from PyQt6.QtWidgets import QProgressDialog
 
 from .htmlnotereader import HtmlNoteReader

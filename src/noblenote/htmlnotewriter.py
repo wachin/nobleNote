@@ -5,12 +5,10 @@
 import re
 from pathlib import Path
 
-from PyQt6.QtCore import (QCoreApplication, QDate, QDateTime, QDir, QSettings,
-                          QFileInfo)
+from PyQt6.QtCore import (QCoreApplication, QDateTime, QSettings)
 from PyQt6.QtGui import QTextDocument
 
-from . import htmlnotereader
-from .datetimeutil import DateTime, quid_str, create_quid, is_null
+from .datetimeutil import DateTime, quid_str
 
 
 class HtmlNoteWriter:

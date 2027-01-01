@@ -3,7 +3,6 @@
 """Imports tomboy/gnote xml notes into the html format used by nobleNote."""
 
 import threading
-from pathlib import Path
 
 from PyQt6.QtCore import QFileInfo, QObject, QSettings, pyqtSignal
 from PyQt6.QtWidgets import QFileDialog, QProgressDialog, QWidget

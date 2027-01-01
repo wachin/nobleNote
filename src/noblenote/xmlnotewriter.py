@@ -7,7 +7,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape as _xml_escape
 
 from PyQt6.QtCore import QDateTime
-from PyQt6.QtGui import QFont, QTextCharFormat, QTextCursor, QTextDocument
+from PyQt6.QtGui import QFont, QTextCharFormat, QTextDocument
 
 from .datetimeutil import DateTime, quid_str, create_quid
 

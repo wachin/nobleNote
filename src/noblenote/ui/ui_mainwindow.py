@@ -2,7 +2,7 @@
 # Licensed under the MIT license.
 """MainWindow form (equivalent of ui/mainwindow.ui)."""
 
-from PyQt6.QtGui import QAction, QIcon, QKeySequence
+from PyQt6.QtGui import QAction, QKeySequence
 from PyQt6.QtWidgets import (QGridLayout, QMainWindow, QMenu, QMenuBar,
                              QStatusBar, QToolBar, QWidget)
 

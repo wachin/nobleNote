@@ -3,7 +3,7 @@
 """A toolbar with buttons to format the text of a QTextEdit."""
 
 from PyQt6.QtCore import QSize, Qt, pyqtSignal
-from PyQt6.QtGui import (QAction, QBrush, QColor, QCursor, QFont,
+from PyQt6.QtGui import (QAction, QBrush, QCursor, QFont,
                          QIcon, QKeySequence, QPixmap, QTextCharFormat,
                          QTextCursor, QTextListFormat)
 from PyQt6.QtWidgets import (QColorDialog, QInputDialog, QLineEdit, QMenu,
@@ -210,8 +210,7 @@ class TextFormattingToolbar(QToolBar):
         self.action_text_bcolor.setIcon(QIcon(b_pix))
 
     def update_bullet_point_toolbar_button(self):
-        cursor = self.text_edit_.textCursor()
-        current_list = cursor.currentList()
+        pass
 
     def bold_text(self):
         fmt = QTextCharFormat()

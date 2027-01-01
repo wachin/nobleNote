@@ -6,7 +6,7 @@ import uuid as _uuid
 from typing import Optional
 from pathlib import Path
 
-from PyQt6.QtCore import QDateTime, QFileInfo, Qt
+from PyQt6.QtCore import QDateTime, Qt
 from PyQt6.QtGui import QTextDocument
 
 from .abstractnotereader import AbstractNoteReader

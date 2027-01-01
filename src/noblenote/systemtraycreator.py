@@ -4,7 +4,7 @@
 
 import os
 
-from PyQt6.QtCore import QDir, QFileInfo, QObject, QSettings, pyqtSignal
+from PyQt6.QtCore import QDir, QObject, QSettings, pyqtSignal
 from PyQt6.QtGui import QIcon, QPixmap
 from PyQt6.QtWidgets import QMenu
 

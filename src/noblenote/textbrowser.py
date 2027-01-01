@@ -3,7 +3,7 @@
 """A text edit with custom focus and paste handling."""
 
 from PyQt6.QtCore import Qt, QUrl, pyqtSignal
-from PyQt6.QtGui import (QDesktopServices, QKeySequence, QTextCharFormat,
+from PyQt6.QtGui import (QDesktopServices, QKeySequence,
                          QTextCursor, QTextDocumentFragment)
 from PyQt6.QtWidgets import QApplication, QTextBrowser
 

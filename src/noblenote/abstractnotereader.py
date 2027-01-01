@@ -3,7 +3,6 @@
 """AbstractNoteReader - interface for the note reader classes."""
 
 from abc import ABC, abstractmethod
-from typing import Optional
 
 
 class AbstractNoteReader(ABC):

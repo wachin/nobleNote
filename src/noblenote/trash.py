@@ -5,7 +5,7 @@ Created by the Backup class."""
 
 from pathlib import Path
 
-from PyQt6.QtCore import Qt, QSettings, QFileInfo  # noqa: F401
+from PyQt6.QtCore import Qt, QSettings
 from PyQt6.QtWidgets import QDialog, QMessageBox, QTreeWidgetItem
 
 from .ui.ui_trash import Ui_Trash

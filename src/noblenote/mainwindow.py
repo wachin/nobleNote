@@ -4,19 +4,18 @@
 
 import os
 import shutil
-import sys
 import weakref
 from pathlib import Path
 
 import hashlib
 import uuid as _uuid
 
-from PyQt6.QtCore import (QDir, QFileInfo, QFileSystemWatcher, QModelIndex,
+from PyQt6.QtCore import (QDir, QFileInfo, QFileSystemWatcher,
                           QPoint, QSettings, QStandardPaths, Qt, QTimer,
                           QItemSelectionModel)
 from PyQt6.QtGui import (QAction, QColor, QKeySequence)
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QDialog,
-                             QFileDialog, QHBoxLayout, QInputDialog, QLabel,
+                             QHBoxLayout, QLabel,
                              QListView, QMainWindow, QMenu, QMessageBox,
                              QScroller, QSplitter, QStyle, QStyledItemDelegate,
                              QSystemTrayIcon, QTextEdit, QToolTip,

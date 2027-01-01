@@ -4,7 +4,7 @@
 
 from PyQt6.QtCore import QCoreApplication, Qt
 from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QGridLayout, QLabel,
-                             QPushButton, QSizePolicy, QSpacerItem, QWidget)
+                             QPushButton, QSizePolicy, QSpacerItem)
 
 translate = QCoreApplication.translate
 

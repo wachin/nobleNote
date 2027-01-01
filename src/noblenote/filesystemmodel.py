@@ -5,7 +5,7 @@ causes the flags() method to never return Qt.ItemIsEditable, so rename/edit
 operations always fail."""
 
 from PyQt6.QtCore import (QFileInfo, QMimeData, QModelIndex,
-                          QUrl, Qt, QDir, pyqtSignal)
+                          Qt, QDir, pyqtSignal)
 from PyQt6.QtGui import QFileSystemModel
 from PyQt6.QtWidgets import QMessageBox
 

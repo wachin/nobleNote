@@ -2,7 +2,7 @@
 # Licensed under the MIT license.
 """Note window form (equivalent of ui/note.ui)."""
 
-from PyQt6.QtCore import QCoreApplication, Qt
+from PyQt6.QtCore import QCoreApplication
 from PyQt6.QtWidgets import QGridLayout, QMainWindow, QVBoxLayout, QWidget
 
 from ..resources import icon
