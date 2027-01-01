@@ -7,10 +7,12 @@ the copy is deleted; if the application stops unexpectedly the copy
 survives and is offered back on the next start.
 """
 
+import contextlib
 import hashlib
 import json
 import os
 import shutil
+import time
 from pathlib import Path
 
 from PyQt6.QtCore import QSettings
@@ -56,6 +58,71 @@ def _pid_alive(pid: int) -> bool:
     return True
 
 
+def _guard_path() -> Path:
+    return _config_dir() / "session.lock.guard"
+
+
+def _acquire_guard(fd: int):
+    if os.name == "nt":
+        import msvcrt
+        while True:
+            try:
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                return
+            except OSError:
+                time.sleep(0.01)
+    else:
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_EX)
+
+
+def _release_guard(fd: int):
+    if os.name == "nt":
+        import msvcrt
+        try:
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+    else:
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+@contextlib.contextmanager
+def _lock_guard():
+    """Serialize read-modify-write of session.lock across instances."""
+    fd = None
+    try:
+        _config_dir().mkdir(parents=True, exist_ok=True)
+        fd = os.open(_guard_path(), os.O_RDWR | os.O_CREAT, 0o600)
+        if os.name == "nt":
+            os.lseek(fd, 0, os.SEEK_END)
+            if os.lseek(fd, 0, os.SEEK_CUR) == 0:
+                os.write(fd, b"\0")
+        _acquire_guard(fd)
+    except OSError:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+            fd = None
+    try:
+        yield
+    finally:
+        if fd is not None:
+            try:
+                _release_guard(fd)
+            except OSError:
+                pass
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+
+
 def _read_lock_pids() -> list:
     """Pids listed in session.lock (one per line, old files hold one)."""
     try:
@@ -79,10 +146,15 @@ def _write_lock_pids(pids: list):
         pass
 
 
-def has_other_instance() -> bool:
-    """True if another live nobleNote instance is running."""
+def _other_instance_unlocked() -> bool:
     own = os.getpid()
     return any(pid != own and _pid_alive(pid) for pid in _read_lock_pids())
+
+
+def has_other_instance() -> bool:
+    """True if another live nobleNote instance is running."""
+    with _lock_guard():
+        return _other_instance_unlocked()
 
 
 def is_crashed() -> bool:
@@ -91,45 +163,26 @@ def is_crashed() -> bool:
     A lock whose process is still alive belongs to a running instance, not
     to a crashed session.
     """
-    if not session_lock_path().exists():
-        return False
-    return not any(_pid_alive(pid) for pid in _read_lock_pids())
+    with _lock_guard():
+        if not session_lock_path().exists():
+            return False
+        return not any(_pid_alive(pid) for pid in _read_lock_pids())
 
 
 def create_session_lock():
-    try:
-        recovery_dir().mkdir(parents=True, exist_ok=True)
-        own = os.getpid()
-        pids = [pid for pid in _read_lock_pids()
-                if pid != own and _pid_alive(pid)]
-        pids.append(own)
-        _write_lock_pids(pids)
-    except OSError:
-        pass
-
-
-def remove_session_lock():
-    """Drop this process from the lock; delete the file if no one is left."""
-    try:
-        own = os.getpid()
-        pids = [pid for pid in _read_lock_pids()
-                if pid != own and _pid_alive(pid)]
-        if pids:
+    with _lock_guard():
+        try:
+            recovery_dir().mkdir(parents=True, exist_ok=True)
+            own = os.getpid()
+            pids = [pid for pid in _read_lock_pids()
+                    if pid != own and _pid_alive(pid)]
+            pids.append(own)
             _write_lock_pids(pids)
-        else:
-            session_lock_path().unlink(missing_ok=True)
-    except OSError:
-        pass
+        except OSError:
+            pass
 
 
-def cleanup_all_recoveries():
-    """Remove every recovery copy (clean shutdown of the last instance).
-
-    While another instance is still running its notes are not safe yet, so
-    the copies are kept.
-    """
-    if has_other_instance():
-        return
+def _delete_all_recoveries_unlocked():
     try:
         rdir = recovery_dir()
         if rdir.exists():
@@ -139,6 +192,37 @@ def cleanup_all_recoveries():
             # remove empty dir? keep it
     except OSError:
         pass
+
+
+def remove_session_lock():
+    """Drop this process from the lock; delete the file if no one is left.
+
+    The last instance to quit also removes the recovery copies.
+    """
+    with _lock_guard():
+        try:
+            own = os.getpid()
+            pids = [pid for pid in _read_lock_pids()
+                    if pid != own and _pid_alive(pid)]
+            if pids:
+                _write_lock_pids(pids)
+            else:
+                session_lock_path().unlink(missing_ok=True)
+                _delete_all_recoveries_unlocked()
+        except OSError:
+            pass
+
+
+def cleanup_all_recoveries():
+    """Remove every recovery copy (clean shutdown of the last instance).
+
+    While another instance is still running its notes are not safe yet, so
+    the copies are kept.
+    """
+    with _lock_guard():
+        if _other_instance_unlocked():
+            return
+        _delete_all_recoveries_unlocked()
 
 
 def _recovery_key(note_path: str, uuid_) -> str:
